@@ -1,7 +1,7 @@
 ---
 /**
- * /contact – address (with the Chinese address large, for a taxi driver), WeChat, email and phone.
- * Details: src/config/site.ts (null = not known yet → a marked placeholder).
+ * /contact – the address (with the Chinese address large, for a taxi driver); WeChat, email and phone as soon
+ * as they are known. Details: src/config/site.ts – a card appears only for what is filled in there.
  */
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
@@ -12,28 +12,27 @@ export const getStaticPaths = getLangStaticPaths;
 
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
+const sep = lang === 'zh' ? '：' : ': ';
 ---
 
 <Base lang={lang} title={t.meta.contact.title} description={t.meta.contact.description} route="contact">
-  <header class="col page-head">
+  <header class="col card page-head">
     <h1>{t.contact.title}</h1>
     <p>{t.contact.lede}</p>
   </header>
 
-  <section class="col section" aria-labelledby="address-title">
+  <section class="col card" aria-labelledby="address-title">
     <h2 id="address-title">{t.contact.addressTitle}</h2>
     <address>
       {(lang === 'zh' ? address.zhLines : address.enLines).map((l) => <span>{l}</span>)}
     </address>
-    {!address.confirmed && <p class="soft small">{t.contact.toConfirm}</p>}
     <p class="map">
       <a href={mapLink()} rel="noopener">{t.contact.mapLink} ↗</a>
-      {!contact.coordinates && <span class="soft small"> {t.contact.mapPh}</span>}
     </p>
   </section>
 
   <!-- the Chinese address, large: show it to a taxi driver -->
-  <section class="col section" aria-labelledby="driver-title">
+  <section class="col card" aria-labelledby="driver-title">
     <h2 id="driver-title">{t.contact.driverTitle}</h2>
     <p class="soft">{t.contact.driverText}</p>
     <p class="driver" lang="zh-Hans">
@@ -41,43 +40,55 @@ const t = useT(lang);
     </p>
   </section>
 
-  <section class="col section" aria-labelledby="wechat-title">
-    <h2 id="wechat-title">{t.contact.wechatTitle}</h2>
-    <div class="qr">
-      {
-        contact.wechatQr ? (
-          <Image src={contact.wechatQr} alt={t.contact.wechatQrAlt} width={480} class="photo" />
-        ) : (
-          <div class="ph-box" role="img" aria-label={t.contact.wechatQrPh}>
-            [PLACEHOLDER: {t.contact.wechatQrPh}]
+  {
+    (contact.wechatQr || contact.wechatId) && (
+      <section class="col card" aria-labelledby="wechat-title">
+        <h2 id="wechat-title">{t.contact.wechatTitle}</h2>
+        {contact.wechatQr && (
+          <div class="qr">
+            <Image src={contact.wechatQr} alt={t.contact.wechatQrAlt} width={480} class="photo" />
           </div>
-        )
-      }
-    </div>
-    <p>
-      <span class="soft">{t.contact.wechatId}</span>
-      {lang === 'zh' ? '：' : ': '}
-      {contact.wechatId ?? t.contact.wechatIdPh}
-    </p>
-  </section>
+        )}
+        {contact.wechatId && (
+          <p>
+            <span class="soft">{t.contact.wechatId}</span>
+            {sep}
+            {contact.wechatId}
+          </p>
+        )}
+      </section>
+    )
+  }
 
-  <section class="col section" aria-labelledby="email-title">
-    <h2 id="email-title">{t.contact.emailTitle}</h2>
-    <p>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : t.contact.emailPh}</p>
-  </section>
+  {
+    contact.email && (
+      <section class="col card" aria-labelledby="email-title">
+        <h2 id="email-title">{t.contact.emailTitle}</h2>
+        <p>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </p>
+      </section>
+    )
+  }
 
-  <section class="col section" aria-labelledby="phone-title">
-    <h2 id="phone-title">{t.contact.phoneTitle}</h2>
-    <p>{contact.phone ? <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a> : t.contact.phonePh}</p>
-    <p class="soft small">{t.contact.timeNote}</p>
-  </section>
+  {
+    contact.phone && (
+      <section class="col card" aria-labelledby="phone-title">
+        <h2 id="phone-title">{t.contact.phoneTitle}</h2>
+        <p>
+          <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
+        </p>
+        <p class="soft small">{t.contact.timeNote}</p>
+      </section>
+    )
+  }
 </Base>
 
 <style>
   address {
     display: flex;
     flex-direction: column;
-    margin-top: 1rem;
+    margin-top: 0.85rem;
     font-style: normal;
   }
   .map {
@@ -88,7 +99,7 @@ const t = useT(lang);
     flex-direction: column;
     margin-top: 1.25rem;
     font-family: var(--font-serif-zh);
-    font-size: 1.5rem;
+    font-size: clamp(1.125rem, 5vw, 1.5rem);
     line-height: 1.7;
     letter-spacing: 0.08em;
   }
@@ -96,10 +107,7 @@ const t = useT(lang);
     width: min(100%, 12rem);
     margin-top: 1rem;
   }
-  .qr .ph-box {
-    aspect-ratio: 1;
-  }
-  .section > p + p {
+  .card > p + p {
     margin-top: 0.5rem;
   }
   .qr + p {

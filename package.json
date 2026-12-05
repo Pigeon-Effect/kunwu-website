@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "forms": "node scripts/forms/build.mjs",
+    "calligraphy": "node scripts/ink/calligraphy.mjs",
     "icons": "node scripts/icons.mjs",
     "verify": "node scripts/verify-dist.mjs",
     "placeholders": "node scripts/list-placeholders.mjs",
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@fontsource/noto-serif-sc": "^5.3.1",
+    "hanzi-writer-data": "^2.0.1",
     "opentype.js": "^2.0.0",
     "sharp": "^0.35.5",
     "subset-font": "^2.9.0",

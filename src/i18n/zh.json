@@ -8,13 +8,15 @@
     "label": "主导航",
     "home": "首页",
     "masters": "师资",
-    "dailyLife": "日常",
+    "gallery": "相册",
     "training": "课程",
     "apply": "报名",
     "contact": "联系",
     "skip": "跳到正文",
     "switchTo": "EN",
-    "switchToLabel": "EN – Read in English"
+    "switchToLabel": "EN – Read in English",
+    "logoLabel": "坤武功夫 – 首页",
+    "switchLabel": "语言"
   },
   "common": {
     "weeks": {
@@ -30,15 +32,15 @@
     },
     "master": {
       "title": "师资 – 坤武功夫",
-      "description": "释延淞与释延涛：梅花拳传人，少林寺俗家弟子。"
+      "description": "释延朋、释延淞、释延涛，少林寺俗家弟子；释延淞、释延涛同为梅花拳传人。"
     },
-    "dailyLife": {
-      "title": "学校日常生活 – 坤武功夫",
-      "description": "坤武功夫的一天：作息时间、餐食、休息、住宿与照片。"
+    "gallery": {
+      "title": "相册 – 坤武功夫",
+      "description": "师傅们练功的照片，以及位于菏泽的学校。"
     },
     "training": {
       "title": "课程与价格 – 坤武功夫",
-      "description": "少林功夫、太极拳、综合格斗与咏春拳。时长、价格、住宿与餐食。"
+      "description": "少林功夫、太极拳、综合格斗与咏春拳。时长与价格；每次学习均包含住宿与餐食。"
     },
     "apply": {
       "title": "报名 – 坤武功夫",
@@ -46,7 +48,7 @@
     },
     "contact": {
       "title": "联系方式与地址 – 坤武功夫",
-      "description": "坤武功夫位于中国山东省菏泽市。地址、微信与邮箱。"
+      "description": "坤武功夫位于中国山东省菏泽市。学校地址。"
     },
     "notFound": {
       "title": "页面不存在 – 坤武功夫",
@@ -54,7 +56,7 @@
     },
     "legal": {
       "title": "法律声明 – 坤武功夫",
-      "description": "网站运营者、隐私、报名条款，以及本站照片与字体的来源。"
+      "description": "隐私，以及本站的字体与书法。"
     }
   },
   "home": {
@@ -63,7 +65,7 @@
   },
   "master": {
     "title": "师资",
-    "lede": "坤武由两位师傅授课。两位皆为梅花拳传人、少林寺俗家弟子。",
+    "lede": "坤武有三位师傅授课。三位都是少林寺俗家弟子；释延淞、释延涛两位师傅同为梅花拳传人。",
     "laymanName": "俗名",
     "sections": {
       "about": "简介",
@@ -72,24 +74,11 @@
       "honours": "荣誉 2015—2017",
       "teaching": "教学"
     },
-    "notes": "注",
-    "portraitPending": "肖像照待补"
+    "notes": "注"
   },
-  "daily": {
-    "title": "日常生活",
-    "lede": "你住在学校里，训练不是日程表上的一项安排，而是一天本身。",
-    "scheduleTitle": "作息时间",
-    "scheduleCaption": "作息时间（北京时间，UTC+8）",
-    "scheduleNote": "[PLACEHOLDER: 作息时间为草稿，以学校提供的为准]",
-    "time": "时间",
-    "activity": "安排",
-    "livingTitle": "住宿",
-    "livingText": "[PLACEHOLDER: 房间——单人间或多人间、卫生间、暖气与空调、洗衣、无线网络。]",
-    "foodTitle": "饮食",
-    "foodText": "[PLACEHOLDER: 每天几餐、常见菜品、素食选择、在哪里用餐。]",
-    "restTitle": "休息日",
-    "restText": "[PLACEHOLDER: 每周休息几天，学员通常如何度过。]",
-    "galleryTitle": "照片",
+  "gallery": {
+    "title": "相册",
+    "lede": "师傅们练功的身影，和学校的样子。",
     "practiceTitle": "习武",
     "schoolTitle": "校园",
     "viewerLabel": "照片",
@@ -102,13 +91,6 @@
   "training": {
     "title": "课程与价格",
     "lede": "四个项目，一所学校。每次学习均包含训练、住宿与餐食。",
-    "includedTitle": "所有项目均包含",
-    "included": [
-      "每日训练，[PLACEHOLDER: 每周课时]",
-      "学校住宿，[PLACEHOLDER: 房间类型]",
-      "餐食，[PLACEHOLDER: 每天几餐]",
-      "[PLACEHOLDER: 练功服、接机或其他？]"
-    ],
     "focusTitle": "训练内容",
     "durationsTitle": "时长与价格",
     "duration": "时长",
@@ -123,7 +105,7 @@
     "medicalTitle": "健康证明",
     "medicalText": "在这里或在空白表格上填写本人部分，打印后请医生签字并盖章。",
     "sendTitle": "寄送与付款",
-    "sendText": "请将签好的两份表格扫描或拍照，发送给学校：",
+    "sendText": "将两份签好字的表格扫描或拍照后发送给学校。",
     "email": "邮箱",
     "wechat": "微信",
     "payText": "然后支付训练费用：",
@@ -150,22 +132,16 @@
   },
   "contact": {
     "title": "联系我们",
-    "lede": "关于训练、行程或住宿，有任何问题都欢迎联系我们。",
+    "lede": "学校的位置。",
     "addressTitle": "地址",
     "driverTitle": "给出租车司机看",
     "driverText": "乘坐出租车或问路时，可出示这个中文地址。",
-    "toConfirm": "[PLACEHOLDER: 地址写法待确认]",
     "mapLink": "在 OpenStreetMap 中打开",
-    "mapPh": "[PLACEHOLDER: 准确的地图坐标]",
     "wechatTitle": "微信",
     "wechatId": "微信号",
-    "wechatIdPh": "[PLACEHOLDER: 微信号]",
-    "wechatQrPh": "微信二维码",
     "wechatQrAlt": "坤武功夫微信二维码",
     "emailTitle": "邮箱",
-    "emailPh": "[PLACEHOLDER: 邮箱地址]",
     "phoneTitle": "电话",
-    "phonePh": "[PLACEHOLDER: 电话号码]",
     "timeNote": "菏泽使用北京时间（UTC+8）。"
   },
   "footer": {
@@ -178,22 +154,22 @@
   },
   "legal": {
     "title": "法律声明",
-    "lede": "本站由谁运营、如何处理你的数据，以及照片与字体出自何处。",
+    "lede": "本站如何处理你的数据，以及字体与书法的来源。",
     "operatorTitle": "网站运营者",
-    "operatorText": "[PLACEHOLDER: 网站负责人或公司的名称、通讯地址与联系方式]",
+    "operatorText": "",
     "privacyTitle": "隐私",
     "privacy": [
       "本网站不使用 Cookie，也不使用任何统计、追踪或广告服务。所有字体、图片和脚本均由本网站自身提供，不从第三方加载任何内容。",
       "报名表在你自己的浏览器中填写并生成 PDF 文件。你的填写内容不会发送给我们或任何其他人；只有你自己寄出的表格才会到达学校。",
-      "与所有网站服务器一样，本网站的托管服务商会在日志中记录技术访问数据，如 IP 地址、访问时间和所请求的页面。[PLACEHOLDER: 托管服务商及其日志保存期限]",
-      "报名费用通过 Stripe 支付。你的支付信息直接发送至 Stripe，并依照 Stripe 自身的隐私政策处理；我们看不到你的银行卡信息。",
-      "[PLACEHOLDER: 发送给学校的咨询与报名表如何保存、保存多久]"
+      "与所有网站服务器一样，本网站的托管服务商会在日志中记录技术访问数据，如 IP 地址、访问时间和所请求的页面。",
+      "报名费用通过 Stripe 支付。你的支付信息直接发送至 Stripe，并依照 Stripe 自身的隐私政策处理；我们看不到你的银行卡信息。"
     ],
     "termsTitle": "报名条款",
-    "termsText": "[PLACEHOLDER: 报名、取消与退款条款]",
+    "termsText": "",
     "creditsTitle": "照片",
-    "photosText": "[PLACEHOLDER: 学校与师傅照片的摄影者]",
-    "fontsTitle": "字体",
-    "fonts": "Source Serif 4 与 Noto Serif SC（思源宋体），均采用 SIL Open Font License 授权。"
+    "photosText": "",
+    "fontsTitle": "字体与书法",
+    "fonts": "Source Serif 4 与 Noto Serif SC（思源宋体），均采用 SIL Open Font License 授权。",
+    "calligraphy": "名字的书法依据 Make Me a Hanzi 的笔画数据绘制；字形轮廓源自文鼎PL简中楷（Arphic Public License）。"
   }
 }

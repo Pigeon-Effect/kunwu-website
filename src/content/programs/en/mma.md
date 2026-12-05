@@ -12,5 +12,3 @@ focus:
 ---
 
 MMA brings together striking and grappling. At Kunwu it is trained alongside traditional kung fu, so the conditioning and discipline of the morning carry over into the afternoon.
-
-[PLACEHOLDER: who coaches MMA, which equipment the school provides, how often there is sparring, and whether beginners can join.]

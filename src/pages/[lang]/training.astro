@@ -1,7 +1,7 @@
 ---
 /**
- * /training – what every stay includes, then each program: what it is, what you train, how long and what it
- * costs. Prices and durations: src/config/booking.ts.
+ * /training – each program in its own card: what it is, what you train, how long and what it costs.
+ * Prices and durations: src/config/booking.ts.
  */
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -24,21 +24,14 @@ const programs = await Promise.all(
 ---
 
 <Base lang={lang} title={t.meta.training.title} description={t.meta.training.description} route="training">
-  <header class="col page-head">
+  <header class="col card page-head">
     <h1>{t.training.title}</h1>
     <p>{t.training.lede}</p>
   </header>
 
-  <section class="col section" aria-labelledby="included-title">
-    <h2 id="included-title">{t.training.includedTitle}</h2>
-    <ul class="list">
-      {t.training.included.map((item) => <li>{item}</li>)}
-    </ul>
-  </section>
-
   {
     programs.map(({ data, booking, Content }) => (
-      <section id={data.program} class="col section program" aria-labelledby={`${data.program}-title`}>
+      <section id={data.program} class="col card program" aria-labelledby={`${data.program}-title`}>
         <h2 id={`${data.program}-title`} class="title">
           <span>{data.title}</span>
           {lang === 'en' && (
@@ -84,7 +77,7 @@ const programs = await Promise.all(
 
 <style>
   .program {
-    scroll-margin-top: 1.5rem;
+    scroll-margin-top: 1rem;
   }
   .title {
     display: flex;

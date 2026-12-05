@@ -13,7 +13,8 @@ Astro 7 · Tailwind CSS 4 · TypeScript (strict). Zero external requests – see
 | `npm run preview` | serve `dist/` |
 | `npm run placeholders` | list all missing content (`[PLACEHOLDER: …]`) |
 | `npm run forms` | rebuild the two fillable PDF forms in English and Chinese from `src/data/forms.ts` (XeLaTeX; needs MiKTeX or TeX Live) → `public/forms/` |
-| `npm run icons` | regenerate the favicons (☷), touch icons and the social image |
+| `npm run icons` | cut the logo out of its source image and make the favicons, touch icons and the social image |
+| `npm run calligraphy` | paint the brush characters for 坤武功夫 and the master names (`scripts/ink/calligraphy.mjs`) → `src/assets/calligraphy/` |
 
 ### Windows with Smart App Control
 
@@ -32,8 +33,7 @@ npm install --no-save --force @astrojs/compiler-binding-wasm32-wasi@0.5.3
 |---|---|
 | Prices, durations, **Stripe Payment Links** | `src/config/booking.ts` (only place) |
 | Address, email, WeChat, phone, map coordinates | `src/config/site.ts` |
-| Daily schedule | `src/data/schedule.ts` |
-| Masters (biographies, credentials, portraits; Shi Yanpeng kept with `visible: false`) | `src/data/masters.ts` |
+| Masters (biographies, credentials, portraits; Shi Yanpeng first) | `src/data/masters.ts` |
 | Photos (alt texts, replace flags) / gallery order | `src/data/photos.ts` / `src/data/gallery.ts` – inventory in `images.todo.md` |
 | The application and medical forms (fields and texts for PDF and website) | `src/data/forms.ts` → `npm run forms` |
 | Programs | `src/content/programs/{en,zh}/*.md` |
@@ -42,36 +42,48 @@ npm install --no-save --force @astrojs/compiler-binding-wasm32-wasi@0.5.3
 | Video clips | `public/videos/` + `src/data/videos.ts` |
 | Colours, type, layout | `src/styles/global.css` |
 
-Anything written as `[PLACEHOLDER: …]` is highlighted on the page automatically. The video section stays hidden until
-there are clips.
+Anything written as `[PLACEHOLDER: …]` is highlighted on the page automatically – only the prices and payment terms
+still are. Everything else that is not known yet is simply not shown: the contact page shows WeChat, email and phone
+only once they are filled in in `src/config/site.ts`, the legal notice shows the operator, booking terms and photo
+credits only once their texts exist (`legal.*Text` in the i18n files), and the video section stays hidden until there
+are clips.
 
 ## Design
 
-Clarity and simplicity: warm white paper, black ink, one typeface, one column. No logo, no ornaments, no buttons that
-lead to other pages – the menu is the way between pages.
+Clarity and simplicity: warm white paper, black ink, one typeface, one column of rounded cards. No ornaments, no
+buttons that lead to other pages – the menu is the way between pages.
 
 | | | |
 |---|---|---|
 | paper | `#F7F5F0` | the page |
 | ink | `#1C1B19` | text |
 | ink-soft | `#66615A` | secondary text, labels, the menu |
-| line | ink at 14 % | hairlines between sections and table rows |
+| card | `#FDFCFA` | the cards, a shade lighter than the paper |
+| line | ink at 12 % | the cards' edges, hairlines, table rows |
+| track | ink at 5.5 % | the groove of the menu and the language switch |
 
 **Type** – one typeface in its two scripts: Source Serif 4 (Latin) and Noto Serif SC / Source Han Serif (Chinese),
 regular weight only; headings are set by size and space alone. English pages put Source Serif first, Chinese pages
 Noto Serif SC (so punctuation is full-width). The Chinese font is cut after every build to exactly the characters each
 language's pages show (`scripts/fonts.mjs`: ~16 KB for the English pages, ~140 KB for the Chinese ones).
 
-**Layout** – everything in one centred column (`.col`, 38rem). The header holds the name (plain text, home link), the
-five pages and the other language; on phones the pages sit on their own line. The footer is one line of small print
-and the link to the legal notice.
+**Layout** – everything in one centred column (`.col`, 42rem), and every part of a page in its own card (`.card`:
+rounded 18 px, hairline edge); photos inside are rounded 12 px. The header holds the logo (the monk in the taiji, home
+link), the five pages in one rounded groove (the current one raised) and the language switch (EN | 中文, a knob that
+slides to the other language), set off from the page by a hairline; on phones the pages sit on their own line. The
+footer is one line of small print and the link to the legal notice.
+
+**Calligraphy** – 坤武功夫 on the home page and the masters' names are written with the brush stroke by stroke as they
+come into view (`Calligraphy.astro`; the real text is always there for screen readers and search). The characters are
+painted by `npm run calligraphy` from Make Me a Hanzi's stroke data and Arphic PL KaitiM GB outlines (licence in
+`public/licenses/`); new characters: add them to `SITE` in `scripts/ink/calligraphy.mjs`.
 
 **Forms** – `src/data/forms.ts` defines both forms once. `npm run forms` sets them with XeLaTeX
 (`scripts/forms/kunwu-form.sty`) as fillable A4 PDFs in English and Chinese. On /apply visitors can fill them in on the
 page; `src/lib/fill-pdf.ts` (pdf-lib) writes the answers onto the PDF's lines in the browser and downloads it – nothing
 is sent anywhere. Or they download the blank PDF and fill it in on screen or by hand.
 
-The previous design (lacquer nav bar, paintings, calligraphy, seals) is on the branch `archive/lacquer-design`.
+The previous design (lacquer nav bar, paintings, seals) is on the branch `archive/lacquer-design`.
 
 ## Deployment
 

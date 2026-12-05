@@ -59,9 +59,11 @@ const fontCss = [
 
     <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontCss} />
+    <!-- calligraphy writes itself only with JavaScript (Calligraphy.astro); without it, the characters are simply there -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
 
     <link rel="icon" href={asset('favicon.ico')} sizes="32x32" />
-    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={asset('favicon.png')} type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <link rel="manifest" href={asset('site.webmanifest')} />
     <meta name="theme-color" content="#f7f5f0" />

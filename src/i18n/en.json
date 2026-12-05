@@ -8,13 +8,15 @@
     "label": "Main",
     "home": "Home",
     "masters": "Masters",
-    "dailyLife": "Daily life",
+    "gallery": "Gallery",
     "training": "Training",
     "apply": "Apply",
     "contact": "Contact",
     "skip": "Skip to content",
     "switchTo": "中文",
-    "switchToLabel": "中文 – 阅读中文版"
+    "switchToLabel": "中文 – 阅读中文版",
+    "logoLabel": "Kunwu Kung Fu – home",
+    "switchLabel": "Language"
   },
   "common": {
     "weeks": {
@@ -30,15 +32,15 @@
     },
     "master": {
       "title": "The masters – Kunwu Kung Fu",
-      "description": "Shi Yansong and Shi Yantao: successors of Meihua Quan (Plum Blossom Fist) and lay disciples of the Shaolin Temple."
+      "description": "Shi Yanpeng, Shi Yansong and Shi Yantao, lay disciples of the Shaolin Temple – Shi Yansong and Shi Yantao also successors of Meihua Quan (Plum Blossom Fist)."
     },
-    "dailyLife": {
-      "title": "Daily life at the school – Kunwu Kung Fu",
-      "description": "What a day at Kunwu Kung Fu looks like: the daily schedule, meals, rest, accommodation and photos."
+    "gallery": {
+      "title": "Gallery – Kunwu Kung Fu",
+      "description": "Photos of the masters in training, and of the school in Heze."
     },
     "training": {
       "title": "Training and prices – Kunwu Kung Fu",
-      "description": "Shaolin kung fu, Tai Chi, MMA and Wing Chun. Durations, prices, accommodation and meals."
+      "description": "Shaolin kung fu, Tai Chi, MMA and Wing Chun. Durations and prices; every stay includes accommodation and meals."
     },
     "apply": {
       "title": "Apply – Kunwu Kung Fu",
@@ -46,7 +48,7 @@
     },
     "contact": {
       "title": "Contact and address – Kunwu Kung Fu",
-      "description": "Address of Kunwu Kung Fu in Heze, Shandong, China, with WeChat and email."
+      "description": "Address of Kunwu Kung Fu in Heze, Shandong, China."
     },
     "notFound": {
       "title": "Page not found – Kunwu Kung Fu",
@@ -54,7 +56,7 @@
     },
     "legal": {
       "title": "Legal notice – Kunwu Kung Fu",
-      "description": "Site operator, privacy, booking terms and the credits for the photographs and fonts on this website."
+      "description": "Privacy, and the fonts and calligraphy on this website."
     }
   },
   "home": {
@@ -63,7 +65,7 @@
   },
   "master": {
     "title": "The masters",
-    "lede": "Two masters teach at Kunwu. Both belong to the Meihua Quan lineage and are lay disciples of the Shaolin Temple.",
+    "lede": "Three masters teach at Kunwu. All three are lay disciples of the Shaolin Temple; Shi Yansong and Shi Yantao are also successors of Meihua Quan.",
     "laymanName": "Layman’s name",
     "sections": {
       "about": "About",
@@ -72,24 +74,11 @@
       "honours": "Honours 2015–2017",
       "teaching": "Teaching"
     },
-    "notes": "Notes",
-    "portraitPending": "Portrait to follow"
+    "notes": "Notes"
   },
-  "daily": {
-    "title": "Daily life",
-    "lede": "You live at the school, so training is not an appointment in your calendar – it is the day itself.",
-    "scheduleTitle": "The daily schedule",
-    "scheduleCaption": "Daily schedule, times in China Standard Time (UTC+8)",
-    "scheduleNote": "[PLACEHOLDER: draft schedule – the real times will follow from the school]",
-    "time": "Time",
-    "activity": "Activity",
-    "livingTitle": "Where you live",
-    "livingText": "[PLACEHOLDER: rooms – single or shared, bathroom, heating and air conditioning, laundry, Wi-Fi.]",
-    "foodTitle": "What you eat",
-    "foodText": "[PLACEHOLDER: meals per day, typical dishes, vegetarian options, where meals are eaten.]",
-    "restTitle": "Rest days",
-    "restText": "[PLACEHOLDER: how many rest days per week, and what students usually do with them.]",
-    "galleryTitle": "Photos",
+  "gallery": {
+    "title": "Gallery",
+    "lede": "The masters at practice, and the school.",
     "practiceTitle": "Practice",
     "schoolTitle": "The school",
     "viewerLabel": "Photo",
@@ -102,13 +91,6 @@
   "training": {
     "title": "Training and prices",
     "lede": "Four programs, one school. Every stay includes training, accommodation and meals.",
-    "includedTitle": "Included in every program",
-    "included": [
-      "Daily training, [PLACEHOLDER: hours per week]",
-      "Accommodation at the school, [PLACEHOLDER: room type]",
-      "Meals, [PLACEHOLDER: how many per day]",
-      "[PLACEHOLDER: uniform, airport pick-up, other items?]"
-    ],
     "focusTitle": "What you train",
     "durationsTitle": "Durations and prices",
     "duration": "Duration",
@@ -123,7 +105,7 @@
     "medicalTitle": "Medical confirmation",
     "medicalText": "Fill in your part here or on the blank form, print it, and have it signed and stamped by a doctor.",
     "sendTitle": "Send and pay",
-    "sendText": "Send both signed forms to the school, scanned or photographed:",
+    "sendText": "Send both signed forms to the school, scanned or photographed.",
     "email": "Email",
     "wechat": "WeChat",
     "payText": "Then pay for your training:",
@@ -150,22 +132,16 @@
   },
   "contact": {
     "title": "Contact",
-    "lede": "Write to us with any question – about training, travel or your stay.",
+    "lede": "Where to find the school.",
     "addressTitle": "Address",
     "driverTitle": "For your taxi driver",
     "driverText": "Show this address in Chinese when you take a taxi or ask for directions.",
-    "toConfirm": "[PLACEHOLDER: address spelling to be confirmed]",
     "mapLink": "Open in OpenStreetMap",
-    "mapPh": "[PLACEHOLDER: exact map coordinates]",
     "wechatTitle": "WeChat",
     "wechatId": "WeChat ID",
-    "wechatIdPh": "[PLACEHOLDER: WeChat ID]",
-    "wechatQrPh": "WeChat QR code",
     "wechatQrAlt": "WeChat QR code of Kunwu Kung Fu",
     "emailTitle": "Email",
-    "emailPh": "[PLACEHOLDER: email address]",
     "phoneTitle": "Phone",
-    "phonePh": "[PLACEHOLDER: phone number]",
     "timeNote": "Heze is on China Standard Time (UTC+8)."
   },
   "footer": {
@@ -178,22 +154,22 @@
   },
   "legal": {
     "title": "Legal notice",
-    "lede": "Who runs this website, how your data is handled, and where the photographs and fonts come from.",
+    "lede": "How your data is handled, and where the fonts and the calligraphy come from.",
     "operatorTitle": "Site operator",
-    "operatorText": "[PLACEHOLDER: name, postal address and contact details of the person or company responsible for this website]",
+    "operatorText": "",
     "privacyTitle": "Privacy",
     "privacy": [
       "This website sets no cookies and uses no analytics, tracking or advertising services. All fonts, images and scripts are served by this website itself; nothing is loaded from third parties.",
       "The application forms are filled in and turned into PDF files in your own browser. Your answers are not sent to us or to anyone else; only the forms you send yourself reach the school.",
-      "Like every web server, the host of this website records technical access data – such as IP address, time and the page requested – in its log files. [PLACEHOLDER: hosting provider and how long it keeps its logs]",
-      "Bookings are paid through Stripe. Your payment details go directly to Stripe and are processed under Stripe’s own privacy policy; we never see your card details.",
-      "[PLACEHOLDER: how enquiries and application forms sent to the school are stored, and for how long]"
+      "Like every web server, the host of this website records technical access data – such as IP address, time and the page requested – in its log files.",
+      "Bookings are paid through Stripe. Your payment details go directly to Stripe and are processed under Stripe’s own privacy policy; we never see your card details."
     ],
     "termsTitle": "Booking terms",
-    "termsText": "[PLACEHOLDER: terms of booking, cancellation and refund policy]",
+    "termsText": "",
     "creditsTitle": "Photographs",
-    "photosText": "[PLACEHOLDER: photographers of the school and master photos]",
-    "fontsTitle": "Fonts",
-    "fonts": "Source Serif 4 and Noto Serif SC (Source Han Serif), both under the SIL Open Font License."
+    "photosText": "",
+    "fontsTitle": "Fonts and calligraphy",
+    "fonts": "Source Serif 4 and Noto Serif SC (Source Han Serif), both under the SIL Open Font License.",
+    "calligraphy": "The brush calligraphy of the names is painted along the stroke data of Make Me a Hanzi; its character outlines derive from Arphic PL KaitiM GB (Arphic Public License)."
   }
 }

@@ -1,9 +1,10 @@
 ---
 /**
- * /master – each visible master: portrait, name, lineage, credentials and the complete biography.
- * Data: src/data/masters.ts (Chinese texts verbatim from the school).
+ * /master – the three masters, Shi Yanpeng first: portrait, name in the brush, lineage, credentials and the
+ * complete biography, each in its own card. Data: src/data/masters.ts (Chinese texts verbatim from the school).
  */
 import Base from '../../layouts/Base.astro';
+import Calligraphy from '../../components/Calligraphy.astro';
 import Photo from '../../components/Photo.astro';
 import RichText from '../../components/RichText.astro';
 import { visibleMasters, masterPhoto } from '../../data/masters';
@@ -17,49 +18,54 @@ const zh = lang === 'zh';
 ---
 
 <Base lang={lang} title={t.meta.master.title} description={t.meta.master.description} route="master">
-  <header class="col page-head">
+  <header class="col card page-head">
     <h1>{t.master.title}</h1>
     <p>{t.master.lede}</p>
   </header>
 
   {
-    visibleMasters.map((m) => {
+    visibleMasters.map((m, i) => {
       const portrait = masterPhoto(m.image);
       const notes = m.footnotes?.[lang] ?? {};
       return (
-        <article id={m.slug} class="col section master" aria-labelledby={`${m.slug}-name`}>
-          {portrait && (
-            <div class="portrait">
-              <Photo
-                src={portrait.src}
-                alt={portrait.alt[lang]}
-                ratio="4/5"
-                position={m.imagePosition}
-                sizes="min(100vw - 3rem, 26rem)"
-                widths={[400, 600, 800, 1040]}
-              />
-            </div>
-          )}
-
-          <h2 id={`${m.slug}-name`} class="name">
-            <span lang="zh-Hans" class="han">
-              {m.hanzi}
-            </span>
-            {!zh && <span class="latin">{m.name.en}</span>}
-          </h2>
-          <p class="soft small">
-            <span lang="zh-Latn-pinyin">{m.name_pinyin}</span>
-            {m.layman_name[lang] && (
-              <>
-                {' · '}
-                {t.master.laymanName}
-                {zh ? '：' : ' '}
-                {m.layman_name[lang]}
-              </>
+        <article id={m.slug} class="col card master" aria-labelledby={`${m.slug}-name`}>
+          <div class:list={['top', { 'no-portrait': !portrait }]}>
+            {portrait && (
+              <div class="portrait">
+                <Photo
+                  src={portrait.src}
+                  alt={portrait.alt[lang]}
+                  ratio="4/5"
+                  position={m.imagePosition}
+                  sizes="(min-width: 40rem) 14rem, min(100vw - 4.5rem, 24rem)"
+                  widths={[300, 450, 600, 900]}
+                  eager={i === 0}
+                />
+              </div>
             )}
-          </p>
-          <p class="lineage">{m.lineage[lang]}</p>
-          <p class="soft">{m.title[lang]}</p>
+            <div class="head">
+              <h2 id={`${m.slug}-name`} class="name">
+                <span class="sr-only" lang="zh-Hans">
+                  {m.hanzi}
+                </span>
+                <Calligraphy text={m.hanzi} vertical={false} size="2.75rem" speed={2} eager={i === 0} />
+                {!zh && <span class="latin">{m.name.en}</span>}
+              </h2>
+              <p class="soft small pinyin">
+                <span lang="zh-Latn-pinyin">{m.name_pinyin}</span>
+                {m.layman_name[lang] && (
+                  <>
+                    {' · '}
+                    {t.master.laymanName}
+                    {zh ? '：' : ' '}
+                    {m.layman_name[lang]}
+                  </>
+                )}
+              </p>
+              <p class="lineage">{m.lineage[lang]}</p>
+              <p class="soft">{m.title[lang]}</p>
+            </div>
+          </div>
 
           <ul class="list credentials">
             {m.credentials[lang].map((c) => (
@@ -121,36 +127,54 @@ const zh = lang === 'zh';
 
 <style>
   .master {
-    scroll-margin-top: 1.5rem;
+    scroll-margin-top: 1rem;
+  }
+  .top {
+    display: grid;
+    gap: 1.5rem;
   }
   .portrait {
-    width: min(100%, 26rem);
-    margin-bottom: 2rem;
+    width: min(100%, 24rem);
+  }
+  @media (min-width: 40rem) {
+    .top {
+      grid-template-columns: 14rem 1fr;
+      align-items: end;
+      gap: 1.75rem;
+    }
+    .top.no-portrait {
+      grid-template-columns: 1fr;
+    }
+    .portrait {
+      width: 100%;
+    }
   }
   .name {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 1rem;
+    align-items: flex-end;
+    gap: 0.25rem 0.9rem;
   }
-  .name .han {
-    font-size: 1.75rem;
-    letter-spacing: 0.18em;
+  .name :global(.write) {
+    margin-left: -0.1em;
   }
   .name .latin {
     font-size: 1.3125rem;
+    line-height: 1.6;
   }
-  .small {
-    margin-top: 0.25rem;
+  .pinyin {
+    margin-top: 0.35rem;
   }
   .lineage {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
   }
   .credentials {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
   }
   .bio section {
-    margin-top: 2rem;
+    margin-top: 1.75rem;
   }
   .bio section > * + * {
     margin-top: 0.75em;
@@ -162,7 +186,7 @@ const zh = lang === 'zh';
     margin-top: 0.4rem;
   }
   .notes {
-    margin-top: 2.5rem;
+    margin-top: 2rem;
     padding-top: 1rem;
     border-top: 1px solid var(--color-line);
   }

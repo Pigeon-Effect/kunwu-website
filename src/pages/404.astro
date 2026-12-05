@@ -8,11 +8,11 @@ const zh = useT('zh');
 ---
 
 <Base lang="en" title={en.meta.notFound.title} description={en.meta.notFound.description}>
-  <section class="col page-head">
+  <section class="col card page-head">
     <h1>{en.notFound.title}</h1>
     <p>{en.notFound.text} <a href={localePath('en')}>{en.notFound.home}</a></p>
   </section>
-  <section class="col section" lang="zh-Hans">
+  <section class="col card" lang="zh-Hans">
     <h2>{zh.notFound.title}</h2>
     <p class="soft">{zh.notFound.text} <a href={localePath('zh')}>{zh.notFound.home}</a></p>
   </section>
@@ -23,7 +23,7 @@ const zh = useT('zh');
     font-family: var(--font-serif-zh);
     letter-spacing: 0.04em;
   }
-  .section p {
-    margin-top: 1rem;
+  .card p {
+    margin-top: 0.75rem;
   }
 </style>

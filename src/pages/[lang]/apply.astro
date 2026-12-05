@@ -27,7 +27,7 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
 ---
 
 <Base lang={lang} title={t.meta.apply.title} description={t.meta.apply.description} route="apply">
-  <header class="col page-head">
+  <header class="col card page-head">
     <h1>{t.apply.title}</h1>
     <p>{t.apply.lede}</p>
     <p class="small wechat">{t.forms.wechat}</p>
@@ -35,7 +35,7 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
 
   {
     steps.map((step, i) => (
-      <section id={step.id} class="col section" aria-labelledby={`${step.id}-title`}>
+      <section id={step.id} class="col card" aria-labelledby={`${step.id}-title`}>
         <h2 id={`${step.id}-title`} class="step">
           <span class="n soft" aria-hidden="true">
             {num(i)}
@@ -48,18 +48,32 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     ))
   }
 
-  <section id="pay" class="col section" aria-labelledby="pay-title">
+  <section id="pay" class="col card" aria-labelledby="pay-title">
     <h2 id="pay-title" class="step">
       <span class="n soft" aria-hidden="true">{num(2)}</span>
       {t.apply.sendTitle}
     </h2>
     <p>{t.apply.sendText}</p>
-    <dl class="send">
-      <dt class="soft">{t.apply.email}</dt>
-      <dd>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : t.contact.emailPh}</dd>
-      <dt class="soft">{t.apply.wechat}</dt>
-      <dd>{contact.wechatId ?? t.contact.wechatIdPh}</dd>
-    </dl>
+    {
+      (contact.email || contact.wechatId) && (
+        <dl class="send">
+          {contact.email && (
+            <>
+              <dt class="soft">{t.apply.email}</dt>
+              <dd>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </dd>
+            </>
+          )}
+          {contact.wechatId && (
+            <>
+              <dt class="soft">{t.apply.wechat}</dt>
+              <dd>{contact.wechatId}</dd>
+            </>
+          )}
+        </dl>
+      )
+    }
 
     <p class="pay-text">{t.apply.payText}</p>
     {
@@ -134,7 +148,9 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     margin-top: 0.75rem;
   }
   .pay-text {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
   }
   .program {
     margin-top: 1.75rem;

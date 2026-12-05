@@ -1,5 +1,5 @@
 /**
- * Short video clips for the Daily life page.
+ * Short video clips for the Gallery page.
  *
  * Rules (CLAUDE.md): H.264 MP4, < 5 MB each, self-hosted in public/videos/,
  * always with a poster image (put it in src/assets/photos/posters/).

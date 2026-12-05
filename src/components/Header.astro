@@ -1,10 +1,15 @@
 ---
 /**
- * The name (home), the five pages, the other language – plain words, nothing else.
- * Phones: the name and the language on one line, the pages below. Wider screens: all on one line.
- * On the home page the name is the page's own title: there it is left out of the bar (its place kept empty, so
- * the pages and the language stand exactly where they stand on every other page).
+ * The bar at the top: the logo (home), the five pages, the language switch – and a hairline that sets it off
+ * from the page.
+ *
+ * The pages sit in one rounded groove, the current one raised like a key; the language switch is the same
+ * groove with two places and a knob on the current language. Clicking the switch slides the knob over before
+ * the other language loads (without JavaScript: a plain link). Phones: logo and switch on one line, the pages
+ * below, spread over the whole width. Wider screens: all on one line.
  */
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/kunwu-logo.png';
 import { localePath, switchLangPath, useT, type Lang, type RouteKey } from '../i18n/utils';
 
 interface Props {
@@ -18,7 +23,7 @@ const other: Lang = lang === 'en' ? 'zh' : 'en';
 
 const items: { key: RouteKey; label: string }[] = [
   { key: 'master', label: t.nav.masters },
-  { key: 'dailyLife', label: t.nav.dailyLife },
+  { key: 'gallery', label: t.nav.gallery },
   { key: 'training', label: t.nav.training },
   { key: 'apply', label: t.nav.apply },
   { key: 'contact', label: t.nav.contact },
@@ -26,19 +31,12 @@ const items: { key: RouteKey; label: string }[] = [
 ---
 
 <header class="col head">
-  {
-    route === 'home' ? (
-      <span class="name void" aria-hidden="true">
-        {t.site.name}
-      </span>
-    ) : (
-      <a href={localePath(lang)} class="name">
-        {t.site.name}
-      </a>
-    )
-  }
+  <a href={localePath(lang)} class="logo" aria-current={route === 'home' ? 'page' : undefined}>
+    <Image src={logo} alt={t.nav.logoLabel} width={64} height={64} densities={[1, 2, 3]} format="webp" loading="eager" />
+  </a>
+
   <nav aria-label={t.nav.label}>
-    <ul>
+    <ul class="groove">
       {
         items.map((item) => (
           <li>
@@ -50,88 +48,166 @@ const items: { key: RouteKey; label: string }[] = [
       }
     </ul>
   </nav>
+
   <a
     href={switchLangPath(Astro.url.pathname, other)}
-    class="lang"
-    lang={other === 'zh' ? 'zh-Hans' : 'en'}
+    class="groove switch"
+    data-on={lang}
     hreflang={other === 'zh' ? 'zh-Hans' : 'en'}
-    aria-label={t.nav.switchToLabel}>{t.nav.switchTo}</a
+    aria-label={t.nav.switchToLabel}
+    data-switch
   >
+    <span class="knob" aria-hidden="true"></span>
+    <span class="place" lang="en" aria-hidden="true">EN</span>
+    <span class="place" lang="zh-Hans" aria-hidden="true">中文</span>
+  </a>
 </header>
+
+<script>
+  // the knob slides to the other language, then the other language loads
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLAnchorElement>('[data-switch]').forEach((link) =>
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduce.matches) return;
+      e.preventDefault();
+      link.dataset.on = link.dataset.on === 'en' ? 'zh' : 'en';
+      setTimeout(() => (location.href = link.href), 220);
+    }),
+  );
+</script>
 
 <style>
   .head {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 1.5rem;
-    row-gap: 0.6rem;
-    padding-top: 2rem;
-    font-size: 0.9375rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem 1.25rem;
+    padding-block: 1.1rem 1.1rem;
+    border-bottom: 1px solid var(--color-line);
+    margin-bottom: 1.5rem;
   }
-  a {
-    text-decoration: none;
-    color: var(--color-ink-soft);
-    transition: color 0.2s;
+
+  .logo {
+    display: block;
+    flex: none;
+    border-radius: 50%;
   }
-  a:hover,
-  a[aria-current='page'] {
-    color: var(--color-ink);
+  .logo img {
+    display: block;
+    width: 3.5rem;
+    height: 3.5rem;
+    transition: transform 0.3s;
   }
-  nav a[aria-current='page'] {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.4em;
-    text-decoration-color: var(--color-ink);
+  .logo:hover img {
+    transform: rotate(-6deg);
   }
-  .name {
-    color: var(--color-ink);
-    font-size: 1.0625rem;
-    letter-spacing: 0.02em;
+
+  /* the groove: menu and switch */
+  .groove {
+    display: flex;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: var(--color-track);
+    list-style: none;
+    margin: 0;
   }
-  .void {
-    visibility: hidden;
-  }
-  :global(html:lang(zh-Hans)) .name {
-    letter-spacing: 0.2em;
-  }
-  .lang {
-    margin-left: auto;
-  }
+
+  /* phones: the menu on its own line, its five places spread over the width */
   nav {
     order: 3;
     flex-basis: 100%;
   }
-  /* phones: the five pages spread evenly over one line */
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    column-gap: 0.75rem;
-    row-gap: 0.25rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  nav li {
+    flex: 1 1 auto;
+  }
+  nav a {
+    display: block;
+    padding: 0.4rem 0.3rem;
+    border-radius: 999px;
+    color: var(--color-ink-soft);
     font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+  nav a:hover {
+    color: var(--color-ink);
+  }
+  nav a[aria-current='page'] {
+    background: var(--color-card);
+    color: var(--color-ink);
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 1px 2px rgb(28 27 25 / 0.06);
   }
 
-  /* wide enough: one line – the name, the pages, the language */
+  /* the language switch: two places, one knob */
+  .switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    width: 6.25rem;
+    text-decoration: none;
+    font-size: 0.8125rem;
+    line-height: 1;
+  }
+  .knob {
+    position: absolute;
+    inset: 0.25rem auto 0.25rem 0.25rem;
+    width: calc(50% - 0.25rem);
+    border-radius: 999px;
+    background: var(--color-card);
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 1px 2px rgb(28 27 25 / 0.08);
+    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .switch[data-on='zh'] .knob {
+    transform: translateX(100%);
+  }
+  .place {
+    position: relative;
+    padding: 0.5rem 0;
+    text-align: center;
+    color: var(--color-ink-soft);
+    letter-spacing: 0.04em;
+    transition: color 0.22s;
+  }
+  .switch[data-on='en'] .place:lang(en),
+  .switch[data-on='zh'] .place:lang(zh-Hans) {
+    color: var(--color-ink);
+  }
+  .switch:hover .place {
+    color: var(--color-ink);
+  }
+
+  /* wide enough: one line – logo, menu, switch */
   @media (min-width: 46rem) {
     .head {
-      padding-top: 2.75rem;
+      padding-block: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .logo img {
+      width: 4rem;
+      height: 4rem;
     }
     nav {
       order: 0;
       flex-basis: auto;
       margin-left: auto;
     }
-    ul {
-      justify-content: flex-start;
-      column-gap: 1.25rem;
-      font-size: inherit;
+    nav li {
+      flex: none;
     }
-    .lang {
-      margin-left: 0;
+    nav a {
+      padding: 0.4rem 0.85rem;
+      font-size: 0.9375rem;
     }
   }
 </style>

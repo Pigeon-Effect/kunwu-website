@@ -1,8 +1,8 @@
 /**
- * The masters – drives the home page cards and the /master page.
+ * The masters, in the order of the /master page (Shi Yanpeng first).
  *
  * Chinese texts are the school's own wording, verbatim. English texts as supplied.
- * Card fields (title, lineage, credentials) are condensed from the biographies – no new facts.
+ * Short fields (title, lineage, credentials) are condensed from the biographies – no new facts.
  *
  * Inline markup in texts:
  *   [^id]  footnote reference → `footnotes[id]` is listed under the biography
@@ -49,6 +49,94 @@ export interface Master {
 }
 
 export const masters: Master[] = [
+  {
+    slug: 'shi-yanpeng',
+    visible: true,
+    name: { en: 'Shi Yanpeng', zh: '释延朋' },
+    hanzi: '释延朋',
+    name_pinyin: 'Shì Yánpéng',
+    layman_name: { en: '', zh: '' },
+    title: { en: 'Master Shi Yanpeng', zh: '释延朋师傅' },
+    lineage: { en: '34th-generation lay disciple of the Shaolin Temple', zh: '少林寺第三十四代俗家弟子' },
+    credentials: {
+      en: [
+        '34th-generation lay disciple of the Shaolin Temple on Mount Song',
+        'First-class coaching certificate in Wing Chun, Chinese Wushu Association',
+        'First-class coaching certificate in Wushu, Chinese Wushu Association',
+        '6th Duan, awarded by the Shaolin Wushu Association and its Expert Committee',
+        'Has performed in and choreographed several kung fu films',
+      ],
+      zh: [
+        '嵩山少林寺第三十四代俗家弟子',
+        '中国武术协会咏春拳一级教练证书',
+        '中国武术协会武术一级教练证书',
+        '少林武术协会、少林武术专家委员会授予六段段位',
+        '参演并指导多部功夫影片',
+      ],
+    },
+    bio: {
+      en: [
+        {
+          key: 'about',
+          blocks: [
+            {
+              type: 'p',
+              text: 'Master Shi Yanpeng is a 34th-generation lay disciple of the Shaolin Temple on Mount Song, China. He has devoted his life to preserving and passing on the substance and the precepts of authentic Shaolin martial arts.',
+            },
+            {
+              type: 'p',
+              text: 'He holds first-class coaching certificates in Wing Chun and Wushu from the Chinese Wushu Association, and has been awarded the 6th Duan rank by the Shaolin Wushu Association and its Expert Committee — a rare level of qualification among martial artists.',
+            },
+            {
+              type: 'p',
+              text: 'Beyond teaching, he has performed in and choreographed several kung fu films, bringing genuine Shaolin technique to the screen and the spirit of Chinese kung fu to a wider audience.',
+            },
+          ],
+        },
+        {
+          key: 'teaching',
+          blocks: [
+            {
+              type: 'p',
+              text: 'In every class he demands precise technique, but his deeper focus is on cultivating inner strength, martial virtue (武德) and the unity of body and mind. Patient, clear and focused, he leads his students into a living tradition.',
+            },
+            {
+              type: 'p',
+              text: 'His aim is simple: to pass on authentic Shaolin and traditional Chinese kung fu to every student who comes with sincerity and determination.',
+            },
+          ],
+        },
+      ],
+      zh: [
+        {
+          key: 'about',
+          blocks: [
+            { type: 'p', text: '释延朋师傅是中国嵩山少林寺第三十四代俗家弟子，毕生致力于传承与弘扬正统少林武术的内涵与戒规。' },
+            {
+              type: 'p',
+              text: '他持有中国武术协会颁发的咏春拳与武术一级教练证书，并获少林武术协会、少林武术专家委员会授予六段段位，在武术修习者当中属于难得的资历。',
+            },
+            {
+              type: 'p',
+              text: '除教学之外，延朋师傅还曾参演并指导多部功夫影片，将原汁原味的少林功夫与技法搬上银幕，向更广的大众传递中国功夫的精神。',
+            },
+          ],
+        },
+        {
+          key: 'teaching',
+          blocks: [
+            {
+              type: 'p',
+              text: '每一堂课上，他不光讲究招式的精准，更着重引导学员修内力、立武德，追求身心合一。他耐心、通透、专注，带领学员走入鲜活的传统功夫传承。',
+            },
+            { type: 'p', text: '他的初心质朴而厚重：把正宗的少林功夫与中国传统功夫传给每一位心怀诚意、意志坚定的求学者。' },
+          ],
+        },
+      ],
+    },
+    image: 'ypRedDoorsHigh',
+    imagePosition: '50% 45%',
+  },
   {
     slug: 'shi-yansong',
     visible: true,
@@ -276,104 +364,12 @@ export const masters: Master[] = [
     footnotes: {
       en: {
         bingdao:
-          'Bingdao (兵道): a Chinese Wushu discipline. [PLACEHOLDER: one-sentence explanation of Bingdao – to be confirmed by the school]',
+          'Bingdao (兵道): a Chinese Wushu discipline.',
       },
       zh: {},
     },
     image: 'yantaoSideKick',
     imagePosition: '62% 50%',
-  },
-
-  /**
-   * Hidden on purpose (Nov 2026): content moved here unchanged from src/content/master/{en,zh}.md.
-   * Set visible: true to show him again on the home page and /master.
-   */
-  {
-    slug: 'shi-yanpeng',
-    visible: false,
-    name: { en: 'Shi Yanpeng', zh: '释延朋' },
-    hanzi: '释延朋',
-    name_pinyin: 'Shì Yánpéng',
-    layman_name: { en: '', zh: '' },
-    title: { en: 'Master Shi Yanpeng', zh: '释延朋师傅' },
-    lineage: { en: '34th-generation lay disciple of the Shaolin Temple', zh: '少林寺第三十四代俗家弟子' },
-    credentials: {
-      en: [
-        '34th-generation lay disciple of the Shaolin Temple on Mount Song',
-        'First-class coaching certificate in Wing Chun, Chinese Wushu Association',
-        'First-class coaching certificate in Wushu, Chinese Wushu Association',
-        '6th Duan, awarded by the Shaolin Wushu Association and its Expert Committee',
-        'Has performed in and choreographed several kung fu films',
-      ],
-      zh: [
-        '嵩山少林寺第三十四代俗家弟子',
-        '中国武术协会咏春拳一级教练证书',
-        '中国武术协会武术一级教练证书',
-        '少林武术协会、少林武术专家委员会授予六段段位',
-        '参演并指导多部功夫影片',
-      ],
-    },
-    bio: {
-      en: [
-        {
-          key: 'about',
-          blocks: [
-            {
-              type: 'p',
-              text: 'Master Shi Yanpeng is a 34th-generation lay disciple of the Shaolin Temple on Mount Song, China. He has devoted his life to preserving and passing on the substance and the precepts of authentic Shaolin martial arts.',
-            },
-            {
-              type: 'p',
-              text: 'He holds first-class coaching certificates in Wing Chun and Wushu from the Chinese Wushu Association, and has been awarded the 6th Duan rank by the Shaolin Wushu Association and its Expert Committee — a rare level of qualification among martial artists.',
-            },
-            {
-              type: 'p',
-              text: 'Beyond teaching, he has performed in and choreographed several kung fu films, bringing genuine Shaolin technique to the screen and the spirit of Chinese kung fu to a wider audience.',
-            },
-          ],
-        },
-        {
-          key: 'teaching',
-          blocks: [
-            {
-              type: 'p',
-              text: 'In every class he demands precise technique, but his deeper focus is on cultivating inner strength, martial virtue (武德) and the unity of body and mind. Patient, clear and focused, he leads his students into a living tradition.',
-            },
-            {
-              type: 'p',
-              text: 'His aim is simple: to pass on authentic Shaolin and traditional Chinese kung fu to every student who comes with sincerity and determination.',
-            },
-          ],
-        },
-      ],
-      zh: [
-        {
-          key: 'about',
-          blocks: [
-            { type: 'p', text: '释延朋师傅是中国嵩山少林寺第三十四代俗家弟子，毕生致力于传承与弘扬正统少林武术的内涵与戒规。' },
-            {
-              type: 'p',
-              text: '他持有中国武术协会颁发的咏春拳与武术一级教练证书，并获少林武术协会、少林武术专家委员会授予六段段位，在武术修习者当中属于难得的资历。',
-            },
-            {
-              type: 'p',
-              text: '除教学之外，延朋师傅还曾参演并指导多部功夫影片，将原汁原味的少林功夫与技法搬上银幕，向更广的大众传递中国功夫的精神。',
-            },
-          ],
-        },
-        {
-          key: 'teaching',
-          blocks: [
-            {
-              type: 'p',
-              text: '每一堂课上，他不光讲究招式的精准，更着重引导学员修内力、立武德，追求身心合一。他耐心、通透、专注，带领学员走入鲜活的传统功夫传承。',
-            },
-            { type: 'p', text: '他的初心质朴而厚重：把正宗的少林功夫与中国传统功夫传给每一位心怀诚意、意志坚定的求学者。' },
-          ],
-        },
-      ],
-    },
-    image: 'yanpengEarlyYears',
   },
 ];
 

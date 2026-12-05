@@ -1,5 +1,5 @@
 /**
- * The photos on the Daily life page – ids from src/data/photos.ts, in display order, in two groups.
+ * The photos on the Gallery page – ids from src/data/photos.ts, in display order, in two groups.
  * To add a photo: put it in src/assets/photos/gallery/, register it (with both alt texts) in
  * photos.ts, then list its id here.
  */

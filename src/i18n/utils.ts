@@ -32,7 +32,7 @@ export const weeksLabel = (lang: Lang, weeks: number): string => {
 export const routes = {
   home: '',
   master: 'master',
-  dailyLife: 'daily-life',
+  gallery: 'gallery',
   training: 'training',
   apply: 'apply',
   contact: 'contact',

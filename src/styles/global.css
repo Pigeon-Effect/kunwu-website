@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------
-   Kunwu – one column, one typeface, ink on paper.
+   Kunwu – one column of rounded cards, one typeface, ink on paper.
 
    Typeface: Source Serif 4 for Latin and Noto Serif SC (Source Han Serif) for Chinese – one design in two
    scripts: Source Han Serif's own Latin is Source Serif. One weight (400). The @font-face rules are in
@@ -12,14 +12,18 @@
      paper      #F7F5F0  the page, a warm white
      ink        #1C1B19  text (16:1 on paper)
      ink-soft   #66615A  secondary text (5.6:1 on paper)
-     line       hairlines
+     card       #FDFCFA  the cards everything stands in, a shade lighter than the paper
+     line       hairlines and the cards' edges
+     track      the groove of the menu and the language switch
    ------------------------------------------------------------------ */
 @theme {
   --color-*: initial;
   --color-paper: #f7f5f0;
   --color-ink: #1c1b19;
   --color-ink-soft: #66615a;
-  --color-line: rgb(28 27 25 / 0.14);
+  --color-card: #fdfcfa;
+  --color-line: rgb(28 27 25 / 0.12);
+  --color-track: rgb(28 27 25 / 0.055);
   --color-white: #ffffff;
   --color-black: #000000;
   --color-transparent: transparent;
@@ -32,9 +36,20 @@
 }
 
 :root {
-  /* the one column everything stands in */
-  --col: 38rem;
-  --gutter: 1.5rem;
+  /* the one column everything stands in (the text inside the cards keeps a measure of about 38rem) */
+  --col: 42rem;
+  --gutter: 1rem;
+  /* rounded corners: cards, and what sits inside them (photos, buttons' neighbours) */
+  --r-card: 1.125rem;
+  --r-inner: 0.75rem;
+  /* space between cards */
+  --gap: 0.875rem;
+}
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 1.5rem;
+    --gap: 1rem;
+  }
 }
 
 @layer base {
@@ -151,23 +166,28 @@
     margin-inline: auto;
   }
 
-  /* page head: the title and one sentence */
-  .page-head {
-    padding-block: 3.5rem 2.5rem;
+  /* a card: every part of a page stands in one */
+  .card {
+    padding: clamp(1.25rem, 4.5vw, 2rem);
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: var(--r-card);
   }
-  .page-head p {
-    margin-top: 1rem;
-    color: var(--color-ink-soft);
+  .card + .card {
+    margin-top: var(--gap);
+  }
+  .card > :first-child {
+    margin-top: 0;
+  }
+  .card > h2 + *,
+  .card > h2 + p {
+    margin-top: 0.85rem;
   }
 
-  /* a section of a page, set off by space and a hairline */
-  .section {
-    padding-block: 2.75rem;
-    border-top: 1px solid var(--color-line);
-  }
-  .section > h2 + *,
-  .section > h2 + p {
-    margin-top: 1rem;
+  /* page head: the title and one sentence */
+  .page-head p {
+    margin-top: 0.75rem;
+    color: var(--color-ink-soft);
   }
 
   /* secondary text */
@@ -238,13 +258,14 @@
     padding-right: 0;
   }
 
-  /* the one kind of button: a thin frame */
+  /* the one kind of button: a thin frame, rounded */
   .button {
     display: inline-flex;
     align-items: center;
     gap: 0.5em;
-    padding: 0.55rem 1.1rem;
+    padding: 0.55rem 1.25rem;
     border: 1px solid var(--color-ink);
+    border-radius: 999px;
     background: transparent;
     color: var(--color-ink);
     font: inherit;
@@ -269,18 +290,8 @@
     display: block;
     width: 100%;
     height: auto;
+    border-radius: var(--r-inner);
     background: rgb(28 27 25 / 0.05);
-  }
-
-  /* placeholder for a missing image (e.g. the WeChat QR code) */
-  .ph-box {
-    display: grid;
-    place-items: center;
-    padding: 1rem;
-    border: 1px dashed rgb(28 27 25 / 0.3);
-    color: var(--color-ink-soft);
-    font-size: 0.875rem;
-    text-align: center;
   }
 }
 

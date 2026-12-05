@@ -20,9 +20,9 @@ original, and the photos are kept small on screen. The same goes for the 16 WeCh
 | `gallery/school-lake.jpg` | 1019×718, 93 KB | Buildings reflected in the lake | Gallery | **replace**: low resolution. Would make a good hero if an original exists. |
 | `gallery/lounge.jpg` | 1002×709, 88 KB | Lounge behind a glass wall | Gallery | **replace**: low resolution |
 | `gallery/dining-hall.jpg` | 1080×690, 183 KB | Dining hall with buffet | Gallery | **replace**: low resolution |
-| `gallery/guest-room.jpg` | 1080×748, 115 KB | Room with double bed | Gallery | **replace**: low resolution. Is this a student room? If yes, it belongs in "Where you live" on /daily-life. |
+| `gallery/guest-room.jpg` | 1080×748, 115 KB | Room with double bed | Gallery | **replace**: low resolution |
 | `gallery/banquet-room.jpg` | 1080×728, 183 KB | Private dining room, round table | Nowhere (the school group shows six photos) | **replace**: low resolution |
-| `master/early-years.jpg` | 502×744 | 释延朋, early photograph | Nowhere (entry `shi-yanpeng` is `visible: false`) | keep |
+| `master/early-years.jpg` | 502×744 | 释延朋, early photograph | Nowhere | keep |
 | `master/side-kick.jpg` | 3000×2250 | 释延涛, side kick before a red wall | /master portrait Shi Yantao (4:5 crop), gallery | keep (sharp) |
 | `master/originals/shi-yanpeng-side-kick.jpeg` | 3968×2976 | the side kick (original; the file name predates the attribution to 释延涛) | Nowhere | keep |
 | `master/side-kick-portrait.jpg` | 1760×2200 | 4:5 crop of the above | Nowhere | can be deleted |
@@ -30,7 +30,7 @@ original, and the photos are kept small on screen. The same goes for the 16 WeCh
 
 ### Shi Yanpeng (`gallery/shi_yanpeng/`, Dec 2026)
 
-Ids in `src/data/photos.ts`. All in the gallery on /daily-life unless noted.
+Ids in `src/data/photos.ts`. All in the gallery on /gallery unless noted.
 
 | File | Size | Id – shows | Status |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Ids in `src/data/photos.ts`. All in the gallery on /daily-life unless noted.
 | `Weixin Image_…2296_4.jpg` | 1280×1707 | `ypHillBow3` – bow stance, fist by the head | **replace** |
 | `Weixin Image_…2297_4.jpg` | 1280×1707 | `ypHillSun1` – arms spread, the sun above the hills | **replace** |
 | `Weixin Image_…2299_4.jpg` | 1276×1702 | `ypBlueDoors` – black robe before blue temple doors | **replace** |
-| `Weixin Image_…2300_4.jpg` | 1276×1702 | `ypRedDoorsHigh` – white robe, bow stance, red doors | **replace** |
+| `Weixin Image_…2300_4.jpg` | 1276×1702 | `ypRedDoorsHigh` – white robe, bow stance, red doors. **Also his portrait on /master** | **replace** |
 | `Weixin Image_…2301_4.jpg` | 1276×1702 | `ypTerraceCrane` – black robe, on one leg on a terrace | **replace** |
 | `Weixin Image_…2302_4.jpg` | 1280×1707 | `ypRedDoorsLow` – white robe, low stance, red doors | **replace** |
 | `Weixin Image_…2042_4.jpg` | 1276×1702 | `ypStepsWings` – bent low, arms spread, temple steps | **replace** |

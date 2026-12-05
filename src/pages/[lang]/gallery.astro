@@ -1,0 +1,80 @@
+---
+/**
+ * /gallery – the photos (the masters at practice, the school) and, once there are some, short video clips.
+ * Order and groups: src/data/gallery.ts.
+ */
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import { gallery } from '../../data/gallery';
+import { videos, channels } from '../../data/videos';
+import { asset, getLangStaticPaths, useT, type Lang } from '../../i18n/utils';
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+
+const clips = await Promise.all(
+  videos.map(async (v) => ({
+    ...v,
+    posterUrl: (await getImage({ src: v.poster, width: 960, format: 'webp' })).src,
+  })),
+);
+---
+
+<Base lang={lang} title={t.meta.gallery.title} description={t.meta.gallery.description} route="gallery">
+  <header class="col card page-head">
+    <h1>{t.gallery.title}</h1>
+    <p>{t.gallery.lede}</p>
+  </header>
+
+  <Gallery groups={gallery} lang={lang} />
+
+  {
+    (clips.length > 0 || channels.length > 0) && (
+      <section class="col card" aria-labelledby="videos-title">
+        <h2 id="videos-title">{t.gallery.videosTitle}</h2>
+        <p class="soft">{t.gallery.videosLede}</p>
+        <div class="clips">
+          {clips.map((c) => (
+            <figure>
+              <video controls playsinline preload="none" poster={c.posterUrl} width={c.width} height={c.height}>
+                <source src={asset(c.file)} type="video/mp4" />
+              </video>
+              <figcaption class="soft small">{c.title[lang]}</figcaption>
+            </figure>
+          ))}
+        </div>
+        {channels.length > 0 && (
+          <p>
+            {channels.map((c) => (
+              <a href={c.url} rel="noopener" class="channel">
+                {c.label} ↗
+              </a>
+            ))}
+          </p>
+        )}
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .clips {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .clips video {
+    width: 100%;
+    border-radius: var(--r-inner);
+    background: var(--color-ink);
+  }
+  .clips figcaption {
+    margin-top: 0.4rem;
+  }
+  .channel + .channel {
+    margin-left: 1.5rem;
+  }
+</style>
