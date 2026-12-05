@@ -22,37 +22,41 @@ Location: Heze, Shandong, China.
 ## Hard rules (China compatibility)
 - NO Google services: no Google Fonts, Maps, Analytics, reCAPTCHA, YouTube embeds.
 - NO external CDNs for JS/CSS. Everything self-hosted and bundled.
-- Chinese body text uses system fonts only: `"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif`.
-- Chinese display type (headings, names, seals, labels) uses Noto Serif SC, self-hosted as ONE subset woff2 built by `npm run fonts` (`src/assets/fonts/kunwu-serif-sc.woff2`). Never load the full font.
-- Latin display font: Cormorant Garamond, self-hosted via @fontsource (latin + latin-ext for pinyin), one family only.
-- Images via Astro `<Image>` / `<Picture>` (AVIF + WebP, lazy loading, explicit sizes).
+- One typeface, in its two scripts: Source Serif 4 for Latin (@fontsource, latin + latin-ext for pinyin, regular only) and Noto Serif SC (Source Han Serif) for Chinese. No other fonts. English pages: Source Serif first; Chinese pages: Noto Serif SC first (full-width punctuation).
+- Chinese font = never the full font: after `astro build`, `scripts/fonts.mjs` subsets Noto Serif SC per language to exactly the characters the built pages show (`dist/fonts/han-en.woff2`, `han-zh.woff2`, plus `-extra` for rare characters the "chinese-simplified" cut lacks, e.g. 黐), hashed. Part of `npm run build`.
+- Images via Astro `<Picture>` (`Photo`: AVIF + WebP, lazy loading, never wider than the original).
 - Videos: short compressed MP4 (H.264, <5 MB each), self-hosted, `preload="none"` with poster image. External links to YouTube / Bilibili allowed as plain links only.
 - Maps: static image or OpenStreetMap link, no embed.
-- Minimal JavaScript. Prefer zero-JS pages; islands only where needed (e.g. mobile menu, language switch).
+- Minimal JavaScript. Zero-JS pages except: the gallery's photo viewer, and the online forms (pdf-lib, loaded only when a PDF is made).
 
 ## Pages (both languages)
-1. Home – hero (a painted landscape), short intro (武德), call to action "Book your training". Only that: masters, programs, daily life and contact are separate pages, never sections of the home page
+1. Home – only the name 坤武功夫, the full name and place, one photograph (Shi Yanpeng in meditation) and one line. Nothing else: no sections, no buttons.
 2. Masters – 释延淞 and 释延涛 (data in `src/data/masters.ts`; 释延朋 kept there with `visible: false`)
-3. Daily life – daily schedule (timeline), photo gallery, video clips
-4. Training & prices – programs (Shaolin Kung Fu, Tai Chi, MMA, Wing Chun), durations, prices, what's included (accommodation, meals)
-5. Book – program selection → Stripe Payment Link per program/duration
-6. FAQ – visa, arrival, equipment, language, health requirements
-7. Contact – address, WeChat QR code, email
+3. Daily life – daily schedule (table), living / food / rest, photo gallery (Shi Yanpeng's photos, the masters, the school), video clips (hidden until there are some)
+4. Training – what every stay includes, then the programs (Shaolin Kung Fu, Tai Chi, MMA, Wing Chun): description, what you train, durations and prices
+5. Apply (`/apply/`) – 1 application form, 2 medical confirmation (each: fill in online → download the school's PDF with the answers on its lines, or download the blank PDF), 3 send the forms and pay (Stripe Payment Link per program/duration)
+6. FAQ – content in `src/content/faq/`, no page yet
+7. Contact – address (the Chinese address large, for a taxi driver), WeChat QR code, email, phone
+8. Legal notice (`/legal/`) – site operator, privacy, booking terms, photographs, fonts
 
-## Design direction (traditional painting on rice paper, Nov 2026)
-- The navigation bar is a panel of carved cinnabar lacquer (剔红): a rounded lip, a field of 天锦 sky brocade (small diamonds, a flower raised in each), a band of 回纹 key fret, lit from the upper left and casting a shadow on the paper – rendered from a height map by `npm run lacquer` (scripts/lacquer/lacquer.mjs → `src/assets/lacquer/tihong.webp`, a 420 CSS px tile at 2×). Links in gold (like 戗金 inscriptions), Book a raised black-lacquer plaque edged in gold, the logo on a paper title slip (题签) pasted on. It slides away while scrolling down and returns at once on any scroll up (Base.astro).
-- The footer is the bottom of a hanging scroll (地头: mounting silk, the roller 地杆 with knobs 轴头).
-- The page is real rice paper, a warm white: `src/assets/paper/rice-paper.webp` (1400 px) and `rice-paper@2x.webp` (2800 px, swapped in after load on dense screens via `html.paper-hd`), one seamless 1400 CSS px tile made by `npm run paintings` (scripts/paintings/paper.mjs) from `src/assets/photos/background/background_ricepaper.jpg`: extended at the photo's own resolution by image quilting (turned/mirrored pieces joined along minimum-error cuts) – never stretched – then made seamless and whitened; plus a fine SVG grain in `global.css`.
-- Decoration = subtle but detailed excerpts of real traditional paintings (`src/assets/photos/chinese_traditional_paintings/`, all CC0 / public domain): cut out, their old paper removed, edges dissolved like mist, multiplied into the paper (`Painting`; data and credits in `src/data/paintings.ts`; made by `npm run paintings`, scripts/paintings/). One theme per page: home 山水 landscape · masters 花木 plants and trees · programs 翎毛 animals · contact 海 the sea · daily life 人物 people · book 行旅 travellers. The footer credits what each page shows. One painting per screen; an inscription (the vertical calligraphy) stands in a painting's empty space or beside it, never on its figures. Paintings are never cut: every motif lies whole inside its excerpt (what the source's own edge cuts dissolves into mist), and no painting bleeds off the page or lies under text.
-- The home landscape is the school's own picture `src/assets/photos/header/kungfu_landscape_4x.jpg` (a figure in a bow stance on a stone bridge; open mist on the left for the name). `scripts/paintings/hero.mjs` removes its paper, dissolves its edges and paints out its pseudo-inscription (malformed characters); two formats: wide (whole) and tall (its right part, portrait screens). It is never cropped: it stands at the bottom right, as wide as the screen or as tall as the first screen. Where its inscription stood, the page writes Wang Wei's 行到水穷处 / 坐看云起时 in the site's brush.
-- Tokens (`src/styles/global.css`): `paper` #F2EFE8 (the sheet's mean tone) · `paper-deep` a translucent deeper shade · `rice` #FAF6EF text on cinnabar and silk · `ink` #1F1C18 · `ink-soft` #5A5348 secondary text · `ink-faint` #8C8376 ornaments only · `vermilion` #B0392A cinnabar: seals, the primary button, hover marks · `silk` #4C4639 / `silk-light` the footer's mounting · `lacquer` #7B2219 the nav bar · `gold` #ECD3A0 / `gold-bright` letters on the lacquer.
-- Our own brush (`npm run ink`, scripts/ink/): only the dry stroke of `BrushRule` and the calligraphy. Do not add new kinds of decoration beyond the painting excerpts and the nav bar's lacquer.
-- Seals (`Seal`, `src/lib/seal.ts`): worn hand-stamped look. 白文 (`bai`) for names – the logo 坤武功夫 and the masters; 朱文 (`zhu`) for all other marks. New seal characters: `npm run seal-glyphs`. Logo/favicons/social image: `npm run icons`.
-- Calligraphy (`Calligraphy`): titles in brush calligraphy, written stroke by stroke in the correct stroke order. Each stroke is painted ink (`npm run calligraphy`, scripts/ink/calligraphy.mjs → `src/assets/calligraphy/`, `src/data/calligraphy.json`; structure and order from Make Me a Hanzi via `hanzi-writer-data`). New title characters: add the text in that script and re-run. Used for the hero 坤武功夫, home section titles, inner page heads, master names; the 未曾学艺 inscription and the Wang Wei couplet in the same hand, unanimated. Only the hero and page heads load their ink eagerly.
-- Section labels "(wǔ dé) 武德" (`SectionLabel`). The twelve-branch day ring only on /daily-life.
-- Photos get the `.aged` print toning; master portraits sit in a `.mount`. Never shown larger than native size where avoidable; see `images.todo.md`.
-- Motion subtle: `.reveal` on a few elements, a painting comes into focus once when it loads; respect `prefers-reduced-motion`.
-- Weight: paintings below the first screen load on approach (`Painting` default `load="defer"`); AVIF quality stays low (a soft ink painting looks the same) – keep every page ≥ 95 in Lighthouse mobile.
+## Forms (LaTeX)
+- One definition for both the PDF and the online form: `src/data/forms.ts` (sections, fields, texts in en + zh).
+- `npm run forms` (`scripts/forms/build.mjs` + `kunwu-form.sty`, XeLaTeX with fontspec/xeCJK/hyperref) writes fillable PDFs `public/forms/kunwu-{application,medical}-form-{en,zh}.pdf` – the same two typefaces as the site, subset. Needs a TeX distribution (MiKTeX/TeX Live) with xelatex; outputs are committed. Re-run after changing forms.ts.
+- On the site, `FormFill.astro` renders the same fields; `src/lib/fill-pdf.ts` writes the answers onto the PDF's lines in the browser (Latin in Helvetica, Chinese drawn through a canvas) and removes the form fields. Nothing is sent anywhere. Field names: camelCase (hyperref drops `_`); a choice's box is `name + Value` (`pdfName`).
+- Signatures and the doctor's part stay handwritten on the printed form.
+
+## Design direction (clarity and simplicity, Dec 2026)
+- The spirit is Chan: nothing that is not needed. Warm white paper, black ink, one typeface, one column, hairlines. No logo, no ornaments, no paintings, no textures, no carved or decorated bars, no seals, no calligraphy images, no coloured accents.
+- One centred column (`.col`, `--col` 38rem) for everything – header, text, photos, footer. Nothing runs the full width of the screen.
+- Header: the name as plain text (home link) on the left, the five pages (Masters, Daily life, Training, Apply, Contact) and the other language on the right; on phones the pages on their own line below, spread evenly. Current page: ink with a thin underline. On the home page the name's place stays empty (the page itself is the name). Zero JS.
+- Footer: one hairline, one line of small print (© year, the school's names) and the link to the legal notice.
+- No buttons or calls to action that lead to other pages – the menu is the only way between pages. The only framed elements are actions within a page (open the online form, download the PDF).
+- Tokens (`src/styles/global.css`): `paper` #F7F5F0 · `ink` #1C1B19 · `ink-soft` #66615A secondary text · `line` hairlines (ink at 14 %). Headings regular weight, set by size and space alone; Chinese headings slightly tracked.
+- Photos: plain, unframed, untoned; master portraits 4:5, gallery tiles 3:4 in an even grid (3 / 2 columns). Keep the number of photos per gallery group a multiple of 6 so the rows close on phones and desktops.
+- Favicon / touch icons: ☷, the trigram kun (坤), three broken ink bars on paper. Social image: the home photograph and the name. Both made by `npm run icons` (`scripts/icons.mjs`).
+- Motion: none beyond hover colour changes; respect `prefers-reduced-motion`.
+- Weight: keep every page ≥ 95 in Lighthouse mobile. The home photo is the only eager image.
+- The previous design (lacquer nav bar, paintings, calligraphy, seals) is kept on the branch `archive/lacquer-design`, not in `main`.
 
 ## Conventions
 - Accessible: semantic HTML, alt text in both languages, visible focus, `prefers-reduced-motion` respected.

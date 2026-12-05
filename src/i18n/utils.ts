@@ -34,8 +34,9 @@ export const routes = {
   master: 'master',
   dailyLife: 'daily-life',
   training: 'training',
-  book: 'book',
+  apply: 'apply',
   contact: 'contact',
+  legal: 'legal',
 } as const;
 export type RouteKey = keyof typeof routes;
 

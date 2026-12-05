@@ -1,0 +1,451 @@
+---
+/**
+ * One of the two application forms, to fill in on the page and download as the school's PDF with the answers
+ * written on its lines (src/lib/fill-pdf.ts, in the browser – nothing is sent). The fields, their order and
+ * their texts come from src/data/forms.ts, like the PDF itself, so the two always match.
+ *
+ * Without JavaScript the form cannot make a PDF; the blank PDF next to it always can be downloaded.
+ */
+import { readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { PDFDocument } from 'pdf-lib';
+import { formPdf, otherLabel, otherTextName, pdfName, yesNoLabels, type FormDef, type Item } from '../data/forms';
+import { asset, fill, useT, type Lang } from '../i18n/utils';
+
+interface Props {
+  form: FormDef;
+  lang: Lang;
+}
+
+const { form, lang } = Astro.props;
+const t = useT(lang);
+const id = (name: string) => `${form.id}-${name}`;
+const zh = lang === 'zh';
+
+// the blank PDF: its size and page count, read at build time
+const file = join(process.cwd(), 'public', formPdf(form, lang));
+const bytes = readFileSync(file);
+const pages = (await PDFDocument.load(bytes)).getPageCount();
+const size = `${Math.round(statSync(file).size / 1024)} KB`;
+const pdfUrl = asset(formPdf(form, lang));
+
+const span = (item: Item) => ('width' in item && item.width === 0.5 ? 'half' : 'width' in item && item.width === 0.33 ? 'third' : 'full');
+const yesNo = (order?: 'yes-no' | 'no-yes') => (order === 'no-yes' ? (['no', 'yes'] as const) : (['yes', 'no'] as const));
+---
+
+<div class="formfill">
+  <details>
+    <summary>{t.forms.fill}</summary>
+    <form data-fill={pdfUrl} data-file={`${form.file}-${lang}`}>
+      {
+        form.sections.map((section) => (
+          <fieldset class="sec">
+            <legend>{section.title[lang]}</legend>
+            {section.by === 'doctor' ? (
+              <p class="soft small full">{t.forms.byDoctor}</p>
+            ) : (
+              section.items.map((item) => {
+                switch (item.kind) {
+                  case 'text':
+                    return (
+                      <div class:list={['field', span(item)]}>
+                        <label for={id(item.name)}>{item.label[lang]}</label>
+                        <input
+                          id={id(item.name)}
+                          name={item.name}
+                          type={item.type ?? 'text'}
+                          autocomplete={item.autocomplete ?? 'off'}
+                          required={item.required}
+                        />
+                      </div>
+                    );
+                  case 'lines':
+                    return (
+                      <div class="field full">
+                        <label for={id(item.name)}>{item.label[lang]}</label>
+                        <textarea id={id(item.name)} name={item.name} rows={item.lines + 1} data-lines={item.lines} />
+                      </div>
+                    );
+                  case 'choice':
+                    return (
+                      <fieldset class:list={['field choice', span(item)]}>
+                        <legend>{item.label[lang]}</legend>
+                        <div class="options">
+                          {item.options.map((o) => (
+                            <label class="opt">
+                              {item.multiple ? (
+                                <input type="checkbox" name={pdfName(item.name, o.value)} data-pdf={pdfName(item.name, o.value)} />
+                              ) : (
+                                <input type="radio" name={item.name} value={o.value} data-pdf={pdfName(item.name, o.value)} />
+                              )}
+                              {o.label[lang]}
+                            </label>
+                          ))}
+                          {item.other && (
+                            <span class="opt other">
+                              <label class="opt">
+                                {item.multiple ? (
+                                  <input type="checkbox" name={pdfName(item.name, 'other')} data-pdf={pdfName(item.name, 'other')} />
+                                ) : (
+                                  <input type="radio" name={item.name} value="other" data-pdf={pdfName(item.name, 'other')} />
+                                )}
+                                {otherLabel[lang]}
+                                {zh ? '：' : ':'}
+                              </label>
+                              <input type="text" name={otherTextName(item.name)} aria-label={otherLabel[lang]} class="short" />
+                            </span>
+                          )}
+                        </div>
+                      </fieldset>
+                    );
+                  case 'yesno':
+                    return (
+                      <div class="field full">
+                        <fieldset class="choice yesno">
+                          <legend>{item.label[lang]}</legend>
+                          <div class="options">
+                            {yesNo(item.order).map((v) => (
+                              <label class="opt">
+                                <input type="radio" name={item.name} value={v} data-pdf={pdfName(item.name, v)} />
+                                {yesNoLabels[v][lang]}
+                              </label>
+                            ))}
+                          </div>
+                        </fieldset>
+                        {item.details &&
+                          ((item.details.lines ?? 1) > 1 ? (
+                            <div class="details">
+                              <label for={id(item.details.name)}>{item.details.label[lang]}</label>
+                              <textarea
+                                id={id(item.details.name)}
+                                name={item.details.name}
+                                rows={item.details.lines! + 1}
+                                data-lines={item.details.lines}
+                              />
+                            </div>
+                          ) : (
+                            <div class="details">
+                              <label for={id(item.details.name)}>{item.details.label[lang]}</label>
+                              <input id={id(item.details.name)} name={item.details.name} type="text" />
+                            </div>
+                          ))}
+                      </div>
+                    );
+                  case 'confirm':
+                    return (
+                      <label class="field full confirm">
+                        <input type="checkbox" name={item.name} data-pdf={item.name} />
+                        <span>{item.label[lang]}</span>
+                      </label>
+                    );
+                  case 'note':
+                    return (
+                      <div class="field full note">
+                        <p>{item.text[lang]}</p>
+                        {item.list && (
+                          <ul class="list">
+                            {item.list.map((l) => (
+                              <li>{l[lang]}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  case 'sign':
+                    return <p class="field full soft small">{fill(t.forms.byHand, { label: item.label[lang] })}</p>;
+                }
+              })
+            )}
+          </fieldset>
+        ))
+      }
+
+      <div class="submit">
+        <button type="submit" class="button" data-busy={t.forms.busy}>{t.forms.download}</button>
+        <p class="status small" role="status" aria-live="polite" data-done={t.forms.done} data-error={t.forms.error}></p>
+        <p class="soft small">{t.forms.privacy}</p>
+      </div>
+    </form>
+  </details>
+
+  <p class="blank">
+    <a href={pdfUrl} download>{t.forms.blank}</a>
+    <span class="soft small">{fill(t.forms.blankInfo, { pages, size })}</span>
+  </p>
+</div>
+
+<script>
+  import type { Answers } from '../lib/fill-pdf';
+
+  /** The answers, by PDF field name: text as typed, boxes ticked or not */
+  const collect = (form: HTMLFormElement): Answers => {
+    const answers: Answers = {};
+    for (const el of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')) {
+      if (el instanceof HTMLInputElement && (el.type === 'checkbox' || el.type === 'radio')) {
+        if (el.checked) answers[el.dataset.pdf ?? el.name] = true;
+      } else if (el.name && el.value.trim()) {
+        answers[el.name] = el.value.trim();
+      }
+    }
+    return answers;
+  };
+
+  const save = (bytes: Uint8Array, name: string) => {
+    const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  };
+
+  const fileName = (base: string, person: string) => {
+    const who = person
+      .normalize('NFKC')
+      .replace(/[\\/:*?"<>|]+/g, '')
+      .trim()
+      .replace(/\s+/g, '-')
+      .slice(0, 40);
+    return `${base}${who ? `-${who}` : ''}.pdf`;
+  };
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-fill]')) {
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const status = form.querySelector<HTMLElement>('[role=status]')!;
+    const label = button.textContent;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      button.disabled = true;
+      button.textContent = button.dataset.busy ?? label;
+      status.textContent = '';
+      try {
+        const answers = collect(form);
+        const lines = Object.fromEntries(
+          [...form.querySelectorAll<HTMLTextAreaElement>('textarea[data-lines]')].map((t) => [t.name, Number(t.dataset.lines)]),
+        );
+        const [{ fillPdf, canvasRaster }, template] = await Promise.all([
+          import('../lib/fill-pdf'),
+          fetch(form.dataset.fill!).then((r) => {
+            if (!r.ok) throw new Error(`${r.status} ${r.url}`);
+            return r.arrayBuffer();
+          }),
+        ]);
+        const pdf = await fillPdf(template, answers, { lines, raster: canvasRaster() });
+        save(pdf, fileName(form.dataset.file!, String(answers.fullName ?? '')));
+        status.textContent = status.dataset.done ?? '';
+      } catch (err) {
+        console.error(err);
+        status.textContent = status.dataset.error ?? '';
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>
+
+<style>
+  details {
+    margin-top: 1.25rem;
+  }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    cursor: pointer;
+    list-style: none;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--color-ink);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+' / '';
+    color: inherit;
+  }
+  details[open] summary::after {
+    content: '−' / '';
+  }
+  summary:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  form {
+    margin-top: 1.5rem;
+  }
+  .sec {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.1rem 1.25rem;
+    margin: 0;
+    padding: 1.5rem 0 1.75rem;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    min-width: 0;
+  }
+  .sec > legend {
+    float: left;
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 0.25rem;
+    font-size: 1.0625rem;
+  }
+  .full {
+    grid-column: 1 / -1;
+  }
+  .half {
+    grid-column: span 3;
+  }
+  .third {
+    grid-column: span 2;
+  }
+  @media (max-width: 34rem) {
+    .half,
+    .third {
+      grid-column: 1 / -1;
+    }
+  }
+  .field {
+    min-width: 0;
+  }
+  fieldset.field,
+  .yesno {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  label,
+  .choice > legend,
+  .yesno > legend {
+    display: block;
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .yesno > legend {
+    font-size: 1rem;
+    color: var(--color-ink);
+  }
+
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  input[type='date'],
+  textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.15rem;
+    padding: 0.3rem 0.1rem;
+    border: 0;
+    border-bottom: 1px solid rgb(28 27 25 / 0.35);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    line-height: 1.75;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type='date'] {
+    min-height: 2.4rem;
+  }
+  textarea {
+    resize: none;
+    /* ruled like the paper form */
+    padding-top: 0;
+    border-bottom: 0;
+    line-height: 2rem;
+    background: repeating-linear-gradient(to bottom, transparent 0 calc(2rem - 1px), rgb(28 27 25 / 0.35) calc(2rem - 1px) 2rem);
+    background-attachment: local;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-bottom-color: var(--color-ink);
+    background-color: rgb(28 27 25 / 0.04);
+  }
+  textarea:focus-visible {
+    background-color: transparent;
+    box-shadow: 0 0 0 1px var(--color-ink);
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-top: 0.35rem;
+  }
+  .opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-ink);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .other {
+    flex: 1 1 12rem;
+    gap: 0.6rem;
+  }
+  .other .short {
+    flex: 1;
+    min-width: 6rem;
+    margin-top: 0;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--color-ink);
+  }
+  .details {
+    margin-top: 0.6rem;
+    padding-left: 1.5rem;
+  }
+  .confirm {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    color: var(--color-ink);
+    font-size: 1rem;
+  }
+  .confirm input {
+    flex: none;
+    transform: translateY(0.15rem);
+  }
+  .note > * + * {
+    margin-top: 0.6em;
+  }
+
+  .submit {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .submit > * + * {
+    margin-top: 0.75rem;
+  }
+  .status:empty {
+    display: none;
+  }
+
+  .blank {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin-top: 1rem;
+  }
+</style>

@@ -30,8 +30,6 @@ export interface Master {
   slug: string;
   /** false = kept in the data, not shown anywhere on the site */
   visible: boolean;
-  /** one hanzi for the seal */
-  seal: string;
   name: L<string>;
   /** 释延淞 */
   hanzi: string;
@@ -40,23 +38,20 @@ export interface Master {
   /** role line under the name */
   title: L<string>;
   lineage: L<string>;
-  /** 3–4 short lines for the card and the head of the bio */
+  /** 3–4 short lines at the head of the bio */
   credentials: L<string[]>;
   bio: L<BioSection[]>;
   footnotes?: L<Record<string, string>>;
-  /** portrait; null renders a seal + name placeholder */
+  /** portrait; null = none (the page then shows only the text) */
   image: PhotoId | null;
   /** CSS object-position for the portrait crop */
   imagePosition?: string;
-  /** further photos on the /master page */
-  photos?: PhotoId[];
 }
 
 export const masters: Master[] = [
   {
     slug: 'shi-yansong',
     visible: true,
-    seal: '淞',
     name: { en: 'Shi Yansong', zh: '释延淞' },
     hanzi: '释延淞',
     name_pinyin: 'Shì Yánsōng',
@@ -154,12 +149,10 @@ export const masters: Master[] = [
     },
     image: 'yansongSwordBamboo',
     imagePosition: '44% 30%',
-    photos: ['yansongBlueRobe', 'yansongGuandaoHall'],
   },
   {
     slug: 'shi-yantao',
     visible: true,
-    seal: '涛',
     name: { en: 'Shi Yantao', zh: '释延涛' },
     hanzi: '释延涛',
     name_pinyin: 'Shì Yántāo',
@@ -289,7 +282,6 @@ export const masters: Master[] = [
     },
     image: 'yantaoSideKick',
     imagePosition: '62% 50%',
-    photos: ['yantaoGuandaoTemple'],
   },
 
   /**
@@ -299,7 +291,6 @@ export const masters: Master[] = [
   {
     slug: 'shi-yanpeng',
     visible: false,
-    seal: '朋',
     name: { en: 'Shi Yanpeng', zh: '释延朋' },
     hanzi: '释延朋',
     name_pinyin: 'Shì Yánpéng',

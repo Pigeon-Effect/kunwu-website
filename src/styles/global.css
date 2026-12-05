@@ -1,112 +1,50 @@
 @import 'tailwindcss';
-/* Latin display serif – self-hosted, Latin + Latin Extended (pinyin tone marks ā ǎ ō ǔ …) */
-@import '@fontsource/cormorant-garamond/latin-500.css';
-@import '@fontsource/cormorant-garamond/latin-ext-500.css';
-@import '@fontsource/cormorant-garamond/latin-500-italic.css';
-
-/* Chinese display serif – Noto Serif SC SemiBold, subset to the glyphs the site uses
-   (scripts/subset-fonts.mjs → `npm run fonts`). Body text stays on the system sans stack. */
-@font-face {
-  font-family: 'Kunwu Serif SC';
-  src: url('../assets/fonts/kunwu-serif-sc.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF;
-}
 
 /* ------------------------------------------------------------------
-   Palette – rice paper, ink, cinnabar, mounting silk.
-     宣 paper       #F2EFE8  the paper's mean tone, a warm white (the page itself shows the real sheet:
-                             src/assets/paper/rice-paper(@2x).webp, a seamless tile – `npm run paintings`)
-     宣 paper-deep  a deeper, translucent shade of the same sheet: mounts, quiet sections
-     米 rice        #FAF6EF  text on cinnabar and on the mounting silk
-     墨 ink         #1F1C18  text (15:1 on the paper)
-     淡墨 ink-soft  #5A5348  secondary text (6.8:1 on the paper)
-     淡墨 ink-faint #8C8376  hairlines and ornaments only – never text
-     朱 vermilion   #B0392A  seals, the primary button, hover marks
-     绫 silk        #4C4639  the mounting silk of the footer (地头)
-     剔红 lacquer   #7B2219  the carved cinnabar lacquer of the navigation bar (its mean tone)
-     金 gold        #ECD3A0  letters on the lacquer, like gold-filled inscriptions (戗金); 6:1 on it
+   Kunwu – one column, one typeface, ink on paper.
+
+   Typeface: Source Serif 4 for Latin and Noto Serif SC (Source Han Serif) for Chinese – one design in two
+   scripts: Source Han Serif's own Latin is Source Serif. One weight (400). The @font-face rules are in
+   Base.astro; Chinese is cut down at build time to the characters each language's pages use
+   (scripts/fonts.mjs).
+
+   Colours:
+     paper      #F7F5F0  the page, a warm white
+     ink        #1C1B19  text (16:1 on paper)
+     ink-soft   #66615A  secondary text (5.6:1 on paper)
+     line       hairlines
    ------------------------------------------------------------------ */
 @theme {
   --color-*: initial;
-  --color-paper: #f2efe8;
-  --color-paper-deep: rgb(96 80 58 / 0.075);
-  --color-rice: #faf6ef;
-  --color-silk: #4c4639;
-  --color-silk-light: #b9ae93;
-  --color-lacquer: #7b2219;
-  --color-gold: #ecd3a0;
-  --color-gold-bright: #f6e6c2;
-  --color-ink: #1f1c18;
-  --color-ink-soft: #5a5348;
-  --color-ink-faint: #8c8376;
-  --color-vermilion: #b0392a;
-  --color-vermilion-deep: #8f2b1f;
+  --color-paper: #f7f5f0;
+  --color-ink: #1c1b19;
+  --color-ink-soft: #66615a;
+  --color-line: rgb(28 27 25 / 0.14);
   --color-white: #ffffff;
   --color-black: #000000;
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
-  /* Latin in Cormorant, hanzi fall through to the Noto Serif SC subset */
-  --font-display: 'Cormorant Garamond', 'Kunwu Serif SC', 'Songti SC', 'STSong', 'Noto Serif CJK SC',
-    'Source Han Serif SC', Georgia, serif;
-  --font-hanzi: 'Kunwu Serif SC', 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
-
-  --breakpoint-xs: 26rem;
-  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font-*: initial;
+  --font-serif: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  /* Chinese pages: hanzi and Chinese punctuation (full-width quotes) from Noto Serif SC, Latin from Source Serif */
+  --font-serif-zh: 'Noto Serif SC', 'Source Serif 4', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
 }
 
-/* The mounting silk of the header and footer (天头 / 地头): sheen, a woven ruyi-cloud damask, fine
-   horizontal threads – and the key-fret (回纹) of the narrow border strip (隔水). */
 :root {
-  --silk:
-    /* sheen: silk catches the light along its upper part */
-    linear-gradient(to bottom, rgb(255 246 225 / 0.1), rgb(255 246 225 / 0) 45%, rgb(0 0 0 / 0.08)),
-    /* woven damask: small ruyi clouds on a diagonal lattice, tone on tone */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='40'%3E%3Cg fill='%23e8dcc0' fill-opacity='.075'%3E%3Cpath id='c' d='M4 15c-2.6 0-2.6-4 .4-4 0-3.2 4.4-4 5.6-1.4 1-3.4 6.6-3.4 6.8.6 3.4-1 5 2.6 2.8 4.6-1 2-4.2 1.4-4.4.2-1 2-5 2-5.6.2-1.8 1.8-4.6 1.4-5.6-.2z'/%3E%3Cuse href='%23c' x='28' y='20'/%3E%3C/g%3E%3Cg fill='none' stroke='%23e8dcc0' stroke-opacity='.09' stroke-width='.8'%3E%3Cpath id='s' d='M10.4 10.6c.8 1.8 3.6 1.6 3.4-.4'/%3E%3Cuse href='%23s' x='28' y='20'/%3E%3C/g%3E%3C/svg%3E"),
-    /* the weave: fine horizontal threads */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .03' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
-  --fret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M.5 6.5V.5h8v4h-5v-2h3M0 6.5h12' fill='none' stroke='%233c3122' stroke-opacity='.42' stroke-width='.9'/%3E%3C/svg%3E");
-  /* the paper's finest grain (fibre pulp), over the photographed sheet */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .33 0 0 0 0 .27 0 0 0 1.6 -.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* the one column everything stands in */
+  --col: 38rem;
+  --gutter: 1.5rem;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-padding-top: 5rem;
-    background-color: var(--color-paper);
-    /* the sheet: a seamless 1400 px tile of real rice paper, grown from the photo at its own resolution
-       (extended, never stretched; no visible repeat, no seams), moving with the page like paper under the
-       ink – and over it the paper's finest grain, which compression thins, as a small SVG noise drawn at
-       the screen's own resolution */
-    background-image: var(--grain), url('../assets/paper/rice-paper.webp');
-    background-repeat: repeat;
-    background-position: 0 0, 50% 0;
-    background-size: auto, 1400px 1400px;
+    background: var(--color-paper);
+    color: var(--color-ink);
     color-scheme: light;
   }
-  /* once the page has loaded (Base.astro): the tile at the photo's full resolution on screens with more than
-     one device pixel per CSS pixel – every device pixel one pixel of the photographed sheet */
-  html.paper-hd {
-    background-image: var(--grain), image-set(url('../assets/paper/rice-paper.webp') 1x, url('../assets/paper/rice-paper@2x.webp') 2x);
-  }
-
-  /* age: the edges of the sheet a little darker and warmer */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 58%, rgb(120 100 70 / 0.1) 100%);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
@@ -114,333 +52,235 @@
   }
 
   body {
-    color: var(--color-ink);
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
+    font-weight: 400;
     font-size: 1.0625rem;
-    line-height: 1.7;
+    line-height: 1.75;
+    font-kerning: normal;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-
-  :lang(zh-Hans) body,
-  body:lang(zh-Hans) {
+  html:lang(zh-Hans) body {
+    font-family: var(--font-serif-zh);
     line-height: 1.95;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
   }
 
-  .font-display,
+  /* one weight throughout: hierarchy from size and space alone */
   h1,
   h2,
-  h3 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 1.04;
-    letter-spacing: -0.005em;
+  h3,
+  strong,
+  b,
+  th {
+    font-weight: 400;
+  }
+  h1 {
+    font-size: 1.875rem;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
     text-wrap: balance;
   }
-
-  /* Chinese headings: same stack, the hanzi come from Noto Serif SC – a little air between glyphs */
-  :lang(zh-Hans) :is(.font-display, h1, h2, h3) {
-    line-height: 1.3;
-    letter-spacing: 0.06em;
+  h2 {
+    font-size: 1.3125rem;
+    line-height: 1.4;
+    text-wrap: balance;
   }
-
-  .font-hanzi {
-    font-family: var(--font-hanzi);
-    font-weight: 600;
+  h3 {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  html:lang(zh-Hans) h1 {
+    letter-spacing: 0.12em;
+  }
+  html:lang(zh-Hans) h2 {
+    letter-spacing: 0.08em;
+  }
+  p,
+  li {
+    text-wrap: pretty;
   }
 
   a {
     color: inherit;
     text-decoration-line: underline;
-    text-decoration-color: rgb(31 28 24 / 0.3);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
-    transition: text-decoration-color 200ms ease;
+    text-underline-offset: 0.22em;
+    text-decoration-color: rgb(28 27 25 / 0.3);
+    transition: text-decoration-color 0.2s;
   }
-
   a:hover {
-    text-decoration-color: var(--color-vermilion);
+    text-decoration-color: currentColor;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-vermilion);
-    outline-offset: 4px;
-    border-radius: 1px;
+    outline: 1.5px solid var(--color-ink);
+    outline-offset: 3px;
   }
-
-  /* <main> receives focus from the skip link; it is a landmark, not a control */
   main:focus {
     outline: none;
   }
 
   ::selection {
-    background: var(--color-vermilion);
-    color: var(--color-rice);
+    background: rgb(28 27 25 / 0.12);
   }
 
-  summary {
-    cursor: pointer;
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
   }
 
   hr {
     border: 0;
-    border-top: 1px solid rgb(31 28 24 / 0.12);
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Missing content, marked by the middleware – impossible to overlook, but quiet */
+  mark.ph {
+    background: rgb(232 210 140 / 0.45);
+    color: inherit;
+    padding: 0 0.15em;
   }
 }
 
 @layer components {
-  .wrap {
-    width: 100%;
-    max-width: 74rem;
+  /* the column */
+  .col {
+    width: min(100% - 2 * var(--gutter), var(--col));
     margin-inline: auto;
-    padding-inline: 1.25rem;
-  }
-  @media (min-width: 40rem) {
-    .wrap {
-      padding-inline: 2.5rem;
-    }
   }
 
-  /* Section label: "(wǔ dé) 武德" – pinyin in small caps, hanzi in the display serif, all muted */
-  .label {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.9em;
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
+  /* page head: the title and one sentence */
+  .page-head {
+    padding-block: 3.5rem 2.5rem;
+  }
+  .page-head p {
+    margin-top: 1rem;
     color: var(--color-ink-soft);
   }
-  .label-hanzi {
-    font-family: var(--font-hanzi);
-    font-weight: 600;
-    font-size: 1.05rem;
-    letter-spacing: 0.3em;
-    text-transform: none;
+
+  /* a section of a page, set off by space and a hairline */
+  .section {
+    padding-block: 2.75rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .section > h2 + *,
+  .section > h2 + p {
+    margin-top: 1rem;
   }
 
-  /* Hairline */
-  .rule {
-    border-top: 1px solid rgb(31 28 24 / 0.12);
+  /* secondary text */
+  .soft {
+    color: var(--color-ink-soft);
+  }
+  .small {
+    font-size: 0.875rem;
+    line-height: 1.6;
   }
 
-  /* Long-form text */
-  .prose-kw {
-    max-width: 40rem;
+  /* running text: paragraphs and lists */
+  .text > * + * {
+    margin-top: 1em;
   }
-  .prose-kw > * + * {
-    margin-top: 1.15em;
-  }
-  .prose-kw ul,
-  ul.prose-kw,
-  .marks {
+  .text ul,
+  ul.list {
     list-style: none;
     padding: 0;
   }
-  .prose-kw ul > li,
-  ul.prose-kw > li,
-  .marks > li {
+  .text ul > li,
+  ul.list > li {
     position: relative;
-    padding-left: 1.5em;
+    padding-left: 1.25em;
   }
-  .prose-kw ul > li + li,
-  ul.prose-kw > li + li,
-  .marks > li + li {
-    margin-top: 0.55em;
+  .text ul > li + li,
+  ul.list > li + li {
+    margin-top: 0.35em;
   }
-  /* list marker: a small cinnabar square, like a tiny seal */
-  .prose-kw ul > li::before,
-  ul.prose-kw > li::before,
-  .marks > li::before {
+  .text ul > li::before,
+  ul.list > li::before {
     content: '';
     position: absolute;
-    left: 0.1em;
-    top: 0.72em;
-    width: 0.42em;
-    height: 0.42em;
-    background: var(--color-vermilion);
+    left: 0.15em;
+    top: 0.85em;
+    width: 0.55em;
+    border-top: 1px solid var(--color-ink-soft);
+  }
+  .text h2 {
+    margin-top: 2.25rem;
+  }
+  .text h3 {
+    margin-top: 1.75rem;
   }
 
-  /* quieter list: a small ink dot instead of the cinnabar square */
-  .marks-quiet > li::before {
-    top: 0.7em;
-    width: 0.38em;
-    height: 0.38em;
-    border-radius: 50%;
-    background: var(--color-ink-soft);
+  /* tables of times and prices */
+  .rows {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .rows th,
+  .rows td {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: baseline;
+  }
+  .rows tr:first-child > * {
+    border-top: 1px solid var(--color-line);
+  }
+  .rows .num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding-right: 1.5rem;
+  }
+  .rows .end {
+    text-align: right;
+    padding-right: 0;
   }
 
-  /* Buttons. Vermilion only for the one primary action ("Book your training"). */
-  .btn {
+  /* the one kind of button: a thin frame */
+  .button {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.7em;
-    min-height: 3rem;
-    padding: 0.9em 1.9em;
-    border-radius: 1px;
-    background: var(--color-vermilion);
-    color: var(--color-rice);
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    gap: 0.5em;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    line-height: 1.4;
     text-decoration: none;
+    cursor: pointer;
     transition:
-      background-color 200ms ease,
-      color 200ms ease,
-      box-shadow 200ms ease;
+      background-color 0.2s,
+      color 0.2s;
   }
-  .btn:hover {
-    background: var(--color-vermilion-deep);
+  .button:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
-  .btn-ghost {
-    background: transparent;
-    color: var(--color-ink);
-    box-shadow: inset 0 0 0 1px rgb(31 28 24 / 0.45);
-  }
-  .btn-ghost:hover {
-    background: transparent;
-    box-shadow: inset 0 0 0 1px var(--color-vermilion);
-    color: var(--color-vermilion-deep);
-  }
-  :lang(zh-Hans) .btn {
-    font-size: 0.92rem;
-    letter-spacing: 0.28em;
+  .button[disabled] {
+    opacity: 0.5;
+    cursor: progress;
   }
 
-  /* A quiet text link with an arrow */
-  .more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6em;
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--color-ink);
-    padding-block: 0.4rem;
-    border-bottom: 1px solid rgb(31 28 24 / 0.3);
-    transition: border-color 200ms ease;
-  }
-  .more:hover {
-    border-bottom-color: var(--color-vermilion);
-  }
-  :lang(zh-Hans) .more {
-    font-size: 0.92rem;
-    letter-spacing: 0.15em;
+  /* a photo (Photo.astro) */
+  .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: rgb(28 27 25 / 0.05);
   }
 
-  /* Aged print: the photos (soft, low resolution) are toned like an old print on the same paper –
-     a little sepia, less saturation, fine grain, darker edges. Applied to a wrapper. */
-  .aged {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    background: var(--color-paper-deep);
-  }
-  .aged img {
-    filter: sepia(0.3) saturate(0.72) contrast(0.94) brightness(1.03);
-  }
-  .aged::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      radial-gradient(ellipse at center, transparent 60%, rgb(90 70 40 / 0.28) 100%),
-      rgb(242 239 232 / var(--aged-wash, 0.12));
-  }
-
-  /* Mounted like a hanging scroll: a mat of deeper paper and a hairline */
-  .mount {
-    padding: 0.6rem;
-    background: var(--color-paper-deep);
-    box-shadow:
-      inset 0 0 0 1px rgb(31 28 24 / 0.12),
-      0 18px 30px -24px rgb(60 40 10 / 0.45);
-  }
-
-  /* Ink artwork and paintings (transparent images) sit on the paper as if painted on it */
-  .ink {
-    mix-blend-mode: multiply;
-    pointer-events: none;
-    user-select: none;
-  }
-  /* a painting that loads on approach (Painting.astro): without JavaScript its <noscript> copy shows */
-  html:not(.js) picture[data-defer] {
-    display: none;
-  }
-
-  /* Placeholders: impossible to miss, easy to grep */
-  .ph {
-    background: #fbe7c2;
-    color: #6b3a10;
-    outline: 1px dashed var(--color-vermilion);
-    outline-offset: 1px;
-    padding: 0 0.3em;
-    border-radius: 2px;
-    font-size: 0.9em;
-    font-family: var(--font-sans);
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
-    overflow-wrap: anywhere;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
-  .ph-photo {
+  /* placeholder for a missing image (e.g. the WeChat QR code) */
+  .ph-box {
     display: grid;
     place-items: center;
-    padding: 1.25rem;
-    text-align: center;
-    background: var(--color-paper-deep);
-    border: 1px dashed var(--color-ink-faint);
+    padding: 1rem;
+    border: 1px dashed rgb(28 27 25 / 0.3);
     color: var(--color-ink-soft);
     font-size: 0.875rem;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-  }
-}
-
-/* ------------------------------------------------------------------
-   Motion – subtle only. Content is visible without JavaScript; the
-   reveal class only hides things once the script has marked <html class="js">.
-   ------------------------------------------------------------------ */
-@media (prefers-reduced-motion: no-preference) {
-  .js .reveal {
-    opacity: 0;
-    transform: translateY(1.5rem);
-    transition:
-      opacity 1.1s var(--ease-out-soft),
-      transform 1.1s var(--ease-out-soft);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  .js .reveal.is-in {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* ink settling into the paper: a painting comes into focus slowly, once (it is visible from the first
-     frame – never hidden, so it paints at once) */
-  .ink-in {
-    animation: ink-in 2.2s var(--ease-out-soft) both;
-    animation-delay: var(--ink-delay, 0ms);
-  }
-  @keyframes ink-in {
-    from {
-      opacity: 0.35;
-      filter: blur(5px);
-    }
+    text-align: center;
   }
 }
 
@@ -448,8 +288,8 @@
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

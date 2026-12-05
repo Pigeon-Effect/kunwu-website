@@ -1,0 +1,162 @@
+---
+/**
+ * /apply – three steps: the application form, the medical confirmation (both to fill in here and download as
+ * PDF, or blank), then sending them and paying. Prices and Stripe Payment Links: src/config/booking.ts.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FormFill from '../../components/FormFill.astro';
+import { formById } from '../../data/forms';
+import { contact } from '../../config/site';
+import { getBooking, formatPrice, isLiveLink, CURRENCY_CONFIRMED } from '../../config/booking';
+import { fill, getLangStaticPaths, intlLocale, splitId, useT, weeksLabel, type Lang } from '../../i18n/utils';
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const programs = (await getCollection('programs', (e) => splitId(e.id).lang === lang))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((e) => ({ ...e.data, booking: getBooking(e.data.program) }));
+
+const steps = [
+  { id: 'application', title: t.apply.applicationTitle, text: t.apply.applicationText, form: formById('application') },
+  { id: 'medical', title: t.apply.medicalTitle, text: t.apply.medicalText, form: formById('medical') },
+];
+const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i + 1));
+---
+
+<Base lang={lang} title={t.meta.apply.title} description={t.meta.apply.description} route="apply">
+  <header class="col page-head">
+    <h1>{t.apply.title}</h1>
+    <p>{t.apply.lede}</p>
+    <p class="small wechat">{t.forms.wechat}</p>
+  </header>
+
+  {
+    steps.map((step, i) => (
+      <section id={step.id} class="col section" aria-labelledby={`${step.id}-title`}>
+        <h2 id={`${step.id}-title`} class="step">
+          <span class="n soft" aria-hidden="true">
+            {num(i)}
+          </span>
+          {step.title}
+        </h2>
+        <p>{step.text}</p>
+        <FormFill form={step.form} lang={lang} />
+      </section>
+    ))
+  }
+
+  <section id="pay" class="col section" aria-labelledby="pay-title">
+    <h2 id="pay-title" class="step">
+      <span class="n soft" aria-hidden="true">{num(2)}</span>
+      {t.apply.sendTitle}
+    </h2>
+    <p>{t.apply.sendText}</p>
+    <dl class="send">
+      <dt class="soft">{t.apply.email}</dt>
+      <dd>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : t.contact.emailPh}</dd>
+      <dt class="soft">{t.apply.wechat}</dt>
+      <dd>{contact.wechatId ?? t.contact.wechatIdPh}</dd>
+    </dl>
+
+    <p class="pay-text">{t.apply.payText}</p>
+    {
+      programs.map((p) => (
+        <div class="program">
+          <h3>
+            {p.title}
+            {lang === 'en' && (
+              <span class="han soft" lang="zh-Hans">
+                {p.nameZh}
+              </span>
+            )}
+          </h3>
+          <table class="rows">
+            <thead class="sr-only">
+              <tr>
+                <th scope="col">{t.training.duration}</th>
+                <th scope="col">{t.training.price}</th>
+                <th scope="col">{t.apply.pay}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {p.booking.options.map((o) => {
+                const duration = weeksLabel(lang, o.weeks);
+                return (
+                  <tr id={o.id}>
+                    <th scope="row">{duration}</th>
+                    <td class="num">{o.price !== null ? formatPrice(o.price, intlLocale[lang]) : t.training.pricePh}</td>
+                    <td class="end">
+                      {isLiveLink(o.paymentLink) ? (
+                        <a href={o.paymentLink} rel="noopener" aria-label={fill(t.apply.payLabel, { program: p.title, duration })}>
+                          {t.apply.pay} →
+                        </a>
+                      ) : (
+                        <span class="soft small">{t.apply.notOpen}</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {!p.booking.confirmed && <p class="soft small note">{t.common.draftNotice}</p>}
+        </div>
+      ))
+    }
+
+    <ul class="list soft small notes">
+      <li>{t.apply.secureNote}</li>
+      {!CURRENCY_CONFIRMED && <li>{t.apply.currencyNote}</li>}
+      <li>{t.apply.policyNote}</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .step {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+  }
+  .step .n {
+    min-width: 1em;
+  }
+  .page-head .wechat {
+    margin-top: 0.5rem;
+  }
+  .send {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.75rem;
+  }
+  .pay-text {
+    margin-top: 2rem;
+  }
+  .program {
+    margin-top: 1.75rem;
+  }
+  .program h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .program .han {
+    font-size: 0.9375rem;
+    letter-spacing: 0.2em;
+  }
+  .program .rows th {
+    width: 40%;
+  }
+  .note {
+    margin-top: 0.5rem;
+  }
+  .notes {
+    margin-top: 2.25rem;
+  }
+</style>

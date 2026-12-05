@@ -1,26 +1,49 @@
 ---
+/**
+ * Every page: one column, the name and the menu above it, a line of small print below.
+ * No script – except where a page brings its own (the gallery viewer, the forms).
+ */
 import '../styles/global.css';
+import latin from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
+import latinExt from '@fontsource/source-serif-4/files/source-serif-4-latin-ext-400-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { asset, htmlLang, locales, switchLangPath, useT, type Lang, type RouteKey } from '../i18n/utils';
-import type { PaintingKey } from '../data/paintings';
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
-  /** which nav item is active */
+  /** which menu item is the current page */
   route?: RouteKey;
-  /** the painting excerpts this page shows – credited in the footer */
-  paintings?: PaintingKey[];
 }
 
-const { lang, title, description, route, paintings = [] } = Astro.props;
+const { lang, title, description, route } = Astro.props;
 const t = useT(lang);
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, Astro.site);
 const alternate = (l: Lang) => new URL(switchLangPath(pathname, l), Astro.site).href;
 const ogImage = new URL(asset('og-image.jpg'), Astro.site).href;
+
+// Chinese: Noto Serif SC, cut down after the build to the characters this language's pages use
+// (scripts/fonts.mjs writes dist/fonts/han-<lang>.woff2 and, for the odd rare character, han-<lang>-extra.woff2).
+// The dev server serves the whole font straight from node_modules.
+const HAN_RANGE =
+  'U+00B7, U+2014, U+2018-2019, U+201C-201D, U+2026, U+2E80-2FDF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF';
+const devHan = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}node_modules/@fontsource/noto-serif-sc/files/noto-serif-sc-chinese-simplified-400-normal.woff2`;
+const han = import.meta.env.DEV ? devHan : asset(`fonts/han-${lang}.woff2`);
+const hanExtra = import.meta.env.DEV ? null : asset(`fonts/han-${lang}-extra.woff2`);
+const face = (family: string, url: string, range?: string) =>
+  `@font-face{font-family:'${family}';src:url('${url}') format('woff2');font-weight:400;font-style:normal;font-display:swap${range ? `;unicode-range:${range}` : ''}}`;
+const fontCss = [
+  face('Source Serif 4', latin, 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD'),
+  face('Source Serif 4', latinExt, 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF'),
+  // declared first, so it is only consulted for a character the main subset lacks
+  hanExtra && face('Noto Serif SC', hanExtra, HAN_RANGE),
+  face('Noto Serif SC', han, HAN_RANGE),
+]
+  .filter(Boolean)
+  .join('');
 ---
 
 <!doctype html>
@@ -34,11 +57,14 @@ const ogImage = new URL(asset('og-image.jpg'), Astro.site).href;
     {locales.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={alternate(l)} />)}
     <link rel="alternate" hreflang="x-default" href={alternate('en')} />
 
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontCss} />
+
     <link rel="icon" href={asset('favicon.ico')} sizes="32x32" />
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <link rel="manifest" href={asset('site.webmanifest')} />
-    <meta name="theme-color" content="#7b2219" />
+    <meta name="theme-color" content="#f7f5f0" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={t.site.name} />
@@ -49,126 +75,36 @@ const ogImage = new URL(asset('og-image.jpg'), Astro.site).href;
     <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
-    <!-- Marks JS as available before first paint, so .reveal elements never flash. -->
-    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body class="flex min-h-dvh flex-col">
-    <a
-      href="#main"
-      class="sr-only z-[70] bg-ink px-4 py-2 text-rice focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >{t.nav.skip}</a
-    >
+  <body>
+    <a href="#main" class="skip">{t.nav.skip}</a>
     <Header lang={lang} route={route} />
-    <main id="main" class="flex-1 pt-[4.5rem]" tabindex="-1">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer lang={lang} paintings={paintings} />
-
-    <script>
-      // The header (the scroll's mounting) slides away while the page scrolls down and comes back the
-      // moment it scrolls up. It stays while the menu is open, near the top, and while it has focus.
-      const header = document.querySelector<HTMLElement>('[data-header]');
-      const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
-      if (header) {
-        let lastY = Math.max(0, window.scrollY);
-        let queued = false;
-        const set = (hidden: boolean) => header.toggleAttribute('data-hidden', hidden);
-        const update = () => {
-          queued = false;
-          const y = Math.max(0, window.scrollY);
-          const dy = y - lastY;
-          lastY = y;
-          if (menu?.open || y < header.offsetHeight || header.contains(document.activeElement)) set(false);
-          else if (dy > 3) set(true);
-          else if (dy < 0) set(false);
-        };
-        window.addEventListener(
-          'scroll',
-          () => {
-            if (!queued) {
-              queued = true;
-              requestAnimationFrame(update);
-            }
-          },
-          { passive: true },
-        );
-        header.addEventListener('focusin', () => set(false));
-        menu?.addEventListener('toggle', () => menu.open && set(false));
-      }
-
-      // What can wait: `later(ms, fn)` runs fn once the page has loaded, `ms` later, when the browser is idle –
-      // so it never competes with what the first screen needs.
-      const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 1));
-      const later = (ms: number, fn: () => void) => {
-        const go = () => setTimeout(() => idle(fn), ms);
-        if (document.readyState === 'complete') go();
-        else window.addEventListener('load', go, { once: true });
-      };
-
-      // The paper at the photo's full resolution (global.css: html.paper-hd). Screens with one device pixel
-      // per CSS pixel keep the tile they already have.
-      later(2500, () => document.documentElement.classList.add('paper-hd'));
-
-      // Mobile menu: close after choosing an item and on Escape.
-      menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && menu?.open) {
-          menu.open = false;
-          menu.querySelector('summary')?.focus();
-        }
-      });
-
-      // Calligraphy ink and paintings marked deferred load when they come near the screen – starting a moment
-      // after the page has loaded, so what the first screen needs gets the bandwidth. A painting settles in
-      // like ink.
-      const loadInk = (el: Element) =>
-        el.querySelectorAll<SVGImageElement>('image[data-href]').forEach((img) => img.setAttribute('href', img.dataset.href!));
-      const loadPainting = (pic: Element) => {
-        pic.querySelectorAll<HTMLSourceElement>('source[data-srcset]').forEach((s) => (s.srcset = s.dataset.srcset!));
-        const img = pic.querySelector<HTMLImageElement>('img[data-src]');
-        if (!img) return;
-        img.addEventListener('load', () => img.classList.add('ink-in'), { once: true });
-        img.srcset = img.dataset.srcset!;
-        img.src = img.dataset.src!;
-      };
-      const deferred = [...document.querySelectorAll('.write[data-lazy], picture[data-defer] > img')];
-      const load = (el: Element) => (el.matches('img') ? loadPainting(el.parentElement!) : loadInk(el));
-      if ('IntersectionObserver' in window) {
-        const near = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                load(entry.target);
-                near.unobserve(entry.target);
-              }
-            }
-          },
-          { rootMargin: '500px 0px' },
-        );
-        later(800, () => deferred.forEach((el) => near.observe(el)));
-      } else {
-        later(800, () => deferred.forEach(load));
-      }
-
-      // Reveal on scroll: fade/translate in once; calligraphy (.write) starts writing. Without
-      // IntersectionObserver everything shows.
-      const items = document.querySelectorAll<HTMLElement>('.reveal, .write');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-in');
-                io.unobserve(entry.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
-        );
-        items.forEach((el) => io.observe(el));
-      } else {
-        items.forEach((el) => el.classList.add('is-in'));
-      }
-    </script>
+    <Footer lang={lang} />
   </body>
 </html>
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  main {
+    flex: 1;
+  }
+  .skip {
+    position: absolute;
+    left: -100vw;
+    top: 0.75rem;
+    padding: 0.5rem 1rem;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    z-index: 10;
+  }
+  .skip:focus {
+    left: 0.75rem;
+  }
+</style>

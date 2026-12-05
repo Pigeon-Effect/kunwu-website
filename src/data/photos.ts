@@ -2,8 +2,8 @@
  * Every photo the site uses, with alt texts in both languages.
  *
  * `todoReplace: true` = low-resolution copy (WeChat re-compression, ~1000 px on the long side for
- * most). Used anyway, toned like old prints (`.aged`), never shown larger than needed – replace with
- * originals when available. The full list with dimensions and places of use is in images.todo.md.
+ * most). Used anyway, never shown larger than its own size – replace with originals when available.
+ * The full list with dimensions and places of use is in images.todo.md.
  *
  * Alt texts describe what is visible; they make no claims about places or events.
  */
@@ -20,6 +20,29 @@ import guestRoom from '../assets/photos/gallery/guest-room.jpg';
 import diningHall from '../assets/photos/gallery/dining-hall.jpg';
 import lounge from '../assets/photos/gallery/lounge.jpg';
 import banquetRoom from '../assets/photos/gallery/banquet-room.jpg';
+// Shi Yanpeng (Dec 2026). Two WeChat files are copies of HD originals and are not used:
+// Weixin Image_20261204152603_2295_4.jpg = meditation_hd.jpg, Weixin Image_20261204152616_2298_4.jpg = shi_yanpeng_004.jpg
+import ypMeditation from '../assets/photos/gallery/shi_yanpeng/meditation_hd.jpg';
+import ypTempleWall from '../assets/photos/gallery/shi_yanpeng/shi_yanpeng_001.jpg';
+import ypBambooStep from '../assets/photos/gallery/shi_yanpeng/shi_yanpeng_002.jpg';
+import ypBambooStance from '../assets/photos/gallery/shi_yanpeng/shi_yanpeng_003.jpg';
+import ypHilltopPalms from '../assets/photos/gallery/shi_yanpeng/shi_yanpeng_004.jpg';
+import ypHillBow1 from '../assets/photos/gallery/shi_yanpeng/shi_yanpeng_005.jpg';
+import ypHillBow2 from '../assets/photos/gallery/shi_yanpeng/shi_yanpeng_006.jpg';
+import ypHillBow3 from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261204152610_2296_4.jpg';
+import ypHillSun1 from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261204152613_2297_4.jpg';
+import ypBlueDoors from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261204152619_2299_4.jpg';
+import ypRedDoorsHigh from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261204152623_2300_4.jpg';
+import ypTerraceCrane from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261204152625_2301_4.jpg';
+import ypRedDoorsLow from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261204152628_2302_4.jpg';
+import ypStepsWings from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261205132117_2042_4.jpg';
+import ypStepsTilted from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261205132119_2043_4.jpg';
+import ypStepsKnee1 from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261205132120_2044_4.jpg';
+import ypStepsKnee2 from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261205132122_2045_4.jpg';
+import ypHillSunSitting from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261205132124_2047_4.jpg';
+import ypHillSitting from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261205132126_2048_4.jpg';
+import ypHillSun2 from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261205132127_2049_4.jpg';
+import ypHilltopArms from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261205132128_2050_4.jpg';
 // side-kick.jpg = Shi Yantao's portrait (the school's choice, Nov 2026); original in master/originals/.
 import yantaoSideKick from '../assets/photos/master/side-kick.jpg';
 // Shi Yanpeng (entry hidden, see src/data/masters.ts): early-years.jpg = scan with the white scanner edge trimmed.
@@ -33,6 +56,174 @@ export interface SitePhoto {
 }
 
 export const photos = {
+  ypMeditation: {
+    src: ypMeditation,
+    alt: {
+      en: 'Shi Yanpeng in a dark blue robe sits in meditation on a grassy hillside, eyes closed, palms pressed together before his chest; wooded hills and tall grass behind him.',
+      zh: '释延朋身着深蓝色长袍，在草坡上闭目静坐，双手合十于胸前；身后是长满树木的山丘与高高的野草。',
+    },
+    todoReplace: false,
+  },
+  ypTempleWall: {
+    src: ypTempleWall,
+    alt: {
+      en: 'Shi Yanpeng in a saffron robe stands quietly beside the red lattice wall of a temple hall, next to a black board with gold calligraphy; a bamboo grove behind him.',
+      zh: '释延朋身着橙黄色僧袍，静立于殿堂红色花格墙边，旁边是一块金字黑匾；身后是竹林。',
+    },
+    todoReplace: false,
+  },
+  ypBambooStep: {
+    src: ypBambooStep,
+    alt: {
+      en: 'Shi Yanpeng in a saffron robe steps forward in a bamboo grove, one palm raised; fallen leaves on the ground and a red wall behind.',
+      zh: '释延朋身着橙黄色僧袍，在竹林中上步，一掌上扬；地上落叶，身后是红墙。',
+    },
+    todoReplace: false,
+  },
+  ypBambooStance: {
+    src: ypBambooStance,
+    alt: {
+      en: 'Shi Yanpeng in a saffron robe in a deep horse stance among bamboo, both palms raised to the sides; the ground covered with fallen leaves.',
+      zh: '释延朋身着橙黄色僧袍，在竹林中沉身马步，双掌向两侧推出；地上铺满落叶。',
+    },
+    todoReplace: false,
+  },
+  ypHilltopPalms: {
+    src: ypHilltopPalms,
+    alt: {
+      en: 'Shi Yanpeng in a long dark blue robe stands upright on a grassy hilltop, palms together, under a deep blue sky.',
+      zh: '释延朋身着深蓝色长袍，双手合十，直立于草坡顶上，头顶是深蓝的天空。',
+    },
+    todoReplace: false,
+  },
+  ypHillBow1: {
+    src: ypHillBow1,
+    alt: {
+      en: 'Shi Yanpeng in a dark blue robe and ochre leggings in a deep bow stance on a hillside, one fist forward and one drawn back, against a blue sky.',
+      zh: '释延朋身着深蓝色长袍、土黄色绑腿，在山坡上沉身弓步，一拳前出、一拳后收，背景是蓝天。',
+    },
+    todoReplace: false,
+  },
+  ypHillBow2: {
+    src: ypHillBow2,
+    alt: {
+      en: 'Shi Yanpeng low in a bow stance on a grassy slope, arms stretched forward and back, a clear blue sky above.',
+      zh: '释延朋在草坡上低身弓步，双臂前后展开，头顶是晴朗的蓝天。',
+    },
+    todoReplace: false,
+  },
+  ypHillBow3: {
+    src: ypHillBow3,
+    alt: {
+      en: 'Shi Yanpeng in a dark blue robe in a deep bow stance on a grassy slope, one fist raised beside his head and one held forward.',
+      zh: '释延朋身着深蓝色长袍，在草坡上沉身弓步，一拳举于头侧，一拳向前。',
+    },
+    todoReplace: true,
+  },
+  ypHillSun1: {
+    src: ypHillSun1,
+    alt: {
+      en: 'A small figure on a wide grassy hillside, arms spread wide, the sun bright above the distant mountains.',
+      zh: '辽阔的草坡上，一人张开双臂，远山之上阳光明亮。',
+    },
+    todoReplace: true,
+  },
+  ypBlueDoors: {
+    src: ypBlueDoors,
+    alt: {
+      en: 'Shi Yanpeng in a long black robe in a stance before dark blue temple doors with gold ornaments, both hands raised in guard.',
+      zh: '释延朋身着黑色长衫，在饰有金色纹样的深蓝色殿门前站桩，双手护于身前。',
+    },
+    todoReplace: true,
+  },
+  ypRedDoorsHigh: {
+    src: ypRedDoorsHigh,
+    alt: {
+      en: 'Shi Yanpeng in a white robe and black trousers in a wide bow stance before red lattice doors, one fist raised high and one held forward.',
+      zh: '释延朋身着白色长衫、黑色长裤，在红色花格门前大弓步，一拳高举、一拳前冲。',
+    },
+    todoReplace: true,
+  },
+  ypTerraceCrane: {
+    src: ypTerraceCrane,
+    alt: {
+      en: 'Shi Yanpeng in a black robe balances on one leg on a temple terrace, fists raised; painted eaves and a stone balustrade behind him.',
+      zh: '释延朋身着黑色长衫，在寺院平台上独立提膝，双拳上举；身后是彩绘屋檐与石栏杆。',
+    },
+    todoReplace: true,
+  },
+  ypRedDoorsLow: {
+    src: ypRedDoorsLow,
+    alt: {
+      en: 'Shi Yanpeng in a white robe sinks into a low stance before red lattice doors, one arm stretched out; a red lantern and a calligraphy couplet at the side.',
+      zh: '释延朋身着白色长衫，在红色花格门前沉身下势，一臂伸出；一旁挂着红灯笼与对联。',
+    },
+    todoReplace: true,
+  },
+  ypStepsWings: {
+    src: ypStepsWings,
+    alt: {
+      en: 'Shi Yanpeng in a dark blue robe bends low on one leg at the foot of stone steps, arms spread wide; a red temple hall with lanterns above.',
+      zh: '释延朋身着深蓝色长袍，在石阶下单腿屈膝俯身，双臂展开；上方是挂着灯笼的红色殿堂。',
+    },
+    todoReplace: true,
+  },
+  ypStepsTilted: {
+    src: ypStepsTilted,
+    alt: {
+      en: 'A tilted view: Shi Yanpeng in a dark blue robe crouches on temple steps, one arm raised high, the red hall and a deep blue sky behind.',
+      zh: '倾斜的视角：释延朋身着深蓝色长袍，在寺院台阶上蹲身，一臂高举，身后是红色殿堂与深蓝天空。',
+    },
+    todoReplace: true,
+  },
+  ypStepsKnee1: {
+    src: ypStepsKnee1,
+    alt: {
+      en: 'Shi Yanpeng in a dark blue robe stands on one leg with the other knee raised, palms together before his chest, at the foot of the steps of a red temple hall.',
+      zh: '释延朋身着深蓝色长袍，在红色殿堂的台阶前独立提膝，双手合于胸前。',
+    },
+    todoReplace: true,
+  },
+  ypStepsKnee2: {
+    src: ypStepsKnee2,
+    alt: {
+      en: 'Shi Yanpeng on one leg, knee raised and hands before his chest, at the foot of temple steps under a blue sky.',
+      zh: '释延朋在寺院台阶前独立提膝，双手护于胸前，头顶是蓝天。',
+    },
+    todoReplace: true,
+  },
+  ypHillSunSitting: {
+    src: ypHillSunSitting,
+    alt: {
+      en: 'Shi Yanpeng sits in the shadow of a hillside with his palms together, the sun bright above the hills.',
+      zh: '释延朋坐在山坡的阴影里，双手合十，山丘上方阳光明亮。',
+    },
+    todoReplace: true,
+  },
+  ypHillSitting: {
+    src: ypHillSitting,
+    alt: {
+      en: 'Shi Yanpeng sits cross-legged in meditation on a grassy hillside in a dark blue robe, eyes closed, in the morning light.',
+      zh: '晨光中，释延朋身着深蓝色长袍，在草坡上盘腿静坐，双目微闭。',
+    },
+    todoReplace: true,
+  },
+  ypHillSun2: {
+    src: ypHillSun2,
+    alt: {
+      en: 'A figure in a long robe on a hillside, arms spread wide, the sun shining above the hills.',
+      zh: '山坡上，一位身着长袍的人张开双臂，山丘上方阳光照耀。',
+    },
+    todoReplace: true,
+  },
+  ypHilltopArms: {
+    src: ypHilltopArms,
+    alt: {
+      en: 'Shi Yanpeng in a dark blue robe in a wide stance on a grassy hilltop, both arms stretched out to the sides, under a deep blue sky.',
+      zh: '释延朋身着深蓝色长袍，在草坡顶上开步站立，双臂向两侧伸展，头顶是深蓝的天空。',
+    },
+    todoReplace: true,
+  },
   yantaoSideKick: {
     src: yantaoSideKick,
     alt: {

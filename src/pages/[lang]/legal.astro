@@ -1,0 +1,52 @@
+---
+/**
+ * /legal – the site operator, privacy, booking terms, and where the photographs and fonts come from.
+ */
+import Base from '../../layouts/Base.astro';
+import RichText from '../../components/RichText.astro';
+import { getLangStaticPaths, useT, type Lang } from '../../i18n/utils';
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const L = t.legal;
+---
+
+<Base lang={lang} title={t.meta.legal.title} description={t.meta.legal.description} route="legal">
+  <header class="col page-head">
+    <h1>{L.title}</h1>
+    <p>{L.lede}</p>
+  </header>
+
+  <section class="col section text" aria-labelledby="operator">
+    <h2 id="operator">{L.operatorTitle}</h2>
+    <p><RichText text={L.operatorText} lang={lang} /></p>
+  </section>
+
+  <section class="col section text" aria-labelledby="privacy">
+    <h2 id="privacy">{L.privacyTitle}</h2>
+    {L.privacy.map((p) => <p><RichText text={p} lang={lang} /></p>)}
+  </section>
+
+  <section class="col section text" aria-labelledby="terms">
+    <h2 id="terms">{L.termsTitle}</h2>
+    <p><RichText text={L.termsText} lang={lang} /></p>
+  </section>
+
+  <section class="col section text" aria-labelledby="credits">
+    <h2 id="credits">{L.creditsTitle}</h2>
+    <p><RichText text={L.photosText} lang={lang} /></p>
+  </section>
+
+  <section class="col section text" aria-labelledby="fonts">
+    <h2 id="fonts">{L.fontsTitle}</h2>
+    <p>{L.fonts}</p>
+  </section>
+</Base>
+
+<style>
+  .text > h2 + p {
+    margin-top: 1rem;
+  }
+</style>

@@ -1,0 +1,191 @@
+% Kunwu application forms – the design. The content comes from src/data/forms.ts; scripts/forms/build.mjs
+% writes one .tex per form and language that only calls the macros below.
+%
+% One typeface in two scripts, as on the website: Source Serif 4 (Latin) and Noto Serif SC (Chinese), one weight.
+% Ink on white, hairlines, generous space for handwriting. Every answer is a PDF form field (hyperref), so the
+% PDF can be filled in on screen – the website fills the same fields (src/components/FormFill.astro).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{kunwu-form}[2026/12/05 Kunwu application forms]
+
+\newif\ifkw@zh
+\DeclareOption{zh}{\kw@zhtrue}
+\DeclareOption{en}{\kw@zhfalse}
+\ProcessOptions\relax
+
+\RequirePackage[a4paper,top=18mm,bottom=24mm,left=22mm,right=22mm,footskip=12mm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{xeCJK}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{needspace}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage[hidelinks,pdfdisplaydoctitle]{hyperref}
+
+% ---- colour --------------------------------------------------------------------------------------------------
+\definecolor{kwink}{HTML}{1C1B19}   % text
+\definecolor{kwsoft}{HTML}{66615A}  % labels, numbers
+\definecolor{kwrule}{HTML}{8F8A80}  % the lines to write on
+\definecolor{kwhair}{HTML}{CFCAC0}  % hairlines between sections
+
+% ---- type ----------------------------------------------------------------------------------------------------
+% the font files are subset by build.mjs into the build folder
+\setmainfont{SourceSerif4-Regular.otf}[Path=./, Ligatures=TeX]
+\setCJKmainfont{NotoSerifSC-Regular.otf}[Path=./]
+\ifkw@zh
+  \xeCJKsetup{CJKecglue={\hskip 0.2em plus 0.08\baselineskip}}
+\else
+  % English: quotes, dashes and the middle dot are Latin, not full-width
+  \xeCJKDeclareCharClass{Default}{"2018, "2019, "201C, "201D, "2013, "2014, "2026, "00B7}
+\fi
+
+\newcommand\kw@body{\fontsize{9.5}{14}\selectfont}
+\newcommand\kw@label{\fontsize{8}{11}\selectfont\color{kwsoft}}
+% a label line of fixed depth, so that the lines under labels stand level
+\newcommand\kw@lab[1]{{\kw@label\strut #1\par}}
+\AtBeginDocument{\kw@body\color{kwink}}
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+\raggedright
+\def\@minipagerestore{\raggedright}
+\emergencystretch=2em
+\ifkw@zh\else\hyphenpenalty=10000 \exhyphenpenalty=10000 \fi
+
+% ---- page ----------------------------------------------------------------------------------------------------
+\newcommand\kw@footer{}
+\newcommand\kwfooter[1]{\renewcommand\kw@footer{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand\headrulewidth{0pt}
+\fancyfoot[L]{\fontsize{7.5}{9}\selectfont\color{kwsoft}\kw@footer}
+\fancyfoot[R]{\fontsize{7.5}{9}\selectfont\color{kwsoft}\thepage\,/\,\pageref*{LastPage}}
+
+% ---- measures ------------------------------------------------------------------------------------------------
+\newlength\kwpitch \setlength\kwpitch{19pt}   % one line to write on (≈ 6.7 mm)
+\newlength\kwgap   \setlength\kwgap{8pt}      % between rows
+\newlength\kwboxsize \setlength\kwboxsize{7.5pt} % a tick box
+\newlength\kwnum   \setlength\kwnum{1.5em}    % hanging question numbers
+\newlength\kw@w
+\newcount\kw@n
+
+% hyperref: fields only, their labels are typeset here
+\def\LayoutTextField#1#2{#2}
+\def\LayoutCheckField#1#2{#2}
+\newcommand\kw@tf[3]{% name, width, height – an invisible text field, its bottom on the baseline
+  \TextField[name=#1,width=#2,height=#3,charsize=10pt,borderwidth=0,bordercolor={},backgroundcolor={}]{}}
+\newcommand\kw@mtf[3]{% the same, several lines
+  \TextField[name=#1,multiline=true,width=#2,height=#3,charsize=10pt,borderwidth=0,bordercolor={},backgroundcolor={}]{}}
+
+% one line to write on, with its field: #1 name, #2 width
+\newcommand\kwline[2]{%
+  \leavevmode\rlap{\kw@tf{#1}{#2}{\kwpitch}}%
+  \rlap{\color{kwrule}\rule{#2}{0.4pt}}%
+  \rule{0pt}{\kwpitch}\hspace*{#2}}
+
+% #3 lines to write on, one field over all of them: #1 name, #2 width, #3 number of lines
+\newcommand\kwlinesbox[3]{%
+  \leavevmode\rlap{\kw@mtf{#1}{#2}{#3\kwpitch}}%
+  \kw@n=#3\relax
+  \loop\ifnum\kw@n>0
+    \advance\kw@n by -1
+    \rlap{\raisebox{\kw@n\kwpitch}{\color{kwrule}\rule{#2}{0.4pt}}}%
+  \repeat
+  \rule{0pt}{#3\kwpitch}\hspace*{#2}}
+
+% a tick box with its field: #1 name
+\newcommand\kwbox[1]{%
+  \leavevmode\rlap{\CheckBox[name=#1,width=\kwboxsize,height=\kwboxsize,charsize=7pt,borderwidth=0,bordercolor={},backgroundcolor={}]{}}%
+  \tikz[baseline=0pt]{\draw[kwink,line width=0.5pt] (0.25pt,0.25pt) rectangle (\kwboxsize-0.25pt,\kwboxsize-0.25pt);}}
+% a box and its label, kept together; options break between each other
+\newcommand\kwopt[2]{\mbox{\kwbox{#1}\hspace{0.45em}#2}\hskip 1.4em plus 0.6em\relax}
+
+% ---- blocks --------------------------------------------------------------------------------------------------
+% letterhead: #1 the school, #2 title, #3 subtitle (may be empty)
+\newcommand\kwhead[3]{%
+  {\fontsize{8.5}{12}\selectfont\color{kwsoft}#1\par}
+  \vspace{16pt}
+  {\fontsize{21}{26}\selectfont #2\par}
+  \if\relax\detokenize{#3}\relax\else\vspace{5pt}{\color{kwsoft}#3\par}\fi
+  \vspace{6pt}}
+
+% a section: a hairline and its title
+\newcommand\kwsection[1]{%
+  \par\needspace{8\baselineskip}\vspace{14pt}%
+  {\color{kwhair}\rule{\linewidth}{0.4pt}}\par\nointerlineskip\vspace{8pt}%
+  {\fontsize{12}{15}\selectfont #1\par}\vspace{2pt}}
+
+% a label over a line: #1 label, #2 name, #3 width
+\newcommand\kwfield[3]{%
+  \begin{minipage}[t]{#3}\kw@lab{#1}\nointerlineskip\kwline{#2}{\linewidth}\end{minipage}}
+% the same for a choice: #1 label, #2 the options (\kwopt …), #3 width
+\newcommand\kwchoicefield[3]{%
+  \begin{minipage}[t]{#3}\kw@lab{#1}\vspace{4pt}#2\par\vspace{3pt}\end{minipage}}
+% a row of fields
+\newcommand\kwrow[1]{\par\vspace{\kwgap}\nointerlineskip\noindent#1\par}
+\newcommand\kwhalf{\dimexpr0.5\linewidth-4mm\relax}
+\newcommand\kwthird{\dimexpr0.3333\linewidth-5.34mm\relax}
+
+% a numbered question with its answer: #1 number (may be empty), #2 question, #3 answer
+\newcommand\kwq[3]{%
+  \par\vspace{1.2\kwgap}\needspace{3\baselineskip}%
+  \if\relax\detokenize{#1}\relax\else\hangindent\kwnum\hangafter1\makebox[\kwnum][l]{\color{kwsoft}#1}\fi#2\par
+  \vspace{5pt}\if\relax\detokenize{#1}\relax\else\leftskip\kwnum\fi#3\par\leftskip0pt}
+
+% a yes / no question, the boxes in a column on the right: #1 number, #2 question, #3 boxes
+\newcommand\kwyesno[3]{%
+  \par\vspace{1.4\kwgap}\needspace{3\baselineskip}%
+  \begin{minipage}[t]{\dimexpr\linewidth-32mm}%
+    \if\relax\detokenize{#1}\relax\else\hangindent\kwnum\hangafter1\makebox[\kwnum][l]{\color{kwsoft}#1}\fi#2%
+  \end{minipage}\hfill\begin{minipage}[t]{30mm}\raggedleft#3\end{minipage}\par}
+
+% further answer to a question, indented under it: a label before the line …
+\newcommand\kwinline[3]{% #1 indent (0 or 1), #2 label, #3 name
+  \par\vspace{2pt}\noindent\ifnum#1=1 \hspace*{\kwnum}\fi
+  \settowidth\kw@w{\kw@label #2\hspace{0.5em}}%
+  {\kw@label #2\hspace{0.5em}}\kwline{#3}{\dimexpr\linewidth-\kw@w-#1\kwnum-1pt\relax}\par}
+% … or over several lines
+\newcommand\kwbelow[4]{% #1 indent (0 or 1), #2 label, #3 name, #4 lines
+  \par\vspace{4pt}\noindent\ifnum#1=1 \hspace*{\kwnum}\fi
+  \begin{minipage}[t]{\dimexpr\linewidth-#1\kwnum\relax}\kw@lab{#2}\nointerlineskip
+    \kwlinesbox{#3}{\linewidth}{#4}\end{minipage}\par}
+
+% label over several lines: #1 label, #2 name, #3 lines
+\newcommand\kwlines[3]{%
+  \par\vspace{\kwgap}\noindent\kw@lab{#1}\nointerlineskip\kwlinesbox{#2}{\linewidth}{#3}\par}
+% numbered question over several lines: #1 number, #2 question, #3 name, #4 lines
+\newcommand\kwqlines[4]{%
+  \par\vspace{1.4\kwgap}\needspace{4\baselineskip}%
+  \hangindent\kwnum\hangafter1\makebox[\kwnum][l]{\color{kwsoft}#1}#2\par\nointerlineskip
+  \hspace*{\kwnum}\kwlinesbox{#3}{\dimexpr\linewidth-\kwnum\relax}{#4}\par}
+
+% a box and a statement: #1 name, #2 text
+\newcommand\kwconfirm[2]{%
+  \par\vspace{\kwgap}\hangindent\kwnum\hangafter1\makebox[\kwnum][l]{\kwbox{#1}}#2\par}
+
+% printed text
+\newcommand\kwnote[1]{\par\vspace{\kwgap}#1\par}
+\newenvironment{kwlist}{\par\vspace{3pt}\begin{list}{\color{kwsoft}–}{%
+  \setlength\leftmargin{\kwnum}\setlength\labelwidth{0.8em}\setlength\labelsep{0.7em}%
+  \setlength\itemsep{2pt}\setlength\parsep{0pt}\setlength\topsep{0pt}}}{\end{list}}
+
+% signature and date: #1 label, #2 date label, #3 date field name
+\newcommand\kwsign[3]{%
+  \par\vspace{2\kwgap}\needspace{4\baselineskip}\noindent
+  \begin{minipage}[t]{0.58\linewidth}\kw@lab{#1}\nointerlineskip
+    \rule{0pt}{1.6\kwpitch}{\color{kwrule}\rule{\linewidth}{0.4pt}}\end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\kw@lab{#2}\nointerlineskip
+    \rule{0pt}{0.6\kwpitch}\par\nointerlineskip\kwline{#3}{\linewidth}\end{minipage}\par}
+
+% the same with a box for the stamp on the right: #4 stamp label
+\newcommand\kwsignstamp[4]{%
+  \par\vspace{2\kwgap}\needspace{10\baselineskip}\noindent
+  \begin{minipage}[b]{0.52\linewidth}
+    \kw@lab{#1}\nointerlineskip
+    \rule{0pt}{1.6\kwpitch}{\color{kwrule}\rule{\linewidth}{0.4pt}}\par\vspace{\kwgap}
+    \kwfield{#2}{#3}{\linewidth}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{40mm}
+    \tikz{\draw[kwrule,line width=0.5pt,dash pattern=on 2pt off 2pt] (0,0) rectangle (40mm,40mm);
+      \node[anchor=south,inner sep=4pt,text=kwsoft,font=\kw@label] at (20mm,0) {#4};}
+  \end{minipage}\par}
+\endinput

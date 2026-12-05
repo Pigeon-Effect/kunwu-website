@@ -1,69 +1,199 @@
 ---
 /**
- * Justified photo grid, CSS only: every photo keeps its own aspect ratio and grows in proportion
- * to it, so each row fills the width at roughly the same height. Rows stay low (the photos are
- * soft – see images.todo.md), all photos lazy-load with the aged treatment.
+ * Photos in an even grid (3 : 4 frames, two or three to a row). Each one links to the whole picture; with
+ * JavaScript it opens in a quiet viewer on the paper instead – arrows to move on, Escape to close.
  */
+import { getImage } from 'astro:assets';
 import Photo from './Photo.astro';
-import { photos, type PhotoId } from '../data/photos';
-import type { Lang } from '../i18n/utils';
+import { photos } from '../data/photos';
+import type { GalleryGroup } from '../data/gallery';
+import { useT, type Lang } from '../i18n/utils';
 
 interface Props {
-  ids: PhotoId[];
+  groups: GalleryGroup[];
   lang: Lang;
 }
-const { ids, lang } = Astro.props;
-const items = ids.map((id) => {
-  const p = photos[id];
-  return { id, p, ar: p.src.width / p.src.height };
-});
+
+const { groups, lang } = Astro.props;
+const t = useT(lang);
+const titles = { practice: t.daily.practiceTitle, school: t.daily.schoolTitle };
+
+const shown = await Promise.all(
+  groups.map(async (group) => ({
+    ...group,
+    items: await Promise.all(
+      group.photos.map(async (id) => {
+        const p = photos[id];
+        const large = await getImage({ src: p.src, width: Math.min(1600, p.src.width), format: 'webp' });
+        return { id, p, large: large.src };
+      }),
+    ),
+  })),
+);
+const thumbSizes = '(min-width: 40rem) calc((min(100vw - 3rem, 38rem) - 1rem) / 3), calc((100vw - 3.5rem) / 2)';
 ---
 
-<ul class="gallery" role="list">
+<div data-gallery>
   {
-    items.map(({ id, p, ar }) => (
-      <li style={`--ar:${ar.toFixed(4)}`} data-photo={id}>
-        <Photo
-          src={p.src}
-          alt={p.alt[lang]}
-          aged
-          wash={0.08}
-          ratio={`${p.src.width}/${p.src.height}`}
-          sizes={`(min-width: 64rem) calc(15rem * ${ar.toFixed(3)}), calc(10rem * ${ar.toFixed(3)})`}
-          widths={[240, 360, 480, 720, 960]}
-        />
-      </li>
+    shown.map((group) => (
+      <section class="group" aria-labelledby={`gallery-${group.key}`}>
+        <h3 id={`gallery-${group.key}`}>{titles[group.key]}</h3>
+        <ul class="grid" role="list">
+          {group.items.map(({ p, large }) => (
+            <li>
+              <a href={large} class="tile">
+                <Photo src={p.src} alt={p.alt[lang]} ratio="3/4" sizes={thumbSizes} widths={[200, 300, 400, 600]} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     ))
   }
-</ul>
+</div>
+
+<dialog class="viewer" aria-label={t.daily.viewerLabel} data-viewer>
+  <figure>
+    <img alt="" data-viewer-img />
+    <figcaption data-viewer-cap></figcaption>
+  </figure>
+  <div class="controls">
+    <button type="button" data-viewer-prev aria-label={t.daily.previous}>←</button>
+    <button type="button" data-viewer-close autofocus>{t.daily.close}</button>
+    <button type="button" data-viewer-next aria-label={t.daily.next}>→</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-viewer]');
+  const img = dialog?.querySelector<HTMLImageElement>('[data-viewer-img]');
+  const cap = dialog?.querySelector<HTMLElement>('[data-viewer-cap]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-gallery] a.tile')];
+  let index = 0;
+
+  const show = (i: number) => {
+    if (!img || !cap) return;
+    index = (i + links.length) % links.length;
+    const link = links[index]!;
+    const alt = link.querySelector('img')?.alt ?? '';
+    img.src = link.href;
+    img.alt = alt;
+    cap.textContent = alt;
+  };
+
+  if (dialog && typeof dialog.showModal === 'function') {
+    links.forEach((link, i) =>
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        show(i);
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelector('[data-viewer-prev]')?.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('[data-viewer-next]')?.addEventListener('click', () => show(index + 1));
+    dialog.querySelector('[data-viewer-close]')?.addEventListener('click', () => dialog.close());
+    // a click on the paper around the photo closes it
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || e.target === img) dialog.close();
+    });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    // back to the photo that was opened
+    dialog.addEventListener('close', () => links[index]?.focus());
+  }
+</script>
 
 <style>
-  .gallery {
-    --row: 10rem;
-    display: flex;
-    flex-wrap: wrap;
+  .group + .group {
+    margin-top: 2.5rem;
+  }
+  h3 {
+    color: var(--color-ink-soft);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
-    list-style: none;
+    margin-top: 1rem;
     padding: 0;
+    list-style: none;
   }
   @media (min-width: 40rem) {
-    .gallery {
-      --row: 12.5rem;
-      gap: 0.75rem;
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  @media (min-width: 64rem) {
-    .gallery {
-      --row: 15rem;
-    }
+  .tile {
+    display: block;
   }
-  .gallery > li {
-    flex: var(--ar) 1 calc(var(--ar) * var(--row));
-    min-width: 0;
+  .tile :global(img) {
+    transition: opacity 0.3s;
   }
-  /* keeps the last row from stretching */
-  .gallery::after {
-    content: '';
-    flex: 999 1 0;
+  .tile:hover :global(img) {
+    opacity: 0.88;
+  }
+
+  .viewer {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 1.25rem;
+    border: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .viewer[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .viewer::backdrop {
+    background: var(--color-paper);
+  }
+  figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 0;
+    margin: 0;
+  }
+  [data-viewer-img] {
+    max-width: min(92vw, 60rem);
+    max-height: calc(100dvh - 9rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-out;
+  }
+  figcaption {
+    max-width: 38rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+    text-align: center;
+  }
+  .controls {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.9375rem;
+  }
+  .controls button {
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--color-ink-soft);
+    font: inherit;
+    cursor: pointer;
+  }
+  .controls button:hover {
+    color: var(--color-ink);
   }
 </style>

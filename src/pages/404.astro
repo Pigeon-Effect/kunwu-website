@@ -1,30 +1,29 @@
 ---
+/** Not found – in both languages, each with the way back to its home page. */
 import Base from '../layouts/Base.astro';
-import SectionLabel from '../components/SectionLabel.astro';
-import Calligraphy from '../components/Calligraphy.astro';
-import Painting from '../components/Painting.astro';
-import { sections } from '../config/sections';
 import { localePath, useT } from '../i18n/utils';
 
 const en = useT('en');
 const zh = useT('zh');
 ---
 
-<Base lang="en" title={en.meta.notFound.title} description={en.meta.notFound.description} paintings={['range']}>
-  <section class="wrap relative isolate grid min-h-[70vh] content-center gap-14 py-24 md:grid-cols-2">
-    <!-- lost in Mi Youren's cloudy mountains -->
-    <Painting name="range" sizes="100vw" widths={[640, 960, 1280, 1600]} class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-auto w-full opacity-80" />
-    <div>
-      <SectionLabel as="p" decorative lang="en" {...sections.notFound} label="404" />
-      <h1 class="mt-6 text-5xl sm:text-6xl">{en.notFound.title}</h1>
-      <p class="mt-5 text-ink-soft">{en.notFound.text}</p>
-      <a href={localePath('en')} class="btn mt-10">{en.notFound.home}</a>
-    </div>
-    <div lang="zh-Hans">
-      <Calligraphy text={sections.notFound.hanzi} vertical={false} size="clamp(3.4rem, 8vw, 5rem)" delay={400} eager class="-ml-2 mb-6" />
-      <p class="font-display text-4xl sm:text-5xl">{zh.notFound.title}</p>
-      <p class="mt-5 text-ink-soft">{zh.notFound.text}</p>
-      <a href={localePath('zh')} class="btn btn-ghost mt-10">{zh.notFound.home}</a>
-    </div>
+<Base lang="en" title={en.meta.notFound.title} description={en.meta.notFound.description}>
+  <section class="col page-head">
+    <h1>{en.notFound.title}</h1>
+    <p>{en.notFound.text} <a href={localePath('en')}>{en.notFound.home}</a></p>
+  </section>
+  <section class="col section" lang="zh-Hans">
+    <h2>{zh.notFound.title}</h2>
+    <p class="soft">{zh.notFound.text} <a href={localePath('zh')}>{zh.notFound.home}</a></p>
   </section>
 </Base>
+
+<style>
+  [lang='zh-Hans'] {
+    font-family: var(--font-serif-zh);
+    letter-spacing: 0.04em;
+  }
+  .section p {
+    margin-top: 1rem;
+  }
+</style>

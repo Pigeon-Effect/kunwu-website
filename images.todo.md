@@ -4,38 +4,63 @@ Every photo the site uses. Alt texts (en + zh) and the `todoReplace` flag live i
 `src/data/photos.ts`; the gallery order is in `src/data/gallery.ts`.
 
 All eleven photos added on 2026-11-21 (`67ab8bd`) are WeChat re-compressions: 72 dpi and soft,
-and most are only ~1000 px on the long side. They are used anyway, toned like old prints (`.aged`:
-a little sepia, fine grain, darker edges). The pipeline never generates widths above the original,
-and the photos are kept small on screen. **Please send the originals (camera or phone files, not
-forwarded through WeChat) for every row marked "replace".**
+and most are only ~1000 px on the long side. They are used anyway; the pipeline never generates widths above the
+original, and the photos are kept small on screen. The same goes for the 16 WeChat files of Shi Yanpeng (2026-12-04/05,
+~1280 px). **Please send the originals (camera or phone files, not forwarded through WeChat) for every row marked
+"replace".**
 
 | File (`src/assets/photos/…`) | Size | Shows | Used in | Status |
 |---|---|---|---|---|
-| `gallery/shi-yantao-guandao-temple.jpg` | 2411×1280, 809 KB | 释延涛 with guandao before a temple hall | /master (small), gallery | **replace**: soft |
-| `gallery/shi-yansong-sword-bamboo.jpg` | 1921×1080, 1.0 MB | 释延淞 with two swords, bamboo | Home card Shi Yansong (4:5 crop), /master portrait, gallery | **replace**: soft. A vertical original would crop better. |
-| `gallery/shi-yansong-blue-robe.jpg` | 1080×1921, 1.0 MB | 释延淞 in a blue robe under indigo banners | /master (small), gallery | **replace**: softest of the master photos (shown small only) |
-| `gallery/shi-yansong-guandao-hall.jpg` | 1888×4096, 2.0 MB | 释延淞 kneeling with guandao, 武 calligraphy | /master (small), gallery | **replace**: soft despite the pixel count (upscaled before sending) |
+| `gallery/shi-yantao-guandao-temple.jpg` | 2411×1280, 809 KB | 释延涛 with guandao before a temple hall | Gallery | **replace**: soft |
+| `gallery/shi-yansong-sword-bamboo.jpg` | 1921×1080, 1.0 MB | 释延淞 with two swords, bamboo | /master portrait (4:5 crop), gallery | **replace**: soft. A vertical original would crop better. |
+| `gallery/shi-yansong-blue-robe.jpg` | 1080×1921, 1.0 MB | 释延淞 in a blue robe under indigo banners | Gallery | **replace**: softest of the master photos (shown small only) |
+| `gallery/shi-yansong-guandao-hall.jpg` | 1888×4096, 2.0 MB | 释延淞 kneeling with guandao, 武 calligraphy | Gallery | **replace**: soft despite the pixel count (upscaled before sending) |
 | `gallery/school-forecourt.jpg` | 981×755, 75 KB | Forecourt and building with arched glass front | Gallery | **replace**: low resolution |
 | `gallery/school-flower-beds.jpg` | 1005×526, 106 KB | Red flower beds before white buildings | Gallery | **replace**: low resolution. Trimmed: 6 px white edge removed left and bottom; untouched file in `gallery/originals/` |
 | `gallery/school-lake.jpg` | 1019×718, 93 KB | Buildings reflected in the lake | Gallery | **replace**: low resolution. Would make a good hero if an original exists. |
 | `gallery/lounge.jpg` | 1002×709, 88 KB | Lounge behind a glass wall | Gallery | **replace**: low resolution |
 | `gallery/dining-hall.jpg` | 1080×690, 183 KB | Dining hall with buffet | Gallery | **replace**: low resolution |
 | `gallery/guest-room.jpg` | 1080×748, 115 KB | Room with double bed | Gallery | **replace**: low resolution. Is this a student room? If yes, it belongs in "Where you live" on /daily-life. |
-| `gallery/banquet-room.jpg` | 1080×728, 183 KB | Private dining room, round table | Gallery | **replace**: low resolution |
+| `gallery/banquet-room.jpg` | 1080×728, 183 KB | Private dining room, round table | Nowhere (the school group shows six photos) | **replace**: low resolution |
 | `master/early-years.jpg` | 502×744 | 释延朋, early photograph | Nowhere (entry `shi-yanpeng` is `visible: false`) | keep |
-| `master/side-kick.jpg` | 3000×2250 | 释延涛, side kick before a red wall | /master portrait Shi Yantao (4:5 crop) | keep (sharp) |
+| `master/side-kick.jpg` | 3000×2250 | 释延涛, side kick before a red wall | /master portrait Shi Yantao (4:5 crop), gallery | keep (sharp) |
 | `master/originals/shi-yanpeng-side-kick.jpeg` | 3968×2976 | the side kick (original; the file name predates the attribution to 释延涛) | Nowhere | keep |
 | `master/side-kick-portrait.jpg` | 1760×2200 | 4:5 crop of the above | Nowhere | can be deleted |
-| `header/kungfu_landscape_4x.jpg` | 6336×2688 | Ink landscape, figure on a stone bridge | Source of the home landscape (`npm run paintings -- hero`) | keep |
+| `header/kungfu_landscape_4x.jpg` | 6336×2688 | Ink landscape, figure on a stone bridge | Nowhere (previous design) | keep or delete |
 
-## Ink artwork
+### Shi Yanpeng (`gallery/shi_yanpeng/`, Dec 2026)
 
-`src/assets/ink/*.webp` are painted by `npm run ink` (no photos involved except the figure's source above). They are
-not photos and need no replacement.
+Ids in `src/data/photos.ts`. All in the gallery on /daily-life unless noted.
+
+| File | Size | Id – shows | Status |
+|---|---|---|---|
+| `meditation_hd.jpg` | 3024×4032 | `ypMeditation` – meditation on a hillside, palms together. **Also the home page photo and the social image** | keep (sharp) |
+| `shi_yanpeng_001.jpg` | 4284×5712 | `ypTempleWall` – saffron robe, red lattice wall | keep |
+| `shi_yanpeng_002.jpg` | 4284×5712 | `ypBambooStep` – saffron robe, stepping in bamboo | keep |
+| `shi_yanpeng_003.jpg` | 4284×5712 | `ypBambooStance` – saffron robe, horse stance in bamboo | keep |
+| `shi_yanpeng_004.jpg` | 4284×5712 | `ypHilltopPalms` – standing on a hilltop, palms together | keep |
+| `shi_yanpeng_005.jpg` | 4284×5712 | `ypHillBow1` – bow stance on a hillside | keep |
+| `shi_yanpeng_006.jpg` | 4284×5712 | `ypHillBow2` – low bow stance on a slope | keep |
+| `Weixin Image_…2296_4.jpg` | 1280×1707 | `ypHillBow3` – bow stance, fist by the head | **replace** |
+| `Weixin Image_…2297_4.jpg` | 1280×1707 | `ypHillSun1` – arms spread, the sun above the hills | **replace** |
+| `Weixin Image_…2299_4.jpg` | 1276×1702 | `ypBlueDoors` – black robe before blue temple doors | **replace** |
+| `Weixin Image_…2300_4.jpg` | 1276×1702 | `ypRedDoorsHigh` – white robe, bow stance, red doors | **replace** |
+| `Weixin Image_…2301_4.jpg` | 1276×1702 | `ypTerraceCrane` – black robe, on one leg on a terrace | **replace** |
+| `Weixin Image_…2302_4.jpg` | 1280×1707 | `ypRedDoorsLow` – white robe, low stance, red doors | **replace** |
+| `Weixin Image_…2042_4.jpg` | 1276×1702 | `ypStepsWings` – bent low, arms spread, temple steps | **replace** |
+| `Weixin Image_…2043_4.jpg` | 1276×1702 | `ypStepsTilted` – tilted view on the temple steps | **replace** |
+| `Weixin Image_…2044_4.jpg` | 1276×1702 | `ypStepsKnee1` – knee raised, temple steps | **replace** |
+| `Weixin Image_…2045_4.jpg` | 1276×1702 | `ypStepsKnee2` – nearly the same as 2044. **Not shown** | – |
+| `Weixin Image_…2047_4.jpg` | 1280×1707 | `ypHillSunSitting` – sitting in shadow, sun above | **replace** |
+| `Weixin Image_…2048_4.jpg` | 1280×1707 | `ypHillSitting` – sitting cross-legged on the hill | **replace** |
+| `Weixin Image_…2049_4.jpg` | 1280×1707 | `ypHillSun2` – nearly the same as 2297. **Not shown** | – |
+| `Weixin Image_…2050_4.jpg` | 1280×1707 | `ypHilltopArms` – arms stretched out on the hilltop | **replace** |
+| `Weixin Image_…2295_4.jpg` | 1276×1702 | the same photo as `meditation_hd.jpg` (WeChat copy). Not registered | can be deleted |
+| `Weixin Image_…2298_4.jpg` | 1280×1707 | the same photo as `shi_yanpeng_004.jpg` (WeChat copy). Not registered | can be deleted |
 
 ## Still missing (rendered as marked placeholders)
 
-- WeChat QR code (home contact section, /contact) → `src/config/site.ts` → `wechatQr`
+- WeChat QR code (/contact) → `src/config/site.ts` → `wechatQr`
 - Photos for "Where you live", "What you eat", "Rest days" on /daily-life (currently text placeholders only)
 - Poster frames for video clips (`src/data/videos.ts`), once there are clips
 

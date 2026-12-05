@@ -4,7 +4,7 @@
 // Run automatically by `npm run build`.
 import { readdir, readFile } from 'node:fs/promises';
 import { join, extname } from 'node:path';
-import { glyphsInDist } from './lib/display-glyphs.mjs';
+import { existsSync } from 'node:fs';
 
 const DIST = new URL('../dist/', import.meta.url);
 const FORBIDDEN = /google|gstatic|googleapis|doubleclick|youtube\.com\/embed|ytimg|jsdelivr|unpkg|cdnjs|cloudflare|fontawesome|typekit/i;
@@ -54,8 +54,16 @@ if (problems.length) {
 }
 console.log(`✓ verify-dist: ${files} files checked – no external resources, no Google, no CDNs.`);
 
-// Display-font coverage (warning only): Chinese display text whose glyphs are not in the subset
-// falls back to the system serif. Fix with `npm run fonts` and build again.
-const subset = new Set(await readFile(new URL('../src/assets/fonts/kunwu-serif-sc.txt', import.meta.url), 'utf8').catch(() => ''));
-const missing = [...(await glyphsInDist(DIST.pathname.replace(/^\/([A-Za-z]:)/, '$1')))].filter((c) => !subset.has(c));
-if (missing.length) console.warn(`! verify-dist: ${missing.length} display glyph(s) not in the font subset: ${missing.join('')} – run \`npm run fonts\`, then build again.`);
+// Every font a page asks for exists (scripts/fonts.mjs writes them after the build)
+const DIST_DIR = DIST.pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const fontsMissing = new Set();
+for await (const file of walk(DIST_DIR)) {
+  if (extname(file) !== '.html') continue;
+  for (const m of (await readFile(file, 'utf8')).matchAll(/fonts\/(han-[\w-]+\.woff2)/g)) {
+    if (!existsSync(join(DIST_DIR, 'fonts', m[1]))) fontsMissing.add(m[1]);
+  }
+}
+if (fontsMissing.size) {
+  console.error(`✗ verify-dist: pages ask for fonts that do not exist: ${[...fontsMissing].join(', ')} – run node scripts/fonts.mjs after astro build`);
+  process.exit(1);
+}

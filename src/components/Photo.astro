@@ -1,100 +1,53 @@
 ---
 /**
- * A photo through Astro's image pipeline (AVIF + WebP, several widths, never wider than the
- * original), or – without `src` – a clearly marked placeholder of the same shape.
- *
- * aged  = toned like an old print on the same paper (for the soft, low-resolution photos)
- * fill  = cover the positioned parent completely (hero)
+ * A photo through Astro's image pipeline (AVIF + WebP, several widths, never wider than the original),
+ * optionally cropped to a frame (`ratio`, `position`).
  */
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
-  src?: ImageMetadata | null | undefined;
+  src: ImageMetadata;
   alt: string;
-  /** CSS aspect ratio of the frame, e.g. "4/5"; defaults to the photo's own ratio (4/3 for placeholders) */
+  /** CSS aspect ratio of the frame, e.g. "4/5"; the photo's own by default */
   ratio?: string | undefined;
-  /** CSS object-position for the crop */
+  /** CSS object-position of the crop */
   position?: string | undefined;
-  sizes?: string;
-  widths?: number[];
+  sizes: string;
+  widths: number[];
   eager?: boolean;
-  /** toned like an old print (sepia, grain, darker edges) */
-  aged?: boolean;
-
-  /** paper wash over the photo 0–1 (aged only) */
-  wash?: number;
-  fill?: boolean;
-  /** encoder quality 1–100 (Astro default otherwise) */
-  quality?: number | undefined;
-  caption?: string | undefined;
   class?: string;
-  imgClass?: string;
 }
 
-const {
-  src,
-  alt,
-  ratio = src ? `${src.width}/${src.height}` : '4/3',
-  position = '50% 50%',
-  sizes = '(min-width: 72rem) 36rem, 100vw',
-  widths = [480, 720, 960, 1280],
-  eager = false,
-  aged = false,
-  wash,
-  fill = false,
-  quality,
-  caption,
-  class: className = '',
-  imgClass = '',
-} = Astro.props;
+const { src, alt, ratio, position = '50% 50%', sizes, widths, eager = false, class: className } = Astro.props;
 
-const label = alt.replace(/\[PLACEHOLDER:\s*([^\]]*)\]/g, '$1');
-
-// `sizes` describes the frame. When object-fit: cover crops a wider photo into a narrower frame,
-// the image is drawn wider than the frame – scale every size so the browser picks a sharp source.
-const ratioValue = (r: string) => {
+// `sizes` describes the frame; when the crop is narrower than the photo, the photo is drawn wider than the
+// frame – scale the sizes so the browser picks a sharp enough source
+const ratioOf = (r: string) => {
   const [a, b] = r.split('/').map(Number);
-  return a && b ? a / b : a || 1;
+  return a && b ? a / b : 1;
 };
-const coverFactor = src && !fill ? Math.max(1, src.width / src.height / ratioValue(ratio)) : 1;
+const cover = ratio ? Math.max(1, src.width / src.height / ratioOf(ratio)) : 1;
 const effectiveSizes =
-  coverFactor > 1.05
+  cover > 1.05
     ? sizes
         .split(',')
-        .map((entry) => entry.trim().replace(/(\S+)$/, (len) => `calc(${len} * ${coverFactor.toFixed(2)})`))
+        .map((s) => s.trim().replace(/(\S+)$/, (len) => `calc(${len} * ${cover.toFixed(2)})`))
         .join(', ')
     : sizes;
-// never upscale: only widths below the original, plus the original itself
-const usableWidths = src ? [...new Set([...widths.filter((w) => w < src.width), src.width])].sort((a, b) => a - b) : [];
-const frameStyle = [fill ? '' : `aspect-ratio:${ratio}`, wash !== undefined ? `--aged-wash:${wash}` : '']
-  .filter(Boolean)
-  .join(';');
+// never upscale: only widths below the original, and the original itself
+const usable = [...new Set([...widths.filter((w) => w < src.width), Math.min(src.width, Math.max(...widths))])].sort((a, b) => a - b);
 ---
 
-<figure class:list={['min-w-0', fill && 'absolute inset-0', className]}>
-  <div class:list={['relative overflow-hidden', aged && 'aged', fill ? 'h-full w-full' : 'w-full']} style={frameStyle || undefined}>
-    {
-      src ? (
-        <Picture
-          src={src}
-          alt={alt}
-          formats={['avif', 'webp']}
-          widths={usableWidths}
-          {...(quality ? { quality } : {})}
-          sizes={effectiveSizes}
-          loading={eager ? 'eager' : 'lazy'}
-          decoding={eager ? 'sync' : 'async'}
-          fetchpriority={eager ? 'high' : 'auto'}
-          class:list={['block h-full w-full object-cover', imgClass]}
-          style={`object-position:${position}`}
-        />
-      ) : (
-        <div class="ph-photo h-full w-full" role="img" aria-label={label}>
-          <span aria-hidden="true">[PLACEHOLDER: photo – {label}]</span>
-        </div>
-      )
-    }
-  </div>
-  {caption && <figcaption class="mt-3 text-sm text-ink-soft">{caption}</figcaption>}
-</figure>
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  widths={usable}
+  sizes={effectiveSizes}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={eager ? 'high' : 'auto'}
+  class:list={['photo', className]}
+  style={ratio ? `aspect-ratio:${ratio};object-fit:cover;object-position:${position}` : undefined}
+/>

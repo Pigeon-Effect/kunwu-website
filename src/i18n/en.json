@@ -7,28 +7,21 @@
   "nav": {
     "label": "Main",
     "home": "Home",
-    "philosophy": "Philosophy",
     "masters": "Masters",
-    "programs": "Programs",
     "dailyLife": "Daily life",
-    "training": "Training & prices",
-    "book": "Book",
+    "training": "Training",
+    "apply": "Apply",
     "contact": "Contact",
-    "menu": "Menu",
     "skip": "Skip to content",
-    "languageLabel": "Language",
+    "switchTo": "中文",
     "switchToLabel": "中文 – 阅读中文版"
   },
   "common": {
-    "bookCta": "Book your training",
-    "readMore": "Read more",
     "weeks": {
       "one": "1 week",
       "other": "{n} weeks"
     },
-    "from": "from",
-    "draftNotice": "[PLACEHOLDER: durations and prices are drafts and not yet confirmed by the school]",
-    "scroll": "Scroll"
+    "draftNotice": "[PLACEHOLDER: durations and prices are drafts and not yet confirmed by the school]"
   },
   "meta": {
     "home": {
@@ -41,44 +34,37 @@
     },
     "dailyLife": {
       "title": "Daily life at the school – Kunwu Kung Fu",
-      "description": "What a day at Kunwu Kung Fu looks like: training times, meals, rest, accommodation, photos and video clips."
+      "description": "What a day at Kunwu Kung Fu looks like: the daily schedule, meals, rest, accommodation and photos."
     },
     "training": {
-      "title": "Training programs & prices – Kunwu Kung Fu",
+      "title": "Training and prices – Kunwu Kung Fu",
       "description": "Shaolin kung fu, Tai Chi, MMA and Wing Chun. Durations, prices, accommodation and meals."
     },
-    "book": {
-      "title": "Book your training – Kunwu Kung Fu",
-      "description": "Choose a program and duration and pay securely online."
+    "apply": {
+      "title": "Apply – Kunwu Kung Fu",
+      "description": "The application form and the medical confirmation form – fill them in online and download them as PDF – and payment."
     },
     "contact": {
-      "title": "Contact & address – Kunwu Kung Fu",
-      "description": "Address of Kunwu Kung Fu in Heze, Shandong, China, plus WeChat and email."
+      "title": "Contact and address – Kunwu Kung Fu",
+      "description": "Address of Kunwu Kung Fu in Heze, Shandong, China, with WeChat and email."
     },
     "notFound": {
       "title": "Page not found – Kunwu Kung Fu",
       "description": "This page does not exist."
+    },
+    "legal": {
+      "title": "Legal notice – Kunwu Kung Fu",
+      "description": "Site operator, privacy, booking terms and the credits for the photographs and fonts on this website."
     }
   },
   "home": {
     "tagline": "Shaolin kung fu, lived every day.",
-    "heroAlt": "Ink landscape: misty peaks, an autumn tree and a stone bridge over a still river. On the bridge a man in a grey robe stands in a deep bow stance, arms spread wide. In the upper right corner, Wang Wei’s lines 行到水穷处，坐看云起时 – “I walk on to where the stream ends, and sit and watch the clouds rise.”",
-    "sayingText": "Before learning the art, learn courtesy. Before learning to fight, learn virtue.",
-    "sayingSource": "An old saying of the martial arts",
-    "lineageText": "Both of our masters belong to the lineage of Meihua Quan (Plum Blossom Fist), a national intangible cultural heritage of China, and both are lay disciples of the Shaolin Temple.",
-    "mastersIntro": "Two masters, one lineage.",
-    "programsTitle": "Four ways to train",
-    "programsNote": "Accommodation and meals are included in every program.",
-    "programsLink": "Programs and prices",
-    "dayTeaser": "Students live at the school. The day follows the rhythm of the taiji: effort and rest, morning and night.",
-    "dayLink": "A day at the school",
-    "contactLede": "Questions first? Write to us about training, travel or your stay."
+    "photoAlt": "Shi Yanpeng in a dark blue robe sits in meditation on a grassy hillside, eyes closed, palms pressed together before his chest; wooded hills and tall grass behind him."
   },
   "master": {
     "title": "The masters",
     "lede": "Two masters teach at Kunwu. Both belong to the Meihua Quan lineage and are lay disciples of the Shaolin Temple.",
-    "credentialsTitle": "Lineage and qualifications",
-    "laymanName": "Layman's name",
+    "laymanName": "Layman’s name",
     "sections": {
       "about": "About",
       "specialties": "Specialties",
@@ -87,14 +73,16 @@
       "teaching": "Teaching"
     },
     "notes": "Notes",
-    "portraitPending": "Portrait to follow",
-    "toTraining": "Programs and prices"
+    "portraitPending": "Portrait to follow"
   },
   "daily": {
     "title": "Daily life",
     "lede": "You live at the school, so training is not an appointment in your calendar – it is the day itself.",
     "scheduleTitle": "The daily schedule",
+    "scheduleCaption": "Daily schedule, times in China Standard Time (UTC+8)",
     "scheduleNote": "[PLACEHOLDER: draft schedule – the real times will follow from the school]",
+    "time": "Time",
+    "activity": "Activity",
     "livingTitle": "Where you live",
     "livingText": "[PLACEHOLDER: rooms – single or shared, bathroom, heating and air conditioning, laundry, Wi-Fi.]",
     "foodTitle": "What you eat",
@@ -102,25 +90,17 @@
     "restTitle": "Rest days",
     "restText": "[PLACEHOLDER: how many rest days per week, and what students usually do with them.]",
     "galleryTitle": "Photos",
-    "galleryLede": "The school grounds, the halls and the masters.",
+    "practiceTitle": "Practice",
+    "schoolTitle": "The school",
+    "viewerLabel": "Photo",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo",
     "videosTitle": "Short clips",
-    "videosLede": "Short clips from training. Longer videos on our channel.",
-    "channelPh": "[PLACEHOLDER: link to Bilibili / YouTube channel]"
-  },
-  "ring": {
-    "title": "A day at Kunwu",
-    "hezeTime": "Heze time",
-    "now": "Now",
-    "listLabel": "Daily schedule, times in China Standard Time (UTC+8)",
-    "kinds": {
-      "training": "Training",
-      "practice": "Practice",
-      "meal": "Meal",
-      "rest": "Rest"
-    }
+    "videosLede": "Short clips from training. Longer videos on our channel."
   },
   "training": {
-    "title": "Training & prices",
+    "title": "Training and prices",
     "lede": "Four programs, one school. Every stay includes training, accommodation and meals.",
     "includedTitle": "Included in every program",
     "included": [
@@ -133,27 +113,40 @@
     "durationsTitle": "Durations and prices",
     "duration": "Duration",
     "price": "Price",
-    "pricePh": "[PLACEHOLDER: price]",
-    "bookThis": "Book {program}"
+    "pricePh": "[PLACEHOLDER: price]"
   },
-  "book": {
-    "title": "Book your training",
-    "lede": "Choose a program and how long you want to stay, then pay securely online. We will contact you afterwards to plan your arrival.",
-    "jumpLabel": "Programs",
-    "stepsTitle": "How it works",
-    "steps": [
-      "Choose a program and duration below.",
-      "Pay securely by card via Stripe. You receive a receipt by email.",
-      "We contact you within [PLACEHOLDER: response time] to confirm your arrival date and answer your questions."
-    ],
+  "apply": {
+    "title": "Apply",
+    "lede": "Three steps: the application form, a medical confirmation signed by a doctor, and payment.",
+    "applicationTitle": "Application form",
+    "applicationText": "Fill it in here and download it as a PDF – or download the blank form and fill it in on screen or by hand. Then print it and sign it.",
+    "medicalTitle": "Medical confirmation",
+    "medicalText": "Fill in your part here or on the blank form, print it, and have it signed and stamped by a doctor.",
+    "sendTitle": "Send and pay",
+    "sendText": "Send both signed forms to the school, scanned or photographed:",
+    "email": "Email",
+    "wechat": "WeChat",
+    "payText": "Then pay for your training:",
+    "program": "Program",
     "pay": "Pay",
     "payLabel": "Pay for {program}, {duration} (opens Stripe)",
-    "notOpen": "Not open yet",
-    "questionsFirst": "Not sure yet? Write to us first – we are happy to help you choose.",
-    "contactLink": "Contact",
+    "notOpen": "not open yet",
     "secureNote": "Payments are handled by Stripe. We never see your card details.",
     "currencyNote": "[PLACEHOLDER: currency and accepted payment methods (card? WeChat Pay? Alipay?)]",
     "policyNote": "[PLACEHOLDER: cancellation and refund policy]"
+  },
+  "forms": {
+    "fill": "Fill in online",
+    "download": "Download the PDF",
+    "blank": "Blank form",
+    "blankInfo": "PDF, {pages} pages, {size}",
+    "busy": "Making the PDF …",
+    "done": "Done. Print the PDF and sign it by hand.",
+    "error": "The PDF could not be made here. Please use the blank form instead.",
+    "privacy": "Your answers stay on your device: the PDF is made in your browser, nothing is sent anywhere.",
+    "wechat": "In WeChat, downloads may not work – open this page in your browser.",
+    "byHand": "{label} and date: by hand, on the printed form.",
+    "byDoctor": "Completed by the doctor, on the printed form."
   },
   "contact": {
     "title": "Contact",
@@ -176,13 +169,31 @@
     "timeNote": "Heze is on China Standard Time (UTC+8)."
   },
   "footer": {
-    "pages": "Pages",
-    "rights": "All rights reserved.",
-    "paintings": "Paintings on this page"
+    "legal": "Legal notice"
   },
   "notFound": {
     "title": "This page does not exist.",
     "text": "Perhaps it moved. Start again from the home page.",
     "home": "Home"
+  },
+  "legal": {
+    "title": "Legal notice",
+    "lede": "Who runs this website, how your data is handled, and where the photographs and fonts come from.",
+    "operatorTitle": "Site operator",
+    "operatorText": "[PLACEHOLDER: name, postal address and contact details of the person or company responsible for this website]",
+    "privacyTitle": "Privacy",
+    "privacy": [
+      "This website sets no cookies and uses no analytics, tracking or advertising services. All fonts, images and scripts are served by this website itself; nothing is loaded from third parties.",
+      "The application forms are filled in and turned into PDF files in your own browser. Your answers are not sent to us or to anyone else; only the forms you send yourself reach the school.",
+      "Like every web server, the host of this website records technical access data – such as IP address, time and the page requested – in its log files. [PLACEHOLDER: hosting provider and how long it keeps its logs]",
+      "Bookings are paid through Stripe. Your payment details go directly to Stripe and are processed under Stripe’s own privacy policy; we never see your card details.",
+      "[PLACEHOLDER: how enquiries and application forms sent to the school are stored, and for how long]"
+    ],
+    "termsTitle": "Booking terms",
+    "termsText": "[PLACEHOLDER: terms of booking, cancellation and refund policy]",
+    "creditsTitle": "Photographs",
+    "photosText": "[PLACEHOLDER: photographers of the school and master photos]",
+    "fontsTitle": "Fonts",
+    "fonts": "Source Serif 4 and Noto Serif SC (Source Han Serif), both under the SIL Open Font License."
   }
 }

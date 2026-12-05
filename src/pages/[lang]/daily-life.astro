@@ -1,13 +1,13 @@
 ---
+/**
+ * /daily-life – the day's schedule, how students live, eat and rest, the photos, and (once there are some)
+ * short video clips.
+ */
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import DayRing from '../../components/DayRing.astro';
-import Seal from '../../components/Seal.astro';
-import SectionLabel from '../../components/SectionLabel.astro';
-import { sections } from '../../config/sections';
 import Gallery from '../../components/Gallery.astro';
 import { gallery } from '../../data/gallery';
+import { schedule, SCHEDULE_CONFIRMED } from '../../data/schedule';
 import { videos, channels } from '../../data/videos';
 import { asset, getLangStaticPaths, useT, type Lang } from '../../i18n/utils';
 
@@ -23,87 +23,117 @@ const clips = await Promise.all(
   })),
 );
 
-// 住 · 食 · 休 – living, eating, resting
 const life = [
-  { seal: '住', title: t.daily.livingTitle, text: t.daily.livingText },
-  { seal: '食', title: t.daily.foodTitle, text: t.daily.foodText },
-  { seal: '休', title: t.daily.restTitle, text: t.daily.restText },
+  { title: t.daily.livingTitle, text: t.daily.livingText },
+  { title: t.daily.foodTitle, text: t.daily.foodText },
+  { title: t.daily.restTitle, text: t.daily.restText },
 ];
 ---
 
-<!-- 人物 – people: children kicking a jianzi under a pine (the shuttlecock game is footwork training too) -->
-<Base lang={lang} title={t.meta.dailyLife.title} description={t.meta.dailyLife.description} route="dailyLife" paintings={['jianzi']}>
-  <PageHead
-    lang={lang}
-    section="dailyLife"
-    title={t.daily.title}
-    lede={t.daily.lede}
-    art="jianzi"
-    artStyle="--art-w:clamp(12rem,20vw,18rem);--art-w-sm:62vw"
-  />
+<Base lang={lang} title={t.meta.dailyLife.title} description={t.meta.dailyLife.description} route="dailyLife">
+  <header class="col page-head">
+    <h1>{t.daily.title}</h1>
+    <p>{t.daily.lede}</p>
+  </header>
 
-  <section class="border-t border-ink/10 bg-paper-deep py-20 sm:py-28" aria-labelledby="schedule-title">
-    <div class="wrap">
-      <SectionLabel as="p" decorative lang={lang} {...sections.schedule} label={t.daily.scheduleTitle} />
-      <h2 id="schedule-title" class="mt-5 mb-12 text-4xl sm:text-6xl">{t.daily.scheduleTitle}</h2>
-      <DayRing lang={lang} id="daily-ring" />
+  <section class="col section" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">{t.daily.scheduleTitle}</h2>
+    <table class="rows schedule">
+      <caption class="sr-only">{t.daily.scheduleCaption}</caption>
+      <thead class="sr-only">
+        <tr>
+          <th scope="col">{t.daily.time}</th>
+          <th scope="col">{t.daily.activity}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          schedule.map((b) => (
+            <tr>
+              <td class="num soft">
+                {b.start}–{b.end}
+              </td>
+              <td>{b.label[lang]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="soft small note">UTC+8{!SCHEDULE_CONFIRMED && <> · {t.daily.scheduleNote}</>}</p>
+  </section>
+
+  {
+    life.map((item) => (
+      <section class="col section">
+        <h2>{item.title}</h2>
+        <p>{item.text}</p>
+      </section>
+    ))
+  }
+
+  <section class="col section" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">{t.daily.galleryTitle}</h2>
+    <div class="gallery">
+      <Gallery groups={gallery} lang={lang} />
     </div>
   </section>
 
-  <div class="wrap grid gap-14 py-20 sm:py-28 md:grid-cols-3 md:gap-12">
-    {
-      life.map((item, i) => (
-        <section class="reveal border-t border-ink/15 pt-8" style={`--reveal-delay:${i * 120}ms`}>
-          <Seal text={item.seal} style="zhu" size="sm" />
-          <h2 class="mt-7 text-3xl sm:text-4xl">{item.title}</h2>
-          <p class="mt-4 text-ink-soft">{item.text}</p>
-        </section>
-      ))
-    }
-  </div>
-
-  {
-    gallery.length > 0 && (
-      <section class="border-t border-ink/10 py-20 sm:py-28" aria-labelledby="gallery-title">
-        <div class="wrap">
-          <SectionLabel as="p" decorative lang={lang} {...sections.gallery} label={t.daily.galleryTitle} />
-          <h2 id="gallery-title" class="mt-5 text-4xl sm:text-6xl">
-            {t.daily.galleryTitle}
-          </h2>
-          <p class="mt-4 text-ink-soft">{t.daily.galleryLede}</p>
-          <div class="mt-12">
-            <Gallery ids={gallery} lang={lang} />
-          </div>
-        </div>
-      </section>
-    )
-  }
-
   {
     (clips.length > 0 || channels.length > 0) && (
-      <section class="wrap border-t border-ink/10 py-20 sm:py-28" aria-labelledby="videos-title">
-        <h2 id="videos-title" class="text-4xl sm:text-5xl">
-          {t.daily.videosTitle}
-        </h2>
-        <p class="mt-3 text-ink-soft">{t.daily.videosLede}</p>
-        <div class="mt-10 grid gap-4 sm:grid-cols-3">
+      <section class="col section" aria-labelledby="videos-title">
+        <h2 id="videos-title">{t.daily.videosTitle}</h2>
+        <p class="soft">{t.daily.videosLede}</p>
+        <div class="clips">
           {clips.map((c) => (
             <figure>
-              <video controls playsinline preload="none" poster={c.posterUrl} width={c.width} height={c.height} class="h-auto w-full bg-ink">
+              <video controls playsinline preload="none" poster={c.posterUrl} width={c.width} height={c.height}>
                 <source src={asset(c.file)} type="video/mp4" />
               </video>
-              <figcaption class="mt-2 text-sm text-ink-soft">{c.title[lang]}</figcaption>
+              <figcaption class="soft small">{c.title[lang]}</figcaption>
             </figure>
           ))}
         </div>
-        <p class="mt-8">
-          {channels.map((c) => (
-            <a href={c.url} rel="noopener" class="mr-6">
-              {c.label} ↗
-            </a>
-          ))}
-        </p>
+        {channels.length > 0 && (
+          <p>
+            {channels.map((c) => (
+              <a href={c.url} rel="noopener" class="channel">
+                {c.label} ↗
+              </a>
+            ))}
+          </p>
+        )}
       </section>
     )
   }
 </Base>
+
+<style>
+  .schedule {
+    margin-top: 1.25rem;
+  }
+  .schedule .num {
+    width: 1%;
+    padding-right: clamp(1.25rem, 5vw, 2.5rem);
+  }
+  .note {
+    margin-top: 0.75rem;
+  }
+  .gallery {
+    margin-top: 1.5rem;
+  }
+  .clips {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .clips video {
+    width: 100%;
+    background: var(--color-ink);
+  }
+  .clips figcaption {
+    margin-top: 0.4rem;
+  }
+  .channel + .channel {
+    margin-left: 1.5rem;
+  }
+</style>
