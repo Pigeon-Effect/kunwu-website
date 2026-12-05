@@ -1,10 +1,15 @@
 ---
 /**
- * Home – the name, written with the brush, one photograph, one line. Nothing else: masters, gallery, training,
- * applying and contact each have their own page, reached from the menu.
+ * Home – one screen, no scrolling: the logo beside the name (written with the brush), the full name and the
+ * place, and three photographs of Shi Yanpeng side by side, which take the rest of the height. Nothing else:
+ * masters, gallery, training, applying and contact each have their own page, reached from the menu.
+ *
+ * The logo stands here instead of in the menu bar; on the way to another page it moves up into the bar
+ * (Header.astro, `.vt-logo` in global.css).
  */
 import Base from '../../layouts/Base.astro';
 import Calligraphy from '../../components/Calligraphy.astro';
+import Logo from '../../components/Logo.astro';
 import Photo from '../../components/Photo.astro';
 import { photos } from '../../data/photos';
 import { getLangStaticPaths, useT, type Lang } from '../../i18n/utils';
@@ -14,43 +19,73 @@ export const getStaticPaths = getLangStaticPaths;
 
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
-const photo = photos.ypMeditation;
+
+// one hillside, one robe: standing still – sitting in meditation – a bow stance
+const triptych = [
+  { photo: photos.ypHilltopPalms, position: '50% 60%' },
+  { photo: photos.ypMeditation, position: '62% 50%' },
+  { photo: photos.ypHillBow1, position: '57% 58%' },
+];
 ---
 
-<Base lang={lang} title={t.meta.home.title} description={t.meta.home.description} route="home">
-  <section class="col card home" aria-labelledby="home-title">
-    <h1 id="home-title">
-      <span class="sr-only" lang="zh-Hans">坤武功夫</span>
-      <Calligraphy text="坤武功夫" vertical={false} size="clamp(3.25rem, 13vw, 4.75rem)" gap="-0.02em" eager delay={500} speed={1.7} />
-      <span class="latin" lang="en">{en.site.fullName}</span>
-    </h1>
-    <p class="place soft">{t.site.place}</p>
-    <p class="tagline">{t.home.tagline}</p>
+<Base lang={lang} title={t.meta.home.title} description={t.meta.home.description} route="home" fit>
+  <section class="col card intro" aria-labelledby="home-title">
+    <Logo alt="" class="mark vt-logo" />
+    <div class="words">
+      <h1 id="home-title" class="name">
+        <span class="sr-only" lang="zh-Hans">坤武功夫</span>
+        <Calligraphy text="坤武功夫" vertical={false} size="clamp(3rem, 12vw, 4.75rem)" gap="-0.02em" eager delay={500} speed={1.7} />
+      </h1>
+      <p class="latin" lang="en">{en.site.fullName}</p>
+      <p class="place soft">{t.site.place}</p>
+    </div>
   </section>
 
-  <figure class="col picture">
-    <Photo
-      src={photo.src}
-      alt={t.home.photoAlt}
-      ratio="4/5"
-      position="50% 40%"
-      sizes="min(100vw - 2rem, 42rem)"
-      widths={[400, 600, 800, 1000, 1344]}
-      eager
-    />
-  </figure>
+  <div class="col triptych">
+    {
+      triptych.map(({ photo, position }) => (
+        <div style={`--pos:${position}`}>
+          <Photo
+            src={photo.src}
+            alt={photo.alt[lang]}
+            sizes="(min-width: 40rem) 22rem, 47vw"
+            widths={[300, 450, 600, 800, 1000]}
+            eager
+          />
+        </div>
+      ))
+    }
+  </div>
 </Base>
 
 <style>
-  h1 {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+  /* phones: the logo beside the brush name, full name and place below across the card */
+  .intro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 1.1rem;
+    flex: none;
   }
-  h1 :global(.write) {
-    margin-left: -0.15em;
+  .words {
+    display: contents;
+  }
+  .intro :global(.mark) {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  .name {
+    min-width: 0;
+  }
+  .name :global(.write) {
+    margin-left: -0.1em;
+  }
+  .latin,
+  .place {
+    grid-column: 1 / -1;
   }
   .latin {
+    margin-top: 1rem;
     font-size: 1.125rem;
     line-height: 1.5;
     letter-spacing: 0.02em;
@@ -59,16 +94,64 @@ const photo = photos.ypMeditation;
     margin-top: 0.2rem;
     font-size: 0.9375rem;
   }
-  .tagline {
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--color-line);
+
+  /* short phones: a little tighter, so the photographs keep some height */
+  @media (max-width: 39.99rem) and (max-height: 44rem) {
+    .intro :global(.mark) {
+      width: 3.75rem;
+      height: 3.75rem;
+    }
+    .latin {
+      margin-top: 0.6rem;
+      font-size: 1rem;
+    }
   }
-  .picture {
+
+  /* wider: the logo beside all three lines */
+  @media (min-width: 40rem) {
+    .intro {
+      column-gap: 2rem;
+    }
+    .words {
+      display: block;
+    }
+    .intro :global(.mark) {
+      width: 8.5rem;
+      height: 8.5rem;
+    }
+    .latin {
+      margin-top: 0.6rem;
+    }
+  }
+
+  /* three photographs side by side: as tall as the screen allows, never narrower than 1 : 3 (phones) or
+     1 : 2.2 (wider screens) */
+  .triptych {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0.5rem;
+    flex: 1 1 0;
+    min-height: 6rem;
+    max-height: calc((min(100vw - 2 * var(--gutter), var(--col)) - 1rem) / 3 * 3);
     margin-top: var(--gap);
-    margin-bottom: 0;
   }
-  .picture :global(.photo) {
-    border-radius: var(--r-card);
+  .triptych > div {
+    min-height: 0;
+  }
+  .triptych :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  .triptych :global(.photo) {
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos);
+  }
+  @media (min-width: 40rem) {
+    .triptych {
+      gap: var(--gap);
+      max-height: calc((min(100vw - 2 * var(--gutter), var(--col)) - 2 * var(--gap)) / 3 * 2.2);
+    }
   }
 </style>

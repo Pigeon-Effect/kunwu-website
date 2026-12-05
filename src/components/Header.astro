@@ -6,10 +6,19 @@
  * The pages sit in one rounded groove, the current one raised like a key; the language switch is the same
  * groove with two places and a knob on the current language. Clicking the switch slides the knob over before
  * the other language loads (without JavaScript: a plain link). Phones: logo and switch on one line, the pages
- * below, spread over the whole width. Wider screens: all on one line.
+ * below, spread over the whole width. Wider screens: all on one line, the groove filling the space between logo
+ * and switch.
+ *
+ * On the home page the logo stands large beside the name and is not in the bar at all: the groove reaches to the
+ * left edge. On the way to another page the logo moves up into the bar and the groove draws back to make room for
+ * it (view transitions: the logo, the groove, each page and the switch are named, so each glides from its place
+ * on one page to its place on the next – `.vt-logo` in global.css, the menu's names below); on the way home the
+ * other way round.
+ *
+ * With JavaScript the bar stays at the top of the screen: it slides away while you read down the page and comes
+ * back as soon as you scroll up.
  */
-import { Image } from 'astro:assets';
-import logo from '../assets/brand/kunwu-logo.png';
+import Logo from './Logo.astro';
 import { localePath, switchLangPath, useT, type Lang, type RouteKey } from '../i18n/utils';
 
 interface Props {
@@ -20,6 +29,7 @@ interface Props {
 const { lang, route } = Astro.props;
 const t = useT(lang);
 const other: Lang = lang === 'en' ? 'zh' : 'en';
+const home = route === 'home';
 
 const items: { key: RouteKey; label: string }[] = [
   { key: 'master', label: t.nav.masters },
@@ -30,42 +40,53 @@ const items: { key: RouteKey; label: string }[] = [
 ];
 ---
 
-<header class="col head">
-  <a href={localePath(lang)} class="logo" aria-current={route === 'home' ? 'page' : undefined}>
-    <Image src={logo} alt={t.nav.logoLabel} width={64} height={64} densities={[1, 2, 3]} format="webp" loading="eager" />
-  </a>
+<div class="bar" data-bar>
+  <header class="col head">
+    {
+      !home && (
+        <a href={localePath(lang)} class="logo">
+          <Logo alt={t.nav.logoLabel} class="vt-logo" />
+        </a>
+      )
+    }
 
-  <nav aria-label={t.nav.label}>
-    <ul class="groove">
-      {
-        items.map((item) => (
-          <li>
-            <a href={localePath(lang, item.key)} aria-current={route === item.key ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+    <nav aria-label={t.nav.label}>
+      <ul class="groove menu">
+        {
+          items.map((item) => (
+            <li>
+              <a
+                href={localePath(lang, item.key)}
+                aria-current={route === item.key ? 'page' : undefined}
+                style={`view-transition-name:menu-${item.key}`}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
-  <a
-    href={switchLangPath(Astro.url.pathname, other)}
-    class="groove switch"
-    data-on={lang}
-    hreflang={other === 'zh' ? 'zh-Hans' : 'en'}
-    aria-label={t.nav.switchToLabel}
-    data-switch
-  >
-    <span class="knob" aria-hidden="true"></span>
-    <span class="place" lang="en" aria-hidden="true">EN</span>
-    <span class="place" lang="zh-Hans" aria-hidden="true">中文</span>
-  </a>
-</header>
+    <a
+      href={switchLangPath(Astro.url.pathname, other)}
+      class="groove switch"
+      data-on={lang}
+      hreflang={other === 'zh' ? 'zh-Hans' : 'en'}
+      aria-label={t.nav.switchToLabel}
+      data-switch
+    >
+      <span class="knob" aria-hidden="true"></span>
+      <span class="place" lang="en" aria-hidden="true">EN</span>
+      <span class="place" lang="zh-Hans" aria-hidden="true">中文</span>
+    </a>
+  </header>
+</div>
 
 <script>
-  // the knob slides to the other language, then the other language loads
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // the knob slides to the other language, then the other language loads
   document.querySelectorAll<HTMLAnchorElement>('[data-switch]').forEach((link) =>
     link.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduce.matches) return;
@@ -74,32 +95,77 @@ const items: { key: RouteKey; label: string }[] = [
       setTimeout(() => (location.href = link.href), 220);
     }),
   );
+
+  // the bar: away while reading down, back on the way up
+  const bar = document.querySelector<HTMLElement>('[data-bar]');
+  if (bar) {
+    let last = scrollY;
+    let jumpUntil = 0;
+    const hide = (on: boolean) => bar.classList.toggle('is-hidden', on);
+    addEventListener(
+      'scroll',
+      () => {
+        const y = scrollY;
+        if (Math.abs(y - last) < 6) return;
+        // a jump to a footnote or a section stays clear of the bar, whichever way it goes
+        if (performance.now() < jumpUntil) hide(y > bar.offsetHeight);
+        else hide(y > last && y > bar.offsetHeight);
+        last = y;
+      },
+      { passive: true },
+    );
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+      if (a && a.pathname === location.pathname && a.hash) jumpUntil = performance.now() + 800;
+    });
+    // keyboard: tabbing into the bar brings it back
+    bar.addEventListener('focusin', () => hide(false));
+  }
 </script>
 
 <style>
+  .bar {
+    background: var(--color-paper);
+  }
+  :global(.js) .bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .bar:global(.is-hidden) {
+    transform: translateY(-100%);
+  }
+
   .head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.9rem 1.25rem;
-    padding-block: 1.1rem 1.1rem;
+    padding-block: 1.1rem;
     border-bottom: 1px solid var(--color-line);
     margin-bottom: 1.5rem;
   }
 
+  /* the logo (not on the home page) */
+  .head {
+    --logo: 3.5rem;
+  }
   .logo {
     display: block;
     flex: none;
+    width: var(--logo);
+    height: var(--logo);
     border-radius: 50%;
   }
-  .logo img {
+  .logo :global(img) {
     display: block;
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 100%;
+    height: 100%;
     transition: transform 0.3s;
   }
-  .logo:hover img {
+  a.logo:hover :global(img) {
     transform: rotate(-6deg);
   }
 
@@ -113,15 +179,25 @@ const items: { key: RouteKey; label: string }[] = [
     margin: 0;
   }
 
+  /* named for the move between pages (with the logo): the groove and the switch glide to their new places */
+  .menu {
+    view-transition-name: menu;
+  }
+  .switch {
+    view-transition-name: lang-switch;
+  }
+
   /* phones: the menu on its own line, its five places spread over the width */
   nav {
     order: 3;
     flex-basis: 100%;
   }
   nav li {
+    display: flex;
     flex: 1 1 auto;
   }
   nav a {
+    flex: 1;
     display: block;
     padding: 0.4rem 0.3rem;
     border-radius: 999px;
@@ -150,6 +226,7 @@ const items: { key: RouteKey; label: string }[] = [
   .switch {
     position: relative;
     display: grid;
+    margin-left: auto;
     grid-template-columns: 1fr 1fr;
     align-items: center;
     width: 6.25rem;
@@ -187,27 +264,46 @@ const items: { key: RouteKey; label: string }[] = [
     color: var(--color-ink);
   }
 
-  /* wide enough: one line – logo, menu, switch */
+  /* short phones: a slimmer bar */
+  @media (max-width: 45.99rem) and (max-height: 44rem) {
+    .head {
+      padding-block: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .head {
+      --logo: 3rem;
+    }
+  }
+
+  /* wide enough: one line – logo, menu, switch; the groove takes the space between them (on the home page from
+     the left edge), its pages spread evenly, each key as wide as its word. The line is as tall as the logo on
+     every page, so only the groove's length changes. */
   @media (min-width: 46rem) {
     .head {
+      --logo: 4rem;
       padding-block: 1.25rem;
       margin-bottom: 2rem;
     }
-    .logo img {
-      width: 4rem;
-      height: 4rem;
-    }
     nav {
       order: 0;
-      flex-basis: auto;
-      margin-left: auto;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      min-height: var(--logo);
+    }
+    .menu {
+      flex: 1;
     }
     nav li {
-      flex: none;
+      justify-content: center;
     }
     nav a {
+      flex: none;
       padding: 0.4rem 0.85rem;
       font-size: 0.9375rem;
+    }
+    .switch {
+      margin-left: 0;
     }
   }
 </style>

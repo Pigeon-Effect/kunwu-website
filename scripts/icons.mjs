@@ -170,7 +170,7 @@ const line = (font, text, x, y, size, tracking = 0) => {
 };
 
 const han = '坤武功夫';
-const latin = ['Kunwu International', 'Kung Fu Training Center', 'Heze, Shandong, China'];
+const latin = ['Kunwu International', 'Shaolin Kung Fu Training Center', 'Heze, Shandong, China'];
 const hanFont = await loadFont('node_modules/@fontsource/noto-serif-sc/files/noto-serif-sc-chinese-simplified-400-normal.woff2', han);
 const latinFont = await loadFont('node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2', latin.join(''));
 

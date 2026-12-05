@@ -51,17 +51,6 @@ const zh = lang === 'zh';
                 <Calligraphy text={m.hanzi} vertical={false} size="2.75rem" speed={2} eager={i === 0} />
                 {!zh && <span class="latin">{m.name.en}</span>}
               </h2>
-              <p class="soft small pinyin">
-                <span lang="zh-Latn-pinyin">{m.name_pinyin}</span>
-                {m.layman_name[lang] && (
-                  <>
-                    {' · '}
-                    {t.master.laymanName}
-                    {zh ? '：' : ' '}
-                    {m.layman_name[lang]}
-                  </>
-                )}
-              </p>
               <p class="lineage">{m.lineage[lang]}</p>
               <p class="soft">{m.title[lang]}</p>
             </div>
@@ -161,9 +150,6 @@ const zh = lang === 'zh';
   .name .latin {
     font-size: 1.3125rem;
     line-height: 1.6;
-  }
-  .pinyin {
-    margin-top: 0.35rem;
   }
   .lineage {
     margin-top: 1rem;

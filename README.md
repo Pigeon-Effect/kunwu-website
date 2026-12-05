@@ -68,10 +68,15 @@ Noto Serif SC (so punctuation is full-width). The Chinese font is cut after ever
 language's pages show (`scripts/fonts.mjs`: ~16 KB for the English pages, ~140 KB for the Chinese ones).
 
 **Layout** – everything in one centred column (`.col`, 42rem), and every part of a page in its own card (`.card`:
-rounded 18 px, hairline edge); photos inside are rounded 12 px. The header holds the logo (the monk in the taiji, home
+rounded 18 px, hairline edge); photos inside are rounded 12 px. The home page is exactly one screen: the logo beside
+the brush name, the full name, and three photographs that take the rest of the height. The header holds the logo (the monk in the taiji, home
 link), the five pages in one rounded groove (the current one raised) and the language switch (EN | 中文, a knob that
 slides to the other language), set off from the page by a hairline; on phones the pages sit on their own line. The
-footer is one line of small print and the link to the legal notice.
+footer: the logo on the left, © and the school's name in the page's language in the middle, the legal notice on the
+right. On the home page the logo stands beside the name instead of in the bar, and the groove reaches to the left
+edge; on the way to any other page the logo moves up into the bar while the groove draws back to make room for it
+(CSS view transitions, names in `Header.astro` and `.vt-logo`); with JavaScript the bar hides while you scroll down
+and returns when you scroll up.
 
 **Calligraphy** – 坤武功夫 on the home page and the masters' names are written with the brush stroke by stroke as they
 come into view (`Calligraphy.astro`; the real text is always there for screen readers and search). The characters are

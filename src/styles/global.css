@@ -203,28 +203,23 @@
   .text > * + * {
     margin-top: 1em;
   }
+  /* lists: round points in the secondary colour */
   .text ul,
   ul.list {
-    list-style: none;
-    padding: 0;
+    list-style: disc;
+    padding-left: 1.25em;
   }
   .text ul > li,
   ul.list > li {
-    position: relative;
-    padding-left: 1.25em;
+    padding-left: 0.2em;
+  }
+  .text ul > li::marker,
+  ul.list > li::marker {
+    color: var(--color-ink-soft);
   }
   .text ul > li + li,
   ul.list > li + li {
     margin-top: 0.35em;
-  }
-  .text ul > li::before,
-  ul.list > li::before {
-    content: '';
-    position: absolute;
-    left: 0.15em;
-    top: 0.85em;
-    width: 0.55em;
-    border-top: 1px solid var(--color-ink-soft);
   }
   .text h2 {
     margin-top: 2.25rem;
@@ -293,6 +288,47 @@
     border-radius: var(--r-inner);
     background: rgb(28 27 25 / 0.05);
   }
+}
+
+/* ------------------------------------------------------------------
+   Between pages: a soft cross-fade, and the logo moves – from beside the name on the home page up into the
+   menu bar, and back – while the menu's groove draws back to make room for it (or reaches out to the edge again);
+   the pages and the language switch glide along (cross-document view transitions; names in Header.astro; browsers
+   without them simply load the page).
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+.vt-logo {
+  view-transition-name: kunwu-logo;
+}
+::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+/* the groove changes only its length: stretch its picture to the box instead of scaling it as a whole */
+::view-transition-old(menu),
+::view-transition-new(menu) {
+  height: 100%;
+}
+
+/* ------------------------------------------------------------------
+   One screen (Base `fit`, the home page): the main area takes the height between bar and footer, its last
+   element (the photographs) the rest of it.
+   ------------------------------------------------------------------ */
+body.fit main {
+  display: flex;
+  flex-direction: column;
+}
+body.fit .foot {
+  margin-top: var(--gap);
+  padding-block: 1rem 1.25rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

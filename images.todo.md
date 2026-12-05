@@ -34,12 +34,12 @@ Ids in `src/data/photos.ts`. All in the gallery on /gallery unless noted.
 
 | File | Size | Id – shows | Status |
 |---|---|---|---|
-| `meditation_hd.jpg` | 3024×4032 | `ypMeditation` – meditation on a hillside, palms together. **Also the home page photo and the social image** | keep (sharp) |
+| `meditation_hd.jpg` | 3024×4032 | `ypMeditation` – meditation on a hillside, palms together. **Also on the home page (middle) and the social image** | keep (sharp) |
 | `shi_yanpeng_001.jpg` | 4284×5712 | `ypTempleWall` – saffron robe, red lattice wall | keep |
 | `shi_yanpeng_002.jpg` | 4284×5712 | `ypBambooStep` – saffron robe, stepping in bamboo | keep |
 | `shi_yanpeng_003.jpg` | 4284×5712 | `ypBambooStance` – saffron robe, horse stance in bamboo | keep |
-| `shi_yanpeng_004.jpg` | 4284×5712 | `ypHilltopPalms` – standing on a hilltop, palms together | keep |
-| `shi_yanpeng_005.jpg` | 4284×5712 | `ypHillBow1` – bow stance on a hillside | keep |
+| `shi_yanpeng_004.jpg` | 4284×5712 | `ypHilltopPalms` – standing on a hilltop, palms together. **Also on the home page (left)** | keep |
+| `shi_yanpeng_005.jpg` | 4284×5712 | `ypHillBow1` – bow stance on a hillside. **Also on the home page (right)** | keep |
 | `shi_yanpeng_006.jpg` | 4284×5712 | `ypHillBow2` – low bow stance on a slope | keep |
 | `Weixin Image_…2296_4.jpg` | 1280×1707 | `ypHillBow3` – bow stance, fist by the head | **replace** |
 | `Weixin Image_…2297_4.jpg` | 1280×1707 | `ypHillSun1` – arms spread, the sun above the hills | **replace** |

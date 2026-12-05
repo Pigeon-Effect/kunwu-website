@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Kunwu Kung Fu",
-    "fullName": "Kunwu International Kung Fu Training Center",
+    "fullName": "Kunwu International Shaolin Kung Fu Training Center",
     "place": "Heze, Shandong, China"
   },
   "nav": {
@@ -59,14 +59,9 @@
       "description": "Privacy, and the fonts and calligraphy on this website."
     }
   },
-  "home": {
-    "tagline": "Shaolin kung fu, lived every day.",
-    "photoAlt": "Shi Yanpeng in a dark blue robe sits in meditation on a grassy hillside, eyes closed, palms pressed together before his chest; wooded hills and tall grass behind him."
-  },
   "master": {
     "title": "The masters",
     "lede": "Three masters teach at Kunwu. All three are lay disciples of the Shaolin Temple; Shi Yansong and Shi Yantao are also successors of Meihua Quan.",
-    "laymanName": "Layman’s name",
     "sections": {
       "about": "About",
       "specialties": "Specialties",

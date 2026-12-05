@@ -1,6 +1,6 @@
 # Kunwu Kung Fu – Website
 
-Website for **坤武功夫国际交流中心 / Kunwu International Kung Fu Training Center**.
+Website for **坤武功夫国际交流中心 / Kunwu International Shaolin Kung Fu Training Center** (English name with "Shaolin" since Dec 2026, at the school's request; the Chinese name is unchanged).
 Masters: **释延淞 (Shi Yansong)** and **释延涛 (Shi Yantao)**, Meihua Quan successors and lay disciples of the Shaolin Temple.
 Location: Heze, Shandong, China.
 
@@ -27,10 +27,10 @@ Location: Heze, Shandong, China.
 - Images via Astro `<Picture>` (`Photo`: AVIF + WebP, lazy loading, never wider than the original).
 - Videos: short compressed MP4 (H.264, <5 MB each), self-hosted, `preload="none"` with poster image. External links to YouTube / Bilibili allowed as plain links only.
 - Maps: static image or OpenStreetMap link, no embed.
-- Minimal JavaScript, and every page works without it. Small scripts only for: the calligraphy writing itself, the language switch's knob, the gallery's photo viewer, and the online forms (pdf-lib, loaded only when a PDF is made).
+- Minimal JavaScript, and every page works without it. Small scripts only for: the menu bar (hides while scrolling down, back on scrolling up), the language switch's knob, the calligraphy writing itself, the gallery's photo viewer, and the online forms (pdf-lib, loaded only when a PDF is made). The logo's move between pages is CSS only (cross-document view transitions).
 
 ## Pages (both languages)
-1. Home – only the name 坤武功夫 (in the brush), the full name and place, one line, and one photograph (Shi Yanpeng in meditation). Nothing else: no sections, no buttons.
+1. Home – one screen, no scrolling (Base `fit`): the logo beside the name 坤武功夫 (in the brush), the full name and place in one card, and three photographs of Shi Yanpeng side by side (standing – meditation – bow stance, one hillside) that take the rest of the height (never narrower than 1:3 on phones, 1:2.2 wider). Nothing else: no sections, no buttons, no tagline. If a screen is too short, it scrolls rather than cut anything off.
 2. Masters – three: 释延朋 (first), 释延淞, 释延涛, names in the brush (data in `src/data/masters.ts`)
 3. Gallery (`/gallery/`) – photo gallery (Shi Yanpeng's photos, the masters, the school), video clips (hidden until there are some). There is no daily schedule page: the schedule was a draft and has been removed.
 4. Training – the programs (Shaolin Kung Fu, Tai Chi, MMA, Wing Chun): description, what you train, durations and prices
@@ -48,17 +48,18 @@ Location: Heze, Shandong, China.
 ## Design direction (clarity and simplicity, Dec 2026)
 - The spirit is Chan: nothing that is not needed. Warm white paper, black ink, one typeface, one column of rounded cards, hairlines. No ornaments, no paintings, no textures, no carved or decorated bars, no seals, no coloured accents. The only images besides photographs: the logo, and the brush calligraphy of 坤武功夫 and the master names.
 - One centred column (`.col`, `--col` 42rem) for everything – header, cards, photos, footer. Nothing runs the full width of the screen.
-- Cards: every part of a page stands in its own `.card` (card colour, 1px `line` edge, radius `--r-card` 1.125rem, gap `--gap`); the page head is a card too. Photos are rounded (`--r-inner` 0.75rem; the home photo `--r-card`). Buttons and controls are pills.
-- Header: the logo (`src/assets/brand/kunwu-logo.png`, the monk in the taiji without lettering; home link, 56/64 px) on the left; the five pages (Masters, Gallery, Training, Apply, Contact) in one rounded groove, current page raised as a white key; the language switch on the right (a groove with EN | 中文 and a knob on the current language – a link to the same page in the other language; with JS the knob slides first). A hairline under the header sets it off from the page. On phones: logo and switch on one line, the pages below, spread evenly.
+- Cards: every part of a page stands in its own `.card` (card colour, 1px `line` edge, radius `--r-card` 1.125rem, gap `--gap`); the page head is a card too. Photos are rounded (`--r-inner` 0.75rem). Buttons and controls are pills. Lists: round points (`disc`, in `ink-soft`), no dashes.
+- Header: the logo (`src/assets/brand/kunwu-logo.png`, the monk in the taiji without lettering; home link, 56/64 px) on the left; the five pages (Masters, Gallery, Training, Apply, Contact) in one rounded groove that fills the space up to the language switch, pages spread evenly, current page raised as a white key; the language switch on the right (a groove with EN | 中文 and a knob on the current language – a link to the same page in the other language; with JS the knob slides first). A hairline under the header sets it off from the page. On phones: logo and switch on one line, the pages below, spread over the width. With JS the bar sticks to the top: it slides away while scrolling down (and on jumps to anchors) and comes back on scrolling up or when focused.
+- The logo in the bar: on the home page it stands large beside the name and is not in the bar at all – the groove reaches to the left edge (desktop; the bar keeps the logo's height, so only the groove's length changes), on phones the switch stands alone on the first line. On every other page the logo is in the bar and the groove is shorter. Between pages the logo moves from one place to the other while the groove draws back (or reaches out) and its pages and the switch glide along: cross-document view transitions, `@view-transition { navigation: auto }` in global.css, off with reduced motion; names: `kunwu-logo` (`.vt-logo`), `menu` (the groove), `menu-<page>` (each page, so they slide instead of scaling), `lang-switch`. All groups 0.6 s, the page itself cross-fades in 0.3 s. Both logo places use the same image file (`Logo.astro`, 288 px WebP) so it is cached when it moves.
 - Calligraphy: `Calligraphy.astro` writes painted strokes (sprites in `src/assets/calligraphy/`, `src/data/calligraphy.json`) when they scroll into view; decorative (`aria-hidden`), the real text always beside it (sr-only). Only the characters of 坤武功夫 and the three master names are painted: new ones → `SITE` in `scripts/ink/calligraphy.mjs`, `npm run calligraphy` (keeps the old characters byte-identical by replaying the historical order). Credit + Arphic Public License on /legal (`public/licenses/ARPHICPL.TXT`).
-- Footer: one hairline, one line of small print (© year, the school's names) and the link to the legal notice.
+- Footer: one hairline, then the logo on the left (small, a link home except on the home page), © year and the school's name in the page's language centred, the legal notice on the right. Phones: name and legal notice one above the other in the middle, the logo beside them.
 - No buttons or calls to action that lead to other pages – the menu is the only way between pages. The only framed elements are actions within a page (open the online form, download the PDF).
 - Tokens (`src/styles/global.css`): `paper` #F7F5F0 · `card` #FDFCFA · `ink` #1C1B19 · `ink-soft` #66615A secondary text · `line` card edges and hairlines (ink at 12 %) · `track` the grooves (ink at 5.5 %). Headings regular weight, set by size and space alone; Chinese headings slightly tracked.
 - Photos: untoned, rounded; master portraits 4:5, gallery tiles 3:4 in an even grid (3 / 2 columns), one card per gallery group. Keep the number of photos per gallery group a multiple of 6 so the rows close on phones and desktops.
 - Logo, favicons and touch icons: `npm run icons` (`scripts/icons.mjs`) cuts the logo out of `src/assets/brand/source/monk-logo-original_AI-WATERMARK.jpg` (above the lettering, so neither the lettering nor the watermark) and makes `favicon.ico`, `favicon.png`, the touch icons and the social image (the home photograph and the name).
 - Placeholders: nothing unknown is shown on the site except the payment details (prices, draft note, currency, cancellation policy). Everything else that is not known yet is left out until it is.
-- Motion: hover colour changes, the knob of the language switch, the brush writing; all off with `prefers-reduced-motion`.
-- Weight: keep every page ≥ 95 in Lighthouse mobile. The home photo is the only eager image.
+- Motion: hover colour changes, the knob of the language switch, the brush writing, the menu bar sliding, the logo moving between pages; all off with `prefers-reduced-motion`.
+- Weight: keep every page ≥ 95 in Lighthouse mobile. The three home photos and the logo (one file, also in the footer) are the only eager images.
 - The previous design (lacquer nav bar, paintings, seals) is kept on the branch `archive/lacquer-design`, not in `main`.
 
 ## Conventions

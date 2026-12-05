@@ -75,7 +75,7 @@ export const otherLabel = other;
 const ifYes: L = { en: 'If yes, please specify:', zh: '如是，请注明：' };
 
 const school: L = {
-  en: 'Kunwu International Kung Fu Training Center',
+  en: 'Kunwu International Shaolin Kung Fu Training Center',
   zh: '坤武功夫国际交流中心',
 };
 

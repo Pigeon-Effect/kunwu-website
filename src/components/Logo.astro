@@ -1,0 +1,21 @@
+---
+/**
+ * The logo: the monk in the taiji (src/assets/brand/kunwu-logo.png, made by `npm run icons`).
+ *
+ * One file for every place it appears – large in the home card, small in the menu bar – so that when it moves
+ * from one to the other between pages (a view transition, see `.vt-logo` in global.css) the browser already has
+ * it. The size on screen is set by the caller's CSS.
+ */
+import { getImage } from 'astro:assets';
+import logo from '../assets/brand/kunwu-logo.png';
+
+interface Props {
+  alt: string;
+  class?: string;
+}
+
+const { alt, class: className } = Astro.props;
+const img = await getImage({ src: logo, width: 288, height: 288, format: 'webp' });
+---
+
+<img src={img.src} width="288" height="288" alt={alt} class={className} decoding="async" />
