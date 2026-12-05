@@ -31,6 +31,8 @@ const TEXTS = [
   // Wang Wei, 终南别业 – inscribed over the home landscape
   '行到水穷处',
   '坐看云起时',
+  // the legal page's head
+  '声明',
 ];
 
 const P = 0.5; // paint scale: px per font unit (a character is painted at 512 px)

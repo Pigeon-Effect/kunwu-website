@@ -3,7 +3,6 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { asset, htmlLang, locales, switchLangPath, useT, type Lang, type RouteKey } from '../i18n/utils';
-import type { PaintingKey } from '../data/paintings';
 
 interface Props {
   lang: Lang;
@@ -11,11 +10,9 @@ interface Props {
   description: string;
   /** which nav item is active */
   route?: RouteKey;
-  /** the painting excerpts this page shows – credited in the footer */
-  paintings?: PaintingKey[];
 }
 
-const { lang, title, description, route, paintings = [] } = Astro.props;
+const { lang, title, description, route } = Astro.props;
 const t = useT(lang);
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, Astro.site);
@@ -59,10 +56,10 @@ const ogImage = new URL(asset('og-image.jpg'), Astro.site).href;
       >{t.nav.skip}</a
     >
     <Header lang={lang} route={route} />
-    <main id="main" class="flex-1 pt-[4.5rem]" tabindex="-1">
+    <main id="main" class="flex-1 pt-(--nav-h)" tabindex="-1">
       <slot />
     </main>
-    <Footer lang={lang} paintings={paintings} />
+    <Footer lang={lang} route={route} />
 
     <script>
       // The header (the scroll's mounting) slides away while the page scrolls down and comes back the

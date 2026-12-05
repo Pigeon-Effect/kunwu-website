@@ -1,16 +1,17 @@
 /**
  * The painting excerpts that decorate the site (made by `npm run paintings`, scripts/paintings/) and the
- * paintings they come from. Every source is public domain or CC0; the footer credits the ones each page shows.
+ * paintings they come from. Every source is public domain or CC0; the legal page credits them all, with the
+ * pages each one appears on.
  * Titles are given in Chinese only where the collection gives a Chinese title; otherwise the English one.
  *
  * One theme per page: home 山水 landscape · masters 花木 plants and trees · training 翎毛 animals ·
  * contact 海 the sea · daily life 人物 people · book 行旅 travellers.
  */
 import type { ImageMetadata } from 'astro';
-import type { Lang } from '../i18n/utils';
+import type { Lang, RouteKey } from '../i18n/utils';
 import heroWide from '../assets/paintings/hero-wide.webp';
 import heroTall from '../assets/paintings/hero-tall.webp';
-import cliffTemple from '../assets/paintings/cliff-temple.webp';
+import karst from '../assets/paintings/karst.webp';
 import range from '../assets/paintings/range.webp';
 import pine from '../assets/paintings/pine.webp';
 import chrysanthemum from '../assets/paintings/chrysanthemum.webp';
@@ -57,12 +58,12 @@ export const sources = {
     collection: { en: 'Museum of Fine Arts, Houston, public domain', zh: '休斯敦美术馆，公有领域' },
     url: 'https://commons.wikimedia.org/w/index.php?curid=21880482',
   },
-  fanQi: {
-    artist: { en: 'Fan Qi (1616–1694)', zh: '樊圻（1616–1694）' },
-    title: { en: 'Landscapes Painted for Yuweng', zh: '为玉翁作山水图册' },
-    date: { en: '1673', zh: '1673年' },
-    collection: { en: 'The Metropolitan Museum of Art, 1989.363.131, CC0', zh: '大都会艺术博物馆 1989.363.131，CC0' },
-    url: 'https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E6%A8%8A%E5%9C%BB_%E7%82%BA%E7%8E%89%E7%BF%81%E4%BD%9C%E5%B1%B1%E6%B0%B4%E5%9C%96_%E5%86%8A-Landscapes_Painted_for_Yuweng_MET_DP160555.jpg',
+  dongQichang: {
+    artist: { en: 'Dong Qichang (1555–1636)', zh: '董其昌（1555–1636）' },
+    title: { en: 'River and Mountains on a Clear Autumn Day', zh: '江山秋霁图' },
+    date: { en: 'c. 1624–27', zh: '约1624–1627年' },
+    collection: { en: 'The Cleveland Museum of Art, 1959.46, CC0', zh: '克利夫兰艺术博物馆 1959.46，CC0' },
+    url: 'https://clevelandart.org/art/1959.46',
   },
   wangXuehao: {
     artist: { en: 'Wang Xuehao (1754–1832)', zh: '王学浩（1754–1832）' },
@@ -110,34 +111,44 @@ export const sources = {
 
 export type SourceKey = keyof typeof sources;
 
+/** where an excerpt is shown: a page, or 'menu' – the mobile menu, on every page */
+export type ShownOn = RouteKey | 'menu';
+
 export interface Painting {
   image: ImageMetadata;
   /** paintings it is cut or composed from */
   from: SourceKey[];
+  on: ShownOn[];
 }
 
 export const paintings = {
-  // the home landscape: the school's own picture (src/assets/photos/header/), nothing to credit
-  heroWide: { image: heroWide, from: [] },
-  heroTall: { image: heroTall, from: [] },
-  cliffTemple: { image: cliffTemple, from: ['fanQi'] },
-  range: { image: range, from: ['miYouren'] },
-  pine: { image: pine, from: ['wangXuehao'] },
-  chrysanthemum: { image: chrysanthemum, from: ['zhengXie'] },
-  peony: { image: peony, from: ['wangXuehao'] },
-  goose: { image: goose, from: ['bianShoumin'] },
-  mantis: { image: mantis, from: ['coimbraAlbum'] },
-  bird: { image: bird, from: ['badaShanren'] },
-  dragonfly: { image: dragonfly, from: ['coimbraAlbum'] },
-  crabs: { image: crabs, from: ['coimbraAlbum'] },
-  waves: { image: waves, from: ['happyFisherfolk'] },
-  jianzi: { image: jianzi, from: ['shenQinglan'] },
-  travellers: { image: travellers, from: ['renYu'] },
+  // the home landscape: the school's own picture (src/assets/photos/header/) – see the legal page
+  heroWide: { image: heroWide, from: [], on: ['home'] },
+  heroTall: { image: heroTall, from: [], on: ['home'] },
+  karst: { image: karst, from: ['dongQichang'], on: ['home'] },
+  range: { image: range, from: ['miYouren'], on: ['menu'] },
+  pine: { image: pine, from: ['wangXuehao'], on: ['master'] },
+  chrysanthemum: { image: chrysanthemum, from: ['zhengXie'], on: ['master'] },
+  peony: { image: peony, from: ['wangXuehao'], on: ['master'] },
+  goose: { image: goose, from: ['bianShoumin'], on: ['training'] },
+  mantis: { image: mantis, from: ['coimbraAlbum'], on: ['training'] },
+  bird: { image: bird, from: ['badaShanren'], on: ['training'] },
+  dragonfly: { image: dragonfly, from: ['coimbraAlbum'], on: ['training'] },
+  crabs: { image: crabs, from: ['coimbraAlbum'], on: ['training'] },
+  waves: { image: waves, from: ['happyFisherfolk'], on: ['contact'] },
+  jianzi: { image: jianzi, from: ['shenQinglan'], on: ['dailyLife'] },
+  travellers: { image: travellers, from: ['renYu'], on: ['book'] },
 } satisfies Record<string, Painting>;
 
 export type PaintingKey = keyof typeof paintings;
 
-/** The sources behind a set of paintings, each once, in order of first use. */
-export const sourcesOf = (keys: PaintingKey[]): Source[] => [
-  ...new Set(keys.flatMap((k) => paintings[k].from as SourceKey[])),
-].map((s) => sources[s]);
+/** Every source the site shows, each once, with the places its excerpts appear. */
+export const credits = (): { source: Source; on: ShownOn[] }[] => {
+  const on = new Map<SourceKey, Set<ShownOn>>();
+  for (const p of Object.values(paintings) as Painting[])
+    for (const k of p.from) {
+      if (!on.has(k)) on.set(k, new Set());
+      p.on.forEach((place) => on.get(k)!.add(place));
+    }
+  return [...on].map(([k, places]) => ({ source: sources[k], on: [...places] }));
+};

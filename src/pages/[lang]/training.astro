@@ -34,7 +34,6 @@ const programs = await Promise.all(
   title={t.meta.training.title}
   description={t.meta.training.description}
   route="training"
-  paintings={['goose', ...entries.map((e) => animalOf(e.data.program)).filter((a): a is PaintingKey => !!a)]}
 >
   <PageHead lang={lang} section="programs" title={t.training.title} lede={t.training.lede} art="goose" artStyle="--art-w:clamp(14rem,26vw,24rem);--art-top:2.5rem">
     <nav aria-label={t.book.jumpLabel} class="mt-10">

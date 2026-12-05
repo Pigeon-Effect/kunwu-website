@@ -12,6 +12,7 @@ export const sections = {
   gallery: { pinyin: 'yǐng xiàng', hanzi: '影像' },
   book: { pinyin: 'bào míng', hanzi: '报名' },
   notFound: { pinyin: 'mí lù', hanzi: '迷路' },
+  legal: { pinyin: 'shēng míng', hanzi: '声明' },
 } as const;
 
 export type SectionKey = keyof typeof sections;

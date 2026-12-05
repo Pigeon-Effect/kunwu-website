@@ -28,7 +28,7 @@ const plants: PaintingKey[] = ['peony', 'chrysanthemum'];
 const plantOf = (i: number): PaintingKey => plants[i % plants.length]!;
 ---
 
-<Base lang={lang} title={t.meta.master.title} description={t.meta.master.description} route="master" paintings={['pine', ...visibleMasters.map((_, i) => plantOf(i))]}>
+<Base lang={lang} title={t.meta.master.title} description={t.meta.master.description} route="master">
   <PageHead lang={lang} section="masters" title={t.master.title} lede={t.master.lede} art="pine" artStyle="--art-w:clamp(13rem,25vw,22rem);--art-w-sm:70vw">
     <nav aria-label={t.master.title} class="mt-10">
       <ul class="flex flex-wrap gap-x-10 gap-y-3">

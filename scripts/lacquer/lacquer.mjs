@@ -1,206 +1,145 @@
-// 剔红 – carved cinnabar lacquer for the navigation bar: npm run lacquer → src/assets/lacquer/tihong.{avif,webp}
+// 剔红 – carved cinnabar lacquer for the navigation bar and the footer: npm run lacquer
+//   npm run lacquer                       everything
+//   npm run lacquer -- nav foot labels    only these
+//   npm run lacquer -- --proof out/       also write PNG proofs into out/
 //
-// Carved lacquer is built up from many thin coats of cinnabar lacquer and then cut back into relief. The
-// bar is modelled as such a carving – a height map lit like a real object, not a flat picture of one:
-//   top     a rounded bead (the lip of the panel), a sunk groove
-//   field   天锦 "sky brocade", the ground pattern of carved lacquer: a lattice of small diamonds cut with
-//           V-grooves, a tiny four-petalled flower raised in each
-//   bottom  a groove, a band of 回纹 key fret raised between two fillets, a smaller bead
-// Light falls from the upper left. The raised parts are rubbed to a soft sheen; dust and old shadow sit in
-// the grooves; the lacquer is never quite even in tone.
-// The tile repeats sideways (420 CSS px) and is drawn at 2 px per CSS px.
-import { mkdir, writeFile } from 'node:fs/promises';
+// Carved lacquer is built up from many thin coats of cinnabar lacquer and then cut back into relief. Every
+// piece here is modelled as such a carving – a height field lit like a real object (relief.mjs):
+//   nav-field     the bar's ground: a rounded lip, ruyi clouds scattered over a polished field (field.mjs);
+//                 one long tile (1200 CSS px) that repeats without a seam
+//   nav-dragon    the bar's lower edge: a long dragon chasing the flaming pearl (dragon.mjs); the panel's
+//                 edge runs along its body. One piece, 2600 CSS px, in three crops (phone / desktop / wide)
+//   foot-field    the footer's ground, clouds again
+//   foot-dragon   the footer's upper edge: a second dragon, facing the other way, rising from the panel
+//   labels        the navigation's words carved in relief (labels.mjs), a plain and a gilded state
+// Output: src/assets/lacquer/*.{avif,webp}, src/data/carved.json (the labels' files and sizes).
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
-import { clamp01, rng, smoothstep } from '../ink/lib.mjs';
+import { light } from './relief.mjs';
+import { bead, clouds, ground } from './field.mjs';
+import { carveDragon } from './dragon.mjs';
+import { label, LABEL_SCALE } from './labels.mjs';
+
+const root = new URL('../../', import.meta.url);
+const outDir = new URL('src/assets/lacquer/', root);
+const args = process.argv.slice(2);
+const proofAt = args.indexOf('--proof');
+const proofDir = proofAt >= 0 ? args[proofAt + 1] : null;
+const only = args.filter((a, i) => !a.startsWith('--') && (proofAt < 0 || i !== proofAt + 1));
+const want = (k) => !only.length || only.includes(k);
+await mkdir(outDir, { recursive: true });
+
+const kb = (b) => `${(b.length / 1024).toFixed(0)} KB`;
+/** write AVIF + WebP of a raw buffer (or a crop of it) */
+async function save(name, buf, w, h, ch, crop = null, q = { avif: 52, webp: 76 }) {
+  let img = sharp(buf, { raw: { width: w, height: h, channels: ch } });
+  if (crop) img = img.extract(crop);
+  const png = await img.png().toBuffer();
+  const avif = await sharp(png).avif({ quality: q.avif, effort: 6 }).toBuffer();
+  const webp = await sharp(png).webp({ quality: q.webp, effort: 6, alphaQuality: 90 }).toBuffer();
+  await writeFile(new URL(`${name}.avif`, outDir), avif);
+  await writeFile(new URL(`${name}.webp`, outDir), webp);
+  if (proofDir) await writeFile(`${proofDir}/${name}.png`, png);
+  console.log(`✓ lacquer/${name} ${crop ? crop.width : w}×${crop ? crop.height : h}  avif ${kb(avif)}  webp ${kb(webp)}`);
+}
 
 const S = 2; // px per CSS px
-const H = 72 * S; // the bar: 4.5rem
-const P = 20; // brocade period (px): the width and height of one diamond
-const F = 24; // key-fret period (px)
-const W = 840; // tile width: a whole number of diamonds (42) and frets (35)
-// rows (px)
-const BEAD = [0, 11];
-const FIELD = [14, 118];
-const FRET = [121, 139];
-const BEAD2 = [139, H];
+const TILE = 1200 * S;
+const LONG = 2600 * S;
 
-/** value noise that repeats every `cells` cells across x (so the tile has no seam) */
-function pnoise(seed, cells) {
-  const r = rng(seed);
-  const rows = 64;
-  const t = new Float32Array(cells * rows).map(() => r());
-  const at = (x, y) => t[(((y % rows) + rows) % rows) * cells + (((x % cells) + cells) % cells)];
-  const f = (v) => v * v * (3 - 2 * v);
-  return (x, y) => {
-    const xi = Math.floor(x);
-    const yi = Math.floor(y);
-    const xf = f(x - xi);
-    const yf = f(y - yi);
-    const a = at(xi, yi);
-    const b = at(xi + 1, yi);
-    const c = at(xi, yi + 1);
-    const d = at(xi + 1, yi + 1);
-    return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf;
+/* ------------------------------------------------------------------ navigation bar (5.25rem = 84 CSS px) */
+// The field tile covers the bar down to 62 CSS px; the dragon overlay, from 36 CSS px down to 124, carries
+// the ground below the field and the dragon whose body forms the bar's lower edge.
+const NAV_FIELD_H = 62 * S;
+const NAV_DRAGON_TOP = 36 * S;
+const NAV_DRAGON_H = 88 * S;
+const BAND_FROM = 110; // bar px where the band ground begins (below the field's fillet)
+
+if (want('nav')) {
+  const W = TILE;
+  const Hh = NAV_FIELD_H;
+  const H = new Float32Array(W * Hh);
+  bead(H, W, 0, 12, 1.6, 2.2);
+  for (let y = 12; y < 16; y++) for (let x = 0; x < W; x++) H[y * W + x] = 0.55;
+  ground(H, W, Hh, 16, 106, 1.5, 5);
+  await clouds(H, W, Hh, { band: [22, 100], size: [13, 22], spacing: 220, seed: 7, base: 1.5, amp: 1.1 });
+  for (let y = 106; y < 110; y++) for (let x = 0; x < W; x++) H[y * W + x] = 0.55;
+  ground(H, W, Hh, 110, 120, 1.25, 6);
+  bead(H, W, 120, 124, 0.8, 1.0);
+  await save('nav-field', light(H, W, Hh, { wrapX: true, seed: 9 }), W, Hh, 3);
+
+  const d = await carveDragon({
+    W: LONG,
+    Hc: NAV_DRAGON_H,
+    x0: 300,
+    yc: 70,
+    length: LONG - 520,
+    amp: [26, 18],
+    wave: [560, 760],
+    seed: 3,
+    ground: { side: 'above', from: BAND_FROM - NAV_DRAGON_TOP, level: 118 - NAV_DRAGON_TOP },
+  });
+  const lit = light(d.H, LONG, NAV_DRAGON_H, { alpha: d.alpha, seed: 21 });
+  for (const [k, w] of [['s', 480], ['m', 1440], ['l', 2600]])
+    await save(`nav-dragon-${k}`, lit, LONG, NAV_DRAGON_H, 4, { left: 0, top: 0, width: w * S, height: NAV_DRAGON_H });
+}
+
+/* ------------------------------------------------------------------ footer */
+// The dragon rises from the footer's upper edge (its head on the panel, its back against the page); the field
+// below carries the footer's content.
+const FOOT_DRAGON_H = 88 * S;
+const FOOT_FIELD_H = 180 * S;
+
+if (want('foot')) {
+  const d = await carveDragon({
+    W: LONG,
+    Hc: FOOT_DRAGON_H,
+    x0: 300,
+    yc: 74,
+    length: LONG - 560,
+    amp: [24, 17],
+    wave: [600, 720],
+    phase: 1.9,
+    seed: 5,
+    ground: { side: 'below', to: FOOT_DRAGON_H, level: 74, height: 1.5 },
+  });
+  // mirrored: the head at the right, facing right – mirrored before it is lit, so the light still falls from
+  // the upper left
+  const mir = (p) => {
+    const o = new Float32Array(p.length);
+    for (let y = 0; y < FOOT_DRAGON_H; y++) for (let x = 0; x < LONG; x++) o[y * LONG + x] = p[y * LONG + (LONG - 1 - x)];
+    return o;
   };
+  const lit = light(mir(d.H), LONG, FOOT_DRAGON_H, { alpha: mir(d.alpha), seed: 23 });
+  for (const [k, w] of [['s', 480], ['m', 1440], ['l', 2600]])
+    await save(`foot-dragon-${k}`, lit, LONG, FOOT_DRAGON_H, 4, { left: LONG - w * S, top: 0, width: w * S, height: FOOT_DRAGON_H });
+
+  const W = TILE;
+  const Hh = FOOT_FIELD_H;
+  const H = new Float32Array(W * Hh);
+  ground(H, W, Hh, 0, Hh, 1.5, 8);
+  await clouds(H, W, Hh, { band: [16, Hh - 30], size: [14, 24], spacing: 150, seed: 13, base: 1.5, amp: 1.1 });
+  await clouds(H, W, Hh, { band: [90, Hh - 20], size: [12, 20], spacing: 260, seed: 17, base: 1.5, amp: 1.0 });
+  await save('foot-field', light(H, W, Hh, { wrapX: true, seed: 19 }), W, Hh, 3);
 }
 
-/** 回纹: the key fret raised in the bottom band, rasterised from a path – a squared spiral rising from a
- *  continuous base line, one per period (F × 14 px) */
-async function fretPlane() {
-  const fh = 14;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${fh}">
-    <defs><pattern id="f" width="${F}" height="${fh}" patternUnits="userSpaceOnUse">
-      <path d="M1 13V1h16v8H7V5h6M0 13h${F}" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="square"/>
-    </pattern></defs>
-    <rect width="100%" height="100%" fill="url(#f)"/></svg>`;
-  const buf = await sharp(Buffer.from(svg)).extractChannel(0).raw().toBuffer();
-  return { p: Float32Array.from(buf, (v) => v / 255), h: fh };
-}
-
-function blurPlane(p, w, h, sigma) {
-  // separable gaussian, wrapping in x (the tile repeats), clamped in y
-  const r = Math.ceil(sigma * 3);
-  const k = Array.from({ length: 2 * r + 1 }, (_, i) => Math.exp(-((i - r) ** 2) / (2 * sigma * sigma)));
-  const ks = k.reduce((a, b) => a + b, 0);
-  const tmp = new Float32Array(w * h);
-  const out = new Float32Array(w * h);
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      let s = 0;
-      for (let i = -r; i <= r; i++) s += p[y * w + ((x + i + w) % w)] * k[i + r];
-      tmp[y * w + x] = s / ks;
-    }
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      let s = 0;
-      for (let i = -r; i <= r; i++) s += tmp[Math.min(h - 1, Math.max(0, y + i)) * w + x] * k[i + r];
-      out[y * w + x] = s / ks;
-    }
-  return out;
-}
-
-async function carve() {
-  const h = new Float32Array(W * H);
-  const fret = await fretPlane();
-  const fieldMid = (FIELD[0] + FIELD[1]) / 2;
-  // a hand, not a machine: the lattice lines wander by a fraction of a pixel
-  const jx = pnoise(21, 24);
-  const jy = pnoise(22, 24);
-  for (let y = 0; y < H; y++)
-    for (let x = 0; x < W; x++) {
-      let v;
-      if (y < BEAD[1]) {
-        // the lip: a round bead
-        const t = (y + 0.5 - (BEAD[0] + BEAD[1]) / 2) / ((BEAD[1] - BEAD[0]) / 2 + 0.6);
-        v = 1.6 + 2.2 * Math.sqrt(Math.max(0, 1 - t * t));
-      } else if (y < FIELD[0]) {
-        v = 0.5; // groove
-      } else if (y < FIELD[1]) {
-        // 天锦: small diamonds between two sets of diagonal V-grooves, a four-petalled flower raised in each
-        const yy = y + 0.5 - fieldMid + (jy((x / W) * 24, y / 26) - 0.5) * 0.9;
-        const xx = x + 0.5 + (jx((x / W) * 24, y / 26) - 0.5) * 0.9;
-        const u = (xx + yy) / P;
-        const w = (xx - yy) / P;
-        const fu = u - Math.floor(u);
-        const fw = w - Math.floor(w);
-        const d = (Math.min(fu, 1 - fu, fw, 1 - fw) * P) / Math.SQRT2; // px to the nearest groove
-        const cut = smoothstep(0.15, 1.5, d);
-        // the flower, in screen axes from the diamond's centre
-        const a = fu - 0.5;
-        const b = fw - 0.5;
-        const cx = ((a + b) * P) / 2;
-        const cy = ((a - b) * P) / 2;
-        const pd = P * 0.2;
-        const petal = (px, py, along) => {
-          const ex = along ? (cx - px) / 2.3 : (cx - px) / 1.55;
-          const ey = along ? (cy - py) / 1.55 : (cy - py) / 2.3;
-          return smoothstep(1.1, 0.45, Math.hypot(ex, ey));
-        };
-        const flower = Math.max(petal(pd, 0, true), petal(-pd, 0, true), petal(0, pd, false), petal(0, -pd, false));
-        const heart = smoothstep(1.6, 0.7, Math.hypot(cx, cy));
-        v = 0.9 + cut * (1.1 + 0.7 * flower + 0.5 * heart);
-      } else if (y < FRET[0]) {
-        v = 0.5; // groove
-      } else if (y < FRET[1]) {
-        // 回纹 between two fillets
-        const fy = y - FRET[0];
-        const fillet = fy < 2 || fy >= FRET[1] - FRET[0] - 2 ? 1 : 0;
-        const fi = fy - 2;
-        const f = fi >= 0 && fi < fret.h ? fret.p[fi * W + x] : 0;
-        v = 1.0 + 1.3 * Math.max(fillet, f);
-      } else {
-        // the lower edge: a smaller bead rolling away into shadow
-        const t = (y + 0.5 - (BEAD2[0] + BEAD2[1]) / 2) / ((BEAD2[1] - BEAD2[0]) / 2 + 0.4);
-        v = 0.9 + 1.5 * Math.sqrt(Math.max(0, 1 - t * t));
-      }
-      h[y * W + x] = v;
-    }
-  // the knife leaves crisp but not razor edges
-  return blurPlane(h, W, H, 0.65);
-}
-
-export async function lacquer() {
-  const h = await carve();
-  const cav = blurPlane(h, W, H, 3);
-  const mottle = pnoise(11, 12);
-  const fine = pnoise(12, 210);
-  const L = [-0.42, -0.72, 0.56];
-  const ll = Math.hypot(...L);
-  const Lx = L[0] / ll;
-  const Ly = L[1] / ll;
-  const Lz = L[2] / ll;
-  const Hx = Lx;
-  const Hy = Ly;
-  const Hz0 = Lz + 1;
-  const hl = Math.hypot(Hx, Hy, Hz0);
-  // cinnabar lacquer: the rubbed surface, and the old dark red in the grooves
-  const surface = [0.56, 0.135, 0.09];
-  const recess = [0.2, 0.035, 0.025];
-  const sheen = [1, 0.84, 0.72];
-  const out = Buffer.alloc(W * H * 3);
-  for (let y = 0; y < H; y++)
-    for (let x = 0; x < W; x++) {
-      const i = y * W + x;
-      const dx = (h[y * W + ((x + 1) % W)] - h[y * W + ((x - 1 + W) % W)]) / 2;
-      const dy = (h[Math.min(H - 1, y + 1) * W + x] - h[Math.max(0, y - 1) * W + x]) / 2;
-      const k = 1.25;
-      let nx = -dx * k;
-      let ny = -dy * k;
-      let nz = 1;
-      const nl = Math.hypot(nx, ny, nz);
-      nx /= nl;
-      ny /= nl;
-      nz /= nl;
-      const ndl = nx * Lx + ny * Ly + nz * Lz;
-      const shade = 0.42 + 0.58 * Math.max(0, ndl) / Lz;
-      const ndh = (nx * Hx + ny * Hy + nz * Hz0) / hl;
-      const high = smoothstep(1.7, 3.0, h[i]);
-      const spec = Math.pow(Math.max(0, ndh), 38) * 0.3 * (0.35 + 0.65 * high) + Math.pow(Math.max(0, ndh), 5) * 0.05;
-      const ao = 1 - clamp01((cav[i] - h[i]) * 0.38);
-      const depth = smoothstep(0.6, 2.2, h[i]);
-      const m = 1 + 0.07 * (mottle((x / W) * 12, y / 40) - 0.5) + 0.035 * (fine((x / W) * 210, y / 3.2) - 0.5);
-      // the edges of the bar: the top touches the window's edge, the bottom turns away into shadow
-      const edge = smoothstep(0, 2.5, y) * smoothstep(H, H - 2.5, y + 0.5);
-      for (let c = 0; c < 3; c++) {
-        let alb = recess[c] + (surface[c] - recess[c]) * depth;
-        alb *= 1 + 0.08 * high * (c === 0 ? 1 : 0.6); // rubbed: a little lighter and warmer on the highs
-        const v = (alb * shade * ao * m + sheen[c] * spec) * (0.35 + 0.65 * edge);
-        out[i * 3 + c] = Math.round(clamp01(v) * 255);
-      }
-    }
-  return sharp(out, { raw: { width: W, height: H, channels: 3 } });
-}
-
-if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}` || process.argv[1]?.endsWith('lacquer.mjs')) {
-  const dir = new URL('../../src/assets/lacquer/', import.meta.url);
-  await mkdir(dir, { recursive: true });
-  const img = await lacquer();
-  // AVIF for current browsers, WebP for the rest (Header.astro: image-set with type())
-  const avif = await img.clone().avif({ quality: 60, effort: 6 }).toBuffer();
-  const webp = await img.clone().webp({ quality: 78, effort: 6 }).toBuffer();
-  await writeFile(new URL('tihong.avif', dir), avif);
-  await writeFile(new URL('tihong.webp', dir), webp);
-  const proof = process.argv.indexOf('--proof');
-  if (proof > -1) await img.clone().png().toFile(process.argv[proof + 1]);
-  console.log(`✓ lacquer/tihong.avif + .webp ${W}×${H} ${(avif.length / 1024).toFixed(0)} KB / ${(webp.length / 1024).toFixed(0)} KB`);
+/* ------------------------------------------------------------------ carved labels */
+if (want('labels')) {
+  const i18n = {
+    en: JSON.parse(await readFile(new URL('src/i18n/en.json', root), 'utf8')),
+    zh: JSON.parse(await readFile(new URL('src/i18n/zh.json', root), 'utf8')),
+  };
+  const texts = new Set(['EN', '中文']);
+  for (const t of Object.values(i18n)) for (const k of ['home', 'masters', 'dailyLife', 'programs', 'contact']) texts.add(t.nav[k]);
+  for (const t of Object.values(i18n)) texts.add(t.footer.legal);
+  const manifest = {};
+  let n = 0;
+  for (const text of texts) {
+    const l = await label(text);
+    const file = `label-${++n}`;
+    await save(file, l.buf, l.w, l.h, 4, null, { avif: 60, webp: 82 });
+    manifest[text] = { file, w: l.w / LABEL_SCALE, h: l.h / 2 / LABEL_SCALE };
+  }
+  await writeFile(new URL('src/data/carved.json', root), JSON.stringify(manifest, null, 2) + '\n');
+  console.log(`✓ src/data/carved.json (${n} labels)`);
 }

@@ -1,0 +1,135 @@
+---
+/**
+ * /legal – everything legal in one place: the site operator, privacy, booking terms, and the credits for
+ * every image on the site (the only place they are named). Paintings: src/data/paintings.ts.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import RichText from '../../components/RichText.astro';
+import { credits, type ShownOn } from '../../data/paintings';
+import { getLangStaticPaths, localePath, useT, type Lang } from '../../i18n/utils';
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const zh = lang === 'zh';
+const L = t.legal;
+const sep = zh ? '，' : ', ';
+
+// where each painting appears, as links to those pages
+const placeName: Record<ShownOn, string> = {
+  home: t.nav.home,
+  master: t.nav.masters,
+  dailyLife: t.nav.dailyLife,
+  training: t.nav.training,
+  book: t.nav.book,
+  contact: t.nav.contact,
+  legal: L.title,
+  menu: t.nav.menu,
+};
+const list = credits();
+---
+
+<Base lang={lang} title={t.meta.legal.title} description={t.meta.legal.description} route="legal">
+  <PageHead lang={lang} section="legal" title={L.title} lede={L.lede} />
+
+  <div class="wrap pb-20 sm:pb-28"><div class="legal">
+    <section aria-labelledby="operator">
+      <h2 id="operator">{L.operatorTitle}</h2>
+      <p><RichText text={L.operatorText} lang={lang} /></p>
+    </section>
+
+    <section aria-labelledby="privacy">
+      <h2 id="privacy">{L.privacyTitle}</h2>
+      {L.privacy.map((p) => <p><RichText text={p} lang={lang} /></p>)}
+    </section>
+
+    <section aria-labelledby="terms">
+      <h2 id="terms">{L.termsTitle}</h2>
+      <p><RichText text={L.termsText} lang={lang} /></p>
+    </section>
+
+    <section aria-labelledby="credits">
+      <h2 id="credits">{L.creditsTitle}</h2>
+
+      <h3>{L.paintingsTitle}</h3>
+      <p class="text-ink-soft">{L.paintingsText}</p>
+      <ul class="credit-list">
+        {
+          list.map(({ source: c, on }) => (
+            <li>
+              <a href={c.url} rel="noopener">
+                {c.artist[lang]}
+                {sep}
+                <cite>{c.title[lang]}</cite>
+                {sep}
+                {c.date[lang]}
+              </a>
+              <span class="block text-ink-soft">
+                {c.collection[lang]}
+                {zh ? '　' : ' · '}
+                {L.shownOn}
+                {zh ? '：' : ': '}
+                {on.map((place, i) => (
+                  <>
+                    {i > 0 && sep}
+                    {place === 'menu' ? placeName.menu : <a href={localePath(lang, place)}>{placeName[place]}</a>}
+                  </>
+                ))}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3>{L.heroTitle}</h3>
+      <p><RichText text={L.heroText} lang={lang} /></p>
+      <h3>{L.photosTitle}</h3>
+      <p><RichText text={L.photosText} lang={lang} /></p>
+      <h3>{L.paperTitle}</h3>
+      <p><RichText text={L.paperText} lang={lang} /></p>
+    </section>
+
+    <section aria-labelledby="fonts">
+      <h2 id="fonts">{L.fontsTitle}</h2>
+      {L.fonts.map((p) => <p>{p}</p>)}
+    </section>
+  </div></div>
+</Base>
+
+<style>
+  .legal {
+    max-width: 46rem;
+  }
+  .legal section + section {
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgb(31 28 24 / 0.12);
+  }
+  .legal h2 {
+    font-size: 1.9rem;
+  }
+  .legal h3 {
+    margin-top: 2rem;
+    font-size: 1.35rem;
+  }
+  .legal p {
+    margin-top: 0.9rem;
+  }
+  .credit-list {
+    margin-top: 1.25rem;
+    list-style: none;
+    padding: 0;
+    font-size: 0.95rem;
+  }
+  .credit-list li + li {
+    margin-top: 0.9rem;
+  }
+  .credit-list cite {
+    font-style: italic;
+  }
+  :lang(zh-Hans) .credit-list cite {
+    font-style: normal;
+  }
+</style>

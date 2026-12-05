@@ -1,0 +1,94 @@
+---
+/**
+ * 刻字 – a link whose words are carved in the lacquer: the image comes from `npm run lacquer`
+ * (scripts/lacquer/labels.mjs → src/assets/lacquer/label-*.{avif,webp}, sizes in src/data/carved.json), a
+ * plain state and a gilded one (hover, focus, the current page). The words themselves stay real text for
+ * screen readers, search and forced-colours mode.
+ * New words: add them to the list in scripts/lacquer/lacquer.mjs and run `npm run lacquer -- labels`.
+ */
+import type { ImageMetadata } from 'astro';
+import carved from '../data/carved.json';
+
+interface Props {
+  text: string;
+  href?: string | undefined;
+  current?: boolean;
+  lang?: string | undefined;
+  hreflang?: string | undefined;
+  ariaLabel?: string | undefined;
+  class?: string;
+}
+
+const { text, href, current = false, lang, hreflang, ariaLabel, class: className = '' } = Astro.props;
+const entry = (carved as Record<string, { file: string; w: number; h: number }>)[text];
+if (!entry) throw new Error(`Carved: "${text}" has no carving – add it to scripts/lacquer/lacquer.mjs and run npm run lacquer -- labels`);
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/lacquer/label-*.{avif,webp}', { eager: true });
+const src = (ext: string) => files[`../assets/lacquer/${entry.file}.${ext}`]?.default.src;
+const style = `--w:${entry.w}px;--h:${entry.h}px;--webp:url(${src('webp')});--avif:url(${src('avif')})`;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  href={href}
+  class:list={['carved', className]}
+  style={style}
+  aria-current={current ? 'page' : undefined}
+  lang={lang}
+  hreflang={hreflang}
+  aria-label={ariaLabel}
+  data-current={current ? '' : undefined}><span class="carved-text">{text}</span></Tag
+>
+
+<style is:global>
+  .carved {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--w);
+    height: var(--h);
+    background-image: var(--webp);
+    background-image: image-set(var(--avif) type('image/avif'), var(--webp) type('image/webp'));
+    background-size: 100% 200%;
+    background-position: 0 0;
+    text-decoration: none;
+  }
+  /* the gilded state lies on top and fades in */
+  .carved::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    background-position: 0 100%;
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+  a.carved:hover::after,
+  a.carved:focus-visible::after,
+  .carved[data-current]::after {
+    opacity: 1;
+  }
+  .carved-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (forced-colors: active) {
+    .carved {
+      width: auto;
+      height: auto;
+      background: none;
+    }
+    .carved::after {
+      content: none;
+    }
+    .carved-text {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+  }
+</style>

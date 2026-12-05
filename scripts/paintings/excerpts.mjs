@@ -1,7 +1,7 @@
 // 册页 – the excerpts each page is decorated with: a single motif cut from a painting, its old paper
 // removed, its edge dissolved into the site's paper. One theme per page:
-//   home        山水 landscape   (the hero is composed in hero.mjs; here Fan Qi's cliff temple, and Mi
-//                                Youren's cloudy range for the menu)
+//   home        山水 landscape   (the hero is made in hero.mjs; here Dong Qichang's rocks at the foot of
+//                                the page, and Mi Youren's cloudy range for the menu)
 //   masters     花木 plants, trees: pine, chrysanthemum, peony
 //   training    翎毛 animals: wild goose, mantis, duck on a rock, dragonfly, crabs
 //   contact     海   the sea: waves and a fishing boat
@@ -17,12 +17,19 @@ const WANG_II = "'Eight_Landscape_and_Flower_Paintings'_by_Wang_Xuehao,_Honolulu
 const ALBUM = (n) => `Album_pages,_China,_1800-1900_-_Museu_Nacional_de_Machado_de_Castro_-_Coimbra,_Portugal_-_DSC0030${n}.jpg`;
 
 export const excerpts = {
-  // 山水 · home — Fan Qi: a temple on a cliff top, a waterfall, the foot lost in cloud
-  'cliff-temple': {
-    src: '清_樊圻_為玉翁作山水圖_冊-Landscapes_Painted_for_Yuweng_MET_DP160555.jpg',
-    extract: { left: 470, top: 40, width: 980, height: 1290 },
-    out: 900,
-    mask: { fade: { bottom: 0.4, left: 0.18, right: 0.16, top: 0.05 }, seed: 41 },
+  // Dong Qichang: a rocky promontory by the river – rock piled on rock, each face built up with fine hemp-fibre
+  // strokes, small pines in the clefts. Small and finely drawn, at the foot of the home page.
+  karst: {
+    src: '1959.46_print.jpg',
+    extract: { left: 2296, top: 66, width: 580, height: 276 },
+    flat: { paperScale: 220, inkRadius: 40, white: 0.9, gamma: 1.45, sat: 0.4 },
+    mask: {
+      // the trees on the far bank (lower right) left out
+      keep: [[0, 0], [1, 0], [1, 0.62], [0.86, 0.7], [0.8, 1], [0, 1]],
+      feather: 24,
+      fade: { top: 0.12, bottom: 0.1, left: 0.08, right: 0.08 },
+      seed: 67,
+    },
   },
 
   // Mi Youren, Cloudy Mountains (1130): a long range of hills in cloud – for the menu panel
