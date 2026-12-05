@@ -2,14 +2,17 @@
 /**
  * /apply – three steps: the application form, the medical confirmation (both to fill in here and download as
  * PDF, or blank), then sending them and paying: the registration fee, and the stay – one program, so one row per
- * length of stay. Prices and Stripe Payment Links: src/config/booking.ts.
+ * length of stay, in euro, dollar or yuan (the switch beside the table). Prices and Stripe Payment Links:
+ * src/config/booking.ts.
  */
 import Base from '../../layouts/Base.astro';
 import FormFill from '../../components/FormFill.astro';
+import CurrencySwitch from '../../components/CurrencySwitch.astro';
+import Money from '../../components/Money.astro';
 import { formById } from '../../data/forms';
 import { contact } from '../../config/site';
-import { stays, registration, formatPrice, isLiveLink, PAYMENT_METHODS_CONFIRMED, PRICES_CONFIRMED } from '../../config/booking';
-import { fill, getLangStaticPaths, intlLocale, lengthLabel, useT, type Lang } from '../../i18n/utils';
+import { stays, registration, isLiveLink, PAYMENT_METHODS_CONFIRMED, PRICES_CONFIRMED } from '../../config/booking';
+import { fill, getLangStaticPaths, lengthLabel, useT, type Lang } from '../../i18n/utils';
 
 export const getStaticPaths = getLangStaticPaths;
 
@@ -21,7 +24,6 @@ const steps = [
   { id: 'medical', title: t.apply.medicalTitle, text: t.apply.medicalText, form: formById('medical') },
 ];
 const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i + 1));
-const price = (n: number, currency?: string) => formatPrice(n, intlLocale[lang], currency);
 ---
 
 <Base lang={lang} title={t.meta.apply.title} description={t.meta.apply.description} route="apply">
@@ -73,7 +75,10 @@ const price = (n: number, currency?: string) => formatPrice(n, intlLocale[lang],
       )
     }
 
-    <p class="pay-text">{t.apply.payText}</p>
+    <div class="pay-text">
+      <p>{t.apply.payText}</p>
+      <CurrencySwitch lang={lang} />
+    </div>
 
     <table class="rows pay">
       <thead class="sr-only">
@@ -86,7 +91,7 @@ const price = (n: number, currency?: string) => formatPrice(n, intlLocale[lang],
       <tbody>
         <tr id="registration">
           <th scope="row">{t.training.registrationTitle}</th>
-          <td class="num">{price(registration.price, registration.currency)}</td>
+          <td class="num"><Money value={registration.price} lang={lang} /></td>
           <td class="end">
             {
               isLiveLink(registration.paymentLink) ? (
@@ -111,7 +116,7 @@ const price = (n: number, currency?: string) => formatPrice(n, intlLocale[lang],
             return (
               <tr id={s.id}>
                 <th scope="row">{duration}</th>
-                <td class="num">{s.price !== null ? price(s.price) : t.training.pricePh}</td>
+                <td class="num">{s.price ? <Money value={s.price} lang={lang} /> : t.training.pricePh}</td>
                 <td class="end">
                   {isLiveLink(s.paymentLink) ? (
                     <a href={s.paymentLink} rel="noopener" aria-label={fill(t.apply.payLabel, { item: duration })}>
@@ -157,6 +162,11 @@ const price = (n: number, currency?: string) => formatPrice(n, intlLocale[lang],
     margin-top: 0.75rem;
   }
   .pay-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
     margin-top: 1.5rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--color-line);

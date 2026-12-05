@@ -331,6 +331,32 @@ body.fit .foot {
   padding-block: 1rem 1.25rem;
 }
 
+/* ------------------------------------------------------------------
+   Prices in three currencies (Money.astro): one is shown – the page's default, or the one picked in the
+   CurrencySwitch on the page. CSS only; without :has() the switch is hidden and the default stays.
+   ------------------------------------------------------------------ */
+.money > [data-cur] {
+  display: none;
+}
+.money > [data-default] {
+  display: inline;
+}
+@supports selector(:has(*)) {
+  :root:has(input[name='currency']:checked) .money > [data-cur] {
+    display: none;
+  }
+  :root:has(input[name='currency'][value='EUR']:checked) .money > [data-cur='EUR'],
+  :root:has(input[name='currency'][value='USD']:checked) .money > [data-cur='USD'],
+  :root:has(input[name='currency'][value='CNY']:checked) .money > [data-cur='CNY'] {
+    display: inline;
+  }
+}
+@supports not selector(:has(*)) {
+  .currency-switch {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

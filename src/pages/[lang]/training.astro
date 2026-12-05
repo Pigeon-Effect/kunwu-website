@@ -2,13 +2,16 @@
 /**
  * /training – the one program: the branches of kung fu in one card (each with what it is and what you train),
  * neigong – their inner, spiritual side – in the next, then the lengths of stay and their prices, what every stay
- * includes, the registration fee and the extras (single room, private lessons). There is nothing to choose but how
- * long you stay. Content: src/content/training/; prices: src/config/booking.ts.
+ * includes, the registration fee and the extras (single room, private lessons) – in euro, dollar or yuan (the
+ * switch beside the heading). There is nothing to choose but how long you stay. Content: src/content/training/;
+ * prices: src/config/booking.ts.
  */
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { stays, formatPrice, registration, singleRoomPerMonth, privateLessonPerHour, PRICES_CONFIRMED } from '../../config/booking';
-import { fill, getLangStaticPaths, intlLocale, lengthLabel, splitId, useT, type Lang } from '../../i18n/utils';
+import CurrencySwitch from '../../components/CurrencySwitch.astro';
+import Money from '../../components/Money.astro';
+import { stays, perMonth, registration, singleRoomPerMonth, privateLessonPerHour, PRICES_CONFIRMED } from '../../config/booking';
+import { fill, getLangStaticPaths, lengthLabel, splitId, useT, type Lang } from '../../i18n/utils';
 
 export const getStaticPaths = getLangStaticPaths;
 
@@ -22,7 +25,6 @@ const parts = await Promise.all(
     Content: (await render(entry)).Content,
   })),
 );
-const price = (n: number, currency?: string) => formatPrice(n, intlLocale[lang], currency);
 const branches = parts.filter((p) => p.data.part === 'kungfu');
 const inner = parts.filter((p) => p.data.part === 'neigong');
 ---
@@ -90,7 +92,10 @@ const inner = parts.filter((p) => p.data.part === 'neigong');
   }
 
   <section id="prices" class="col card" aria-labelledby="prices-title">
-    <h2 id="prices-title">{t.training.durationsTitle}</h2>
+    <div class="prices-head">
+      <h2 id="prices-title">{t.training.durationsTitle}</h2>
+      <CurrencySwitch lang={lang} />
+    </div>
     <p class="soft lede">{t.training.durationsText}</p>
     <table class="rows">
       <thead class="sr-only">
@@ -101,16 +106,23 @@ const inner = parts.filter((p) => p.data.part === 'neigong');
       </thead>
       <tbody>
         {
-          stays.map((s) => (
-            <tr>
-              <th scope="row">
-                {lengthLabel(lang, s.length)}
-                {s.days && <span class="soft detail">{fill(t.common.days, { n: s.days })}</span>}
-                {s.perMonth && <span class="soft detail">{fill(t.training.perMonth, { price: price(s.perMonth) })}</span>}
-              </th>
-              <td class="num end">{s.price !== null ? price(s.price) : t.training.pricePh}</td>
-            </tr>
-          ))
+          stays.map((s) => {
+            const month = perMonth(s);
+            return (
+              <tr>
+                <th scope="row">
+                  {lengthLabel(lang, s.length)}
+                  {s.days && <span class="soft detail">{fill(t.common.days, { n: s.days })}</span>}
+                  {month && (
+                    <span class="soft detail">
+                      <Money value={month} lang={lang} text={t.training.perMonth} />
+                    </span>
+                  )}
+                </th>
+                <td class="num end">{s.price ? <Money value={s.price} lang={lang} /> : t.training.pricePh}</td>
+              </tr>
+            );
+          })
         }
       </tbody>
     </table>
@@ -123,12 +135,12 @@ const inner = parts.filter((p) => p.data.part === 'neigong');
     </ul>
 
     <h3>{t.training.registrationTitle}</h3>
-    <p>{fill(t.training.registrationText, { price: price(registration.price, registration.currency) })}</p>
+    <p><Money value={registration.price} lang={lang} text={t.training.registrationText} /></p>
 
     <h3>{t.training.extrasTitle}</h3>
     <ul class="list">
-      <li>{fill(t.training.singleRoom, { price: price(singleRoomPerMonth) })}</li>
-      <li>{fill(t.training.privateLessons, { price: price(privateLessonPerHour) })}</li>
+      <li><Money value={singleRoomPerMonth} lang={lang} text={t.training.singleRoom} /></li>
+      <li><Money value={privateLessonPerHour} lang={lang} text={t.training.privateLessons} /></li>
     </ul>
   </section>
 </Base>
@@ -178,7 +190,18 @@ const inner = parts.filter((p) => p.data.part === 'neigong');
     margin-top: 1.25rem;
   }
 
-  /* the prices: length (and days, or the price of a month) on the left, the total on the right */
+  /* the prices: heading and currency switch on one line (wrapping on narrow phones); length (and days, or the
+     price of a month) on the left, the total on the right */
+  .prices-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .prices-head + .lede {
+    margin-top: 0.6rem;
+  }
   table {
     margin-top: 1rem;
   }

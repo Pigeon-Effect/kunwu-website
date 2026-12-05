@@ -1,0 +1,79 @@
+---
+/**
+ * Euro, dollar or yuan for every price on the page: three radio buttons in a groove (like the language switch),
+ * the chosen sign raised as a key. No JavaScript – the prices (Money.astro) follow by CSS (`:has()`, global.css);
+ * where a browser cannot do that, the switch is hidden and the page's default currency stays. The choice is not
+ * remembered between pages (the site stores nothing on the visitor's device).
+ */
+import { currencies, defaultCurrency } from '../config/booking';
+import { useT, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useT(lang);
+const sign = { EUR: '€', USD: '$', CNY: '¥' } as const;
+---
+
+<fieldset class="currency-switch">
+  <legend class="sr-only">{t.training.currencyLabel}</legend>
+  {
+    currencies.map((c) => (
+      <label>
+        <input type="radio" name="currency" value={c} checked={c === defaultCurrency[lang]} aria-label={t.training.currencyNames[c]} />
+        <span aria-hidden="true">{sign[c]}</span>
+      </label>
+    ))
+  }
+</fieldset>
+
+<style>
+  .currency-switch {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 2.5rem);
+    padding: 0.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-track);
+    margin: 0;
+  }
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 2rem;
+    border-radius: 999px;
+    color: var(--color-ink-soft);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+  label:hover {
+    color: var(--color-ink);
+  }
+  /* the input covers its place, invisible: clicks and keys go to it */
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  label:has(input:checked) {
+    background: var(--color-card);
+    color: var(--color-ink);
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 1px 2px rgb(28 27 25 / 0.08);
+  }
+  label:has(input:focus-visible) {
+    outline: 1.5px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+</style>

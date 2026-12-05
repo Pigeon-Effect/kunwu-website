@@ -1,0 +1,21 @@
+---
+/**
+ * A price in all three currencies, of which one is shown: the page's default (euro on English pages, yuan on
+ * Chinese ones), or the one picked in a CurrencySwitch on the page (CSS only, `.money` in global.css).
+ * `text`: a sentence around the price, with `{price}` where it goes.
+ */
+import { currencies, defaultCurrency, formatPrice, type Money } from '../config/booking';
+import { intlLocale, type Lang } from '../i18n/utils';
+
+interface Props {
+  value: Money;
+  lang: Lang;
+  text?: string;
+}
+
+const { value, lang, text = '{price}' } = Astro.props;
+const [before = '', after = ''] = text.split('{price}');
+const shown = defaultCurrency[lang];
+---
+
+{before}<span class="money">{currencies.map((c) => <span data-cur={c} data-default={c === shown ? '' : undefined}>{formatPrice(value[c], intlLocale[lang], c)}</span>)}</span>{after}
