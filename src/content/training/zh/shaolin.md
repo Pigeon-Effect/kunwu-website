@@ -1,5 +1,5 @@
 ---
-program: shaolin
+part: kungfu
 title: 少林功夫
 nameZh: 少林功夫
 order: 1

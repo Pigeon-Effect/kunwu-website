@@ -1,12 +1,12 @@
 /**
- * The photos on the Gallery page – ids from src/data/photos.ts, in display order, in two groups.
+ * The photos on the Gallery page – ids from src/data/photos.ts, in display order, in three groups.
  * To add a photo: put it in src/assets/photos/gallery/, register it (with both alt texts) in
  * photos.ts, then list its id here.
  */
 import type { PhotoId } from './photos';
 
 export interface GalleryGroup {
-  key: 'practice' | 'school';
+  key: 'practice' | 'students' | 'school';
   photos: PhotoId[];
 }
 
@@ -14,7 +14,9 @@ export const gallery: GalleryGroup[] = [
   {
     key: 'practice',
     // ordered so that neighbours differ – in place, colour and pose (rows of three on wide screens, two on
-    // phones). Not shown, as near-copies of their neighbours: ypHillSun2 (≈ ypHillSun1), ypStepsKnee2 (≈ ypStepsKnee1)
+    // phones). Not shown, as near-copies of their neighbours: ypHillSun2 (≈ ypHillSun1), ypStepsKnee2 (≈ ypStepsKnee1);
+    // and, to make room for the three hall photos (Dec 2026) and keep the count at a multiple of six: ypHillBow3
+    // (a third bow stance on the hill), ypHillSitting (≈ ypHillSunSitting), ypStepsTilted (tilted view)
     photos: [
       'ypMeditation',
       'ypTempleWall',
@@ -28,11 +30,11 @@ export const gallery: GalleryGroup[] = [
       'ypHillSunSitting',
       'ypRedDoorsLow',
       'ypBambooStance',
-      'ypStepsTilted',
-      'ypHillBow3',
+      'ypHallPunch',
       'ypHillSun1',
-      'ypHillSitting',
+      'ypRedWallFist',
       'ypStepsKnee1',
+      'ypHallStance',
       'ypHilltopArms',
       'ypHillBow2',
       'yansongSwordBamboo',
@@ -41,6 +43,11 @@ export const gallery: GalleryGroup[] = [
       'yansongGuandaoHall',
       'yantaoSideKick',
     ],
+  },
+  {
+    key: 'students',
+    // six partner drills; neighbours alternate between trees and houses behind
+    photos: ['stShavedHead', 'stTattooArm', 'stArmRaised', 'stGlasses', 'stGuard', 'stTemple'],
   },
   {
     key: 'school',

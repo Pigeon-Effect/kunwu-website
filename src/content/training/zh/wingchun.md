@@ -1,5 +1,5 @@
 ---
-program: wingchun
+part: kungfu
 title: 咏春拳
 nameZh: 咏春拳
 order: 4

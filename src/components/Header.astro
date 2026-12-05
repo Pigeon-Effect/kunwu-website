@@ -16,7 +16,8 @@
  * other way round.
  *
  * With JavaScript the bar stays at the top of the screen: it slides away while you read down the page and comes
- * back as soon as you scroll up.
+ * back as soon as you scroll up. Over the page it is frosted paper, partly transparent, and fades out below
+ * instead of ending in a hard edge, so the page passes softly underneath it.
  */
 import Logo from './Logo.astro';
 import { localePath, switchLangPath, useT, type Lang, type RouteKey } from '../i18n/utils';
@@ -96,15 +97,18 @@ const items: { key: RouteKey; label: string }[] = [
     }),
   );
 
-  // the bar: away while reading down, back on the way up
+  // the bar: away while reading down, back on the way up; frosted while the page passes under it
   const bar = document.querySelector<HTMLElement>('[data-bar]');
   if (bar) {
     let last = scrollY;
     let jumpUntil = 0;
     const hide = (on: boolean) => bar.classList.toggle('is-hidden', on);
+    const float = () => bar.classList.toggle('is-floating', scrollY > 0);
+    float();
     addEventListener(
       'scroll',
       () => {
+        float();
         const y = scrollY;
         if (Math.abs(y - last) < 6) return;
         // a jump to a footnote or a section stays clear of the bar, whichever way it goes
@@ -131,10 +135,39 @@ const items: { key: RouteKey; label: string }[] = [
     position: sticky;
     top: 0;
     z-index: 20;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.3s;
+  }
+  /* over the page: frosted paper, partly transparent, fading out over --fade below the bar – no hard edge */
+  .bar {
+    --fade: 2rem;
+  }
+  :global(.js) .bar::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--fade));
+    z-index: -1;
+    background: rgb(247 245 240 / 0.78);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent);
+    mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .bar:global(.is-floating) {
+    background-color: transparent;
+  }
+  .bar:global(.is-floating)::before {
+    opacity: 1;
+  }
+  .bar:global(.is-floating) .head {
+    border-bottom-color: transparent;
   }
   .bar:global(.is-hidden) {
-    transform: translateY(-100%);
+    transform: translateY(calc(-100% - var(--fade)));
   }
 
   .head {
@@ -146,6 +179,7 @@ const items: { key: RouteKey; label: string }[] = [
     padding-block: 1.1rem;
     border-bottom: 1px solid var(--color-line);
     margin-bottom: 1.5rem;
+    transition: border-color 0.3s;
   }
 
   /* the logo (not on the home page) */

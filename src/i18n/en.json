@@ -23,12 +23,17 @@
       "one": "1 week",
       "other": "{n} weeks"
     },
+    "months": {
+      "one": "1 month",
+      "other": "{n} months"
+    },
+    "days": "{n} days",
     "draftNotice": "[PLACEHOLDER: durations and prices are drafts and not yet confirmed by the school]"
   },
   "meta": {
     "home": {
       "title": "Kunwu Kung Fu – kung fu school in Heze, China",
-      "description": "Train Shaolin kung fu, Tai Chi, Wing Chun and MMA in Heze, Shandong, with masters of the Meihua Quan lineage. Live, eat and train at the school."
+      "description": "Train Shaolin kung fu, Tai Chi, Wing Chun, MMA and neigong in Heze, Shandong, with masters of the Meihua Quan lineage. Live, eat and train at the school."
     },
     "master": {
       "title": "The masters – Kunwu Kung Fu",
@@ -36,11 +41,11 @@
     },
     "gallery": {
       "title": "Gallery – Kunwu Kung Fu",
-      "description": "Photos of the masters in training, and of the school in Heze."
+      "description": "Photos of the masters and students in training, and of the school in Heze."
     },
     "training": {
       "title": "Training and prices – Kunwu Kung Fu",
-      "description": "Shaolin kung fu, Tai Chi, MMA and Wing Chun. Durations and prices; every stay includes accommodation and meals."
+      "description": "One program: Shaolin kung fu, Tai Chi, MMA and Wing Chun, and neigong, their inner side. Lengths of stay and prices; every stay includes accommodation and meals."
     },
     "apply": {
       "title": "Apply – Kunwu Kung Fu",
@@ -73,8 +78,9 @@
   },
   "gallery": {
     "title": "Gallery",
-    "lede": "The masters at practice, and the school.",
+    "lede": "The masters at practice, students, and the school.",
     "practiceTitle": "Practice",
+    "studentsTitle": "Students",
     "schoolTitle": "The school",
     "viewerLabel": "Photo",
     "close": "Close",
@@ -85,9 +91,20 @@
   },
   "training": {
     "title": "Training and prices",
-    "lede": "Four programs, one school. Every stay includes training, accommodation and meals.",
-    "focusTitle": "What you train",
-    "durationsTitle": "Durations and prices",
+    "lede": "One program for everyone: four branches of kung fu, and neigong, their inner, spiritual side. You choose only how long you stay. Every stay includes training, accommodation and meals.",
+    "kungfuTitle": "Kung fu",
+    "kungfuLede": "Four branches, with Shaolin kung fu at the core.",
+    "durationsTitle": "Lengths of stay and prices",
+    "durationsText": "One program for every stay – the price depends only on how long you stay.",
+    "perMonth": "{price} a month",
+    "currency": "Prices in Chinese yuan (RMB).",
+    "includedTitle": "Every stay includes",
+    "included": ["The training – the whole program", "Three meals a day", "A room for two, with its own bathroom and free Wi-Fi"],
+    "registrationTitle": "Registration fee",
+    "registrationText": "{price}, paid separately – it is not part of the price of your stay. It covers your training clothes, study materials and the paperwork for your letter of invitation.",
+    "extrasTitle": "Extras",
+    "singleRoom": "A room of your own: {price} a month on top. The single rooms are spacious, with a balcony and their own bathroom, to the standard of a four-star hotel in China.",
+    "privateLessons": "Private lessons on Saturdays and Sundays, booked separately: {price} an hour.",
     "duration": "Duration",
     "price": "Price",
     "pricePh": "[PLACEHOLDER: price]"
@@ -103,13 +120,12 @@
     "sendText": "Send both signed forms to the school, scanned or photographed.",
     "email": "Email",
     "wechat": "WeChat",
-    "payText": "Then pay for your training:",
-    "program": "Program",
+    "payText": "Then pay the registration fee and your stay:",
     "pay": "Pay",
-    "payLabel": "Pay for {program}, {duration} (opens Stripe)",
+    "payLabel": "Pay for {item} (opens Stripe)",
     "notOpen": "not open yet",
     "secureNote": "Payments are handled by Stripe. We never see your card details.",
-    "currencyNote": "[PLACEHOLDER: currency and accepted payment methods (card? WeChat Pay? Alipay?)]",
+    "methodsNote": "[PLACEHOLDER: accepted payment methods (card? WeChat Pay? Alipay?)]",
     "policyNote": "[PLACEHOLDER: cancellation and refund policy]"
   },
   "forms": {

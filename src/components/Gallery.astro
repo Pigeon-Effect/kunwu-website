@@ -6,7 +6,7 @@
  */
 import { getImage } from 'astro:assets';
 import Photo from './Photo.astro';
-import { photos } from '../data/photos';
+import { photos, type SitePhoto } from '../data/photos';
 import type { GalleryGroup } from '../data/gallery';
 import { useT, type Lang } from '../i18n/utils';
 
@@ -17,7 +17,7 @@ interface Props {
 
 const { groups, lang } = Astro.props;
 const t = useT(lang);
-const titles = { practice: t.gallery.practiceTitle, school: t.gallery.schoolTitle };
+const titles = { practice: t.gallery.practiceTitle, students: t.gallery.studentsTitle, school: t.gallery.schoolTitle };
 
 const shown = await Promise.all(
   groups.map(async (group) => ({
@@ -43,7 +43,14 @@ const thumbSizes = '(min-width: 40rem) calc((min(100vw - 3rem, 42rem) - 5rem) / 
           {group.items.map(({ p, large }) => (
             <li>
               <a href={large} class="tile">
-                <Photo src={p.src} alt={p.alt[lang]} ratio="3/4" sizes={thumbSizes} widths={[200, 300, 400, 600]} />
+                <Photo
+                  src={p.src}
+                  alt={p.alt[lang]}
+                  ratio="3/4"
+                  position={(p as SitePhoto).position}
+                  sizes={thumbSizes}
+                  widths={[200, 300, 400, 600]}
+                />
               </a>
             </li>
           ))}

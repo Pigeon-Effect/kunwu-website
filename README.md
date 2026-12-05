@@ -31,19 +31,19 @@ npm install --no-save --force @astrojs/compiler-binding-wasm32-wasi@0.5.3
 
 | What | Where |
 |---|---|
-| Prices, durations, **Stripe Payment Links** | `src/config/booking.ts` (only place) |
+| Prices, lengths of stay, **Stripe Payment Links** (one program, one link per length of stay) | `src/config/booking.ts` (only place) |
 | Address, email, WeChat, phone, map coordinates | `src/config/site.ts` |
 | Masters (biographies, credentials, portraits; Shi Yanpeng first) | `src/data/masters.ts` |
 | Photos (alt texts, replace flags) / gallery order | `src/data/photos.ts` / `src/data/gallery.ts` – inventory in `images.todo.md` |
 | The application and medical forms (fields and texts for PDF and website) | `src/data/forms.ts` → `npm run forms` |
-| Programs | `src/content/programs/{en,zh}/*.md` |
+| The program: branches of kung fu, and neigong | `src/content/training/{en,zh}/*.md` |
 | FAQ (no page yet) | `src/content/faq/{en,zh}/*.md` |
 | UI text | `src/i18n/{en,zh}.json` (zh is type-checked against en) |
 | Video clips | `public/videos/` + `src/data/videos.ts` |
 | Colours, type, layout | `src/styles/global.css` |
 
-Anything written as `[PLACEHOLDER: …]` is highlighted on the page automatically – only the prices and payment terms
-still are. Everything else that is not known yet is simply not shown: the contact page shows WeChat, email and phone
+Anything written as `[PLACEHOLDER: …]` is highlighted on the page automatically – only the payment methods and terms
+still are (and the Stripe links show "not open yet"). Everything else that is not known yet is simply not shown: the contact page shows WeChat, email and phone
 only once they are filled in in `src/config/site.ts`, the legal notice shows the operator, booking terms and photo
 credits only once their texts exist (`legal.*Text` in the i18n files), and the video section stays hidden until there
 are clips.

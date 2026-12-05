@@ -43,6 +43,17 @@ import ypHillSunSitting from '../assets/photos/gallery/shi_yanpeng/Weixin Image_
 import ypHillSitting from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261205132126_2048_4.jpg';
 import ypHillSun2 from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261205132127_2049_4.jpg';
 import ypHilltopArms from '../assets/photos/gallery/shi_yanpeng/Weixin Image_20261205132128_2050_4.jpg';
+// in a training hall and before a red wall (Dec 2026, 1128×636), file names as received
+import ypHallPunch from '../assets/photos/gallery/shi_yanpeng/Every movement, every breath carries the heritage of traditional Chinese martial arts.Feel the c.jpg';
+import ypHallStance from '../assets/photos/gallery/shi_yanpeng/Every movement, every breath carries the heritage of traditional Chinese martial arts.Feel the c (1).jpg';
+import ypRedWallFist from '../assets/photos/gallery/shi_yanpeng/Every movement, every breath carries the heritage of traditional Chinese martial arts.Feel the c (2).jpg';
+// Students in partner drills (Dec 2026, square, 1080/1440 px), file names as received.
+import stShavedHead from '../assets/photos/gallery/students/Are you ready.jpg';
+import stTattooArm from '../assets/photos/gallery/students/Are you ready (1).jpg';
+import stArmRaised from '../assets/photos/gallery/students/Are you ready (2).jpg';
+import stGuard from '../assets/photos/gallery/students/Are you ready (3).jpg';
+import stGlasses from '../assets/photos/gallery/students/Are you ready (4).jpg';
+import stTemple from '../assets/photos/gallery/students/Are you ready (5).jpg';
 // side-kick.jpg = Shi Yantao's portrait (the school's choice, Nov 2026); original in master/originals/.
 import yantaoSideKick from '../assets/photos/master/side-kick.jpg';
 // Shi Yanpeng (entry hidden, see src/data/masters.ts): early-years.jpg = scan with the white scanner edge trimmed.
@@ -51,6 +62,8 @@ import yanpengEarlyYears from '../assets/photos/master/early-years.jpg';
 export interface SitePhoto {
   src: ImageMetadata;
   alt: { en: string; zh: string };
+  /** where to crop when the photo is shown in a frame of another shape (CSS object-position); centre by default */
+  position?: string;
   /** low quality – replace when a better original exists */
   todoReplace: boolean;
 }
@@ -317,6 +330,80 @@ export const photos = {
     alt: {
       en: 'A private dining room with a large carved round table, gilded chairs and a calligraphy scroll on the wall.',
       zh: '包间：雕花大圆桌、金色座椅，墙上挂着书法长卷。',
+    },
+    todoReplace: true,
+  },
+  ypHallPunch: {
+    src: ypHallPunch,
+    alt: {
+      en: 'Shi Yanpeng in a black jacket with white cuffs punches towards the camera, his fist large and blurred in the foreground; red characters and a Chinese flag on the white wall of a training hall behind him.',
+      zh: '释延朋身着白袖口的黑色上衣朝镜头出拳，拳头在前景中放大而模糊；身后训练馆的白墙上有红色大字和一面国旗。',
+    },
+    position: '60% 50%',
+    todoReplace: true,
+  },
+  ypHallStance: {
+    src: ypHallStance,
+    alt: {
+      en: 'Shi Yanpeng sinks into a low stance on the blue floor of a training hall, one hand reaching towards the camera, the other drawn back; red characters on the wall behind him.',
+      zh: '释延朋在铺着蓝色地垫的训练馆里沉身下势，一手伸向镜头，另一手后引；身后墙上有红色大字。',
+    },
+    position: '55% 50%',
+    todoReplace: true,
+  },
+  ypRedWallFist: {
+    src: ypRedWallFist,
+    alt: {
+      en: 'Close up: Shi Yanpeng holds a fist before his chest and raises an open hand beside his face, outdoors before a red wall.',
+      zh: '近景：释延朋在一面红墙前一手握拳于胸前，一手立掌于脸侧。',
+    },
+    todoReplace: true,
+  },
+  stShavedHead: {
+    src: stShavedHead,
+    alt: {
+      en: 'Someone with a shaved head and a nose ring, in a black T-shirt, holds a forearm against a partner’s tattooed arm in a partner drill; trees behind.',
+      zh: '一位剃光头、戴鼻环、身穿黑色T恤的练习者在对练中以前臂抵住同伴带文身的手臂；身后是树木。',
+    },
+    todoReplace: false,
+  },
+  stTattooArm: {
+    src: stTattooArm,
+    alt: {
+      en: 'A man with short dark hair in a black T-shirt watches closely as a partner’s tattooed forearm presses against his raised hand; white houses and green hills behind him.',
+      zh: '一位深色短发、身穿黑色T恤的男子专注地看着同伴带文身的前臂抵在他竖起的手掌上；身后是白色房屋和青山。',
+    },
+    todoReplace: true,
+  },
+  stArmRaised: {
+    src: stArmRaised,
+    alt: {
+      en: 'A woman with her dark hair tied back raises her forearm against a partner’s fist, her other hand open before her chest; tall trees behind her.',
+      zh: '一位把深色头发束在脑后的女子抬起前臂挡住同伴的拳头，另一只手张开护在胸前；身后是高大的树木。',
+    },
+    todoReplace: false,
+  },
+  stGuard: {
+    src: stGuard,
+    alt: {
+      en: 'A young woman with red-tinted hair guards her head with both fists raised as a partner’s arm comes down from above; green trees behind her.',
+      zh: '一位发梢染红的年轻女子双拳上举护住头部，同伴的手臂从上方压下；身后是绿树。',
+    },
+    todoReplace: false,
+  },
+  stGlasses: {
+    src: stGlasses,
+    alt: {
+      en: 'A young man with glasses and curly hair, in black wristbands, meets a partner’s raised fist with his own in a partner drill.',
+      zh: '一位戴眼镜、卷发、戴黑色护腕的年轻男子在对练中出拳迎向同伴举起的拳头。',
+    },
+    todoReplace: false,
+  },
+  stTemple: {
+    src: stTemple,
+    alt: {
+      en: 'A man with a shaved head in a black jacket with a stand-up collar points a finger at his temple, facing a partner in a white T-shirt; a town on a hillside behind him.',
+      zh: '一位剃光头、身穿立领黑色上衣的男子用手指点着自己的太阳穴，面对一位穿白色T恤的同伴；身后是山坡上的城镇。',
     },
     todoReplace: true,
   },

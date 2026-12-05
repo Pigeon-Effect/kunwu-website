@@ -1,5 +1,5 @@
 ---
-program: mma
+part: kungfu
 title: 综合格斗
 nameZh: 综合格斗
 order: 3

@@ -1,26 +1,30 @@
 ---
 /**
- * /training – each program in its own card: what it is, what you train, how long and what it costs.
- * Prices and durations: src/config/booking.ts.
+ * /training – the one program: the branches of kung fu in one card (each with what it is and what you train),
+ * neigong – their inner, spiritual side – in the next, then the lengths of stay and their prices, what every stay
+ * includes, the registration fee and the extras (single room, private lessons). There is nothing to choose but how
+ * long you stay. Content: src/content/training/; prices: src/config/booking.ts.
  */
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getBooking, formatPrice } from '../../config/booking';
-import { getLangStaticPaths, intlLocale, splitId, useT, weeksLabel, type Lang } from '../../i18n/utils';
+import { stays, formatPrice, registration, singleRoomPerMonth, privateLessonPerHour, PRICES_CONFIRMED } from '../../config/booking';
+import { fill, getLangStaticPaths, intlLocale, lengthLabel, splitId, useT, type Lang } from '../../i18n/utils';
 
 export const getStaticPaths = getLangStaticPaths;
 
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
-const entries = (await getCollection('programs', (e) => splitId(e.id).lang === lang)).sort((a, b) => a.data.order - b.data.order);
-
-const programs = await Promise.all(
+const entries = (await getCollection('training', (e) => splitId(e.id).lang === lang)).sort((a, b) => a.data.order - b.data.order);
+const parts = await Promise.all(
   entries.map(async (entry) => ({
+    slug: splitId(entry.id).slug,
     data: entry.data,
-    booking: getBooking(entry.data.program),
     Content: (await render(entry)).Content,
   })),
 );
+const price = (n: number, currency?: string) => formatPrice(n, intlLocale[lang], currency);
+const branches = parts.filter((p) => p.data.part === 'kungfu');
+const inner = parts.filter((p) => p.data.part === 'neigong');
 ---
 
 <Base lang={lang} title={t.meta.training.title} description={t.meta.training.description} route="training">
@@ -29,10 +33,42 @@ const programs = await Promise.all(
     <p>{t.training.lede}</p>
   </header>
 
+  <section id="kungfu" class="col card" aria-labelledby="kungfu-title">
+    <h2 id="kungfu-title" class="title">
+      <span>{t.training.kungfuTitle}</span>
+      {lang === 'en' && <span class="han soft" lang="zh-Hans">功夫</span>}
+    </h2>
+    <p class="soft lede">{t.training.kungfuLede}</p>
+
+    {
+      branches.map(({ slug, data, Content }) => (
+        <section id={slug} class="branch" aria-labelledby={`${slug}-title`}>
+          <h3 id={`${slug}-title`} class="title">
+            <span>{data.title}</span>
+            {lang === 'en' && (
+              <span class="han soft" lang="zh-Hans">
+                {data.nameZh}
+              </span>
+            )}
+          </h3>
+          <p class="soft summary">{data.summary}</p>
+          <div class="text body">
+            <Content />
+          </div>
+          <ul class="list">
+            {data.focus.map((f) => (
+              <li>{f}</li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </section>
+
   {
-    programs.map(({ data, booking, Content }) => (
-      <section id={data.program} class="col card program" aria-labelledby={`${data.program}-title`}>
-        <h2 id={`${data.program}-title`} class="title">
+    inner.map(({ slug, data, Content }) => (
+      <section id={slug} class="col card" aria-labelledby={`${slug}-title`}>
+        <h2 id={`${slug}-title`} class="title">
           <span>{data.title}</span>
           {lang === 'en' && (
             <span class="han soft" lang="zh-Hans">
@@ -40,43 +76,66 @@ const programs = await Promise.all(
             </span>
           )}
         </h2>
-        <p class="soft">{data.summary}</p>
+        <p class="soft lede">{data.summary}</p>
         <div class="text body">
           <Content />
         </div>
-
-        <h3>{t.training.focusTitle}</h3>
         <ul class="list">
           {data.focus.map((f) => (
             <li>{f}</li>
           ))}
         </ul>
-
-        <h3>{t.training.durationsTitle}</h3>
-        <table class="rows">
-          <thead class="sr-only">
-            <tr>
-              <th scope="col">{t.training.duration}</th>
-              <th scope="col">{t.training.price}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {booking.options.map((o) => (
-              <tr>
-                <th scope="row">{weeksLabel(lang, o.weeks)}</th>
-                <td class="num end">{o.price !== null ? formatPrice(o.price, intlLocale[lang]) : t.training.pricePh}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {!booking.confirmed && <p class="soft small note">{t.common.draftNotice}</p>}
       </section>
     ))
   }
+
+  <section id="prices" class="col card" aria-labelledby="prices-title">
+    <h2 id="prices-title">{t.training.durationsTitle}</h2>
+    <p class="soft lede">{t.training.durationsText}</p>
+    <table class="rows">
+      <thead class="sr-only">
+        <tr>
+          <th scope="col">{t.training.duration}</th>
+          <th scope="col">{t.training.price}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          stays.map((s) => (
+            <tr>
+              <th scope="row">
+                {lengthLabel(lang, s.length)}
+                {s.days && <span class="soft detail">{fill(t.common.days, { n: s.days })}</span>}
+                {s.perMonth && <span class="soft detail">{fill(t.training.perMonth, { price: price(s.perMonth) })}</span>}
+              </th>
+              <td class="num end">{s.price !== null ? price(s.price) : t.training.pricePh}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="soft small note">{t.training.currency}</p>
+    {!PRICES_CONFIRMED && <p class="soft small note">{t.common.draftNotice}</p>}
+
+    <h3>{t.training.includedTitle}</h3>
+    <ul class="list">
+      {t.training.included.map((item) => <li>{item}</li>)}
+    </ul>
+
+    <h3>{t.training.registrationTitle}</h3>
+    <p>{fill(t.training.registrationText, { price: price(registration.price, registration.currency) })}</p>
+
+    <h3>{t.training.extrasTitle}</h3>
+    <ul class="list">
+      <li>{fill(t.training.singleRoom, { price: price(singleRoomPerMonth) })}</li>
+      <li>{fill(t.training.privateLessons, { price: price(privateLessonPerHour) })}</li>
+    </ul>
+  </section>
 </Base>
 
 <style>
-  .program {
+  .card,
+  .branch {
     scroll-margin-top: 1rem;
   }
   .title {
@@ -85,24 +144,55 @@ const programs = await Promise.all(
     align-items: baseline;
     gap: 0.25rem 0.9rem;
   }
-  .title .han {
+  h2.title .han {
     font-size: 1rem;
     letter-spacing: 0.2em;
   }
-  .program > p.soft {
+  h3.title {
+    font-size: 1.1875rem;
+  }
+  h3.title .han {
+    font-size: 0.9375rem;
+    letter-spacing: 0.2em;
+  }
+  .lede {
     margin-top: 0.5rem;
   }
+
+  /* the branches of kung fu: one after the other in the same card, a hairline between them */
+  .branch {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .summary {
+    margin-top: 0.4rem;
+  }
   .body {
+    margin-top: 1rem;
+  }
+  .list {
+    margin-top: 1rem;
+  }
+  .card > .body {
     margin-top: 1.25rem;
   }
-  .program h3 {
-    margin-top: 2rem;
-    color: var(--color-ink-soft);
+
+  /* the prices: length (and days, or the price of a month) on the left, the total on the right */
+  table {
+    margin-top: 1rem;
   }
-  .program h3 + * {
-    margin-top: 0.6rem;
+  .detail {
+    margin-left: 0.6rem;
+    font-size: 0.875rem;
   }
   .note {
     margin-top: 0.75rem;
+  }
+  #prices h3 {
+    margin-top: 2rem;
+  }
+  #prices h3 + * {
+    margin-top: 0.6rem;
   }
 </style>

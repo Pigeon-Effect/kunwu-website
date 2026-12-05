@@ -1,16 +1,19 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { programIds } from './config/booking';
 
 /** Entry ids are `<lang>/<slug>` (or just `<lang>` for single-file collections). */
 
 /** Masters are not a collection: see src/data/masters.ts (both languages in one typed file). */
 
-const programs = defineCollection({
-  loader: glob({ pattern: '{en,zh}/*.md', base: './src/content/programs' }),
+/**
+ * The parts of the one program (/training): the branches of kung fu, and neigong, their inner side.
+ * The slug is the anchor on the page (/training/#shaolin).
+ */
+const training = defineCollection({
+  loader: glob({ pattern: '{en,zh}/*.md', base: './src/content/training' }),
   schema: z.object({
-    program: z.enum(programIds),
+    part: z.enum(['kungfu', 'neigong']),
     title: z.string(),
     nameZh: z.string(),
     order: z.number(),
@@ -28,4 +31,4 @@ const faq = defineCollection({
   }),
 });
 
-export const collections = { programs, faq };
+export const collections = { training, faq };

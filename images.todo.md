@@ -41,22 +41,39 @@ Ids in `src/data/photos.ts`. All in the gallery on /gallery unless noted.
 | `shi_yanpeng_004.jpg` | 4284×5712 | `ypHilltopPalms` – standing on a hilltop, palms together. **Also on the home page (left)** | keep |
 | `shi_yanpeng_005.jpg` | 4284×5712 | `ypHillBow1` – bow stance on a hillside. **Also on the home page (right)** | keep |
 | `shi_yanpeng_006.jpg` | 4284×5712 | `ypHillBow2` – low bow stance on a slope | keep |
-| `Weixin Image_…2296_4.jpg` | 1280×1707 | `ypHillBow3` – bow stance, fist by the head | **replace** |
+| `Weixin Image_…2296_4.jpg` | 1280×1707 | `ypHillBow3` – bow stance, fist by the head. **Not shown** since Dec 2026 (room for the hall photos) | **replace** |
 | `Weixin Image_…2297_4.jpg` | 1280×1707 | `ypHillSun1` – arms spread, the sun above the hills | **replace** |
 | `Weixin Image_…2299_4.jpg` | 1276×1702 | `ypBlueDoors` – black robe before blue temple doors | **replace** |
 | `Weixin Image_…2300_4.jpg` | 1276×1702 | `ypRedDoorsHigh` – white robe, bow stance, red doors. **Also his portrait on /master** | **replace** |
 | `Weixin Image_…2301_4.jpg` | 1276×1702 | `ypTerraceCrane` – black robe, on one leg on a terrace | **replace** |
 | `Weixin Image_…2302_4.jpg` | 1280×1707 | `ypRedDoorsLow` – white robe, low stance, red doors | **replace** |
 | `Weixin Image_…2042_4.jpg` | 1276×1702 | `ypStepsWings` – bent low, arms spread, temple steps | **replace** |
-| `Weixin Image_…2043_4.jpg` | 1276×1702 | `ypStepsTilted` – tilted view on the temple steps | **replace** |
+| `Weixin Image_…2043_4.jpg` | 1276×1702 | `ypStepsTilted` – tilted view on the temple steps. **Not shown** since Dec 2026 | **replace** |
 | `Weixin Image_…2044_4.jpg` | 1276×1702 | `ypStepsKnee1` – knee raised, temple steps | **replace** |
 | `Weixin Image_…2045_4.jpg` | 1276×1702 | `ypStepsKnee2` – nearly the same as 2044. **Not shown** | – |
 | `Weixin Image_…2047_4.jpg` | 1280×1707 | `ypHillSunSitting` – sitting in shadow, sun above | **replace** |
-| `Weixin Image_…2048_4.jpg` | 1280×1707 | `ypHillSitting` – sitting cross-legged on the hill | **replace** |
+| `Weixin Image_…2048_4.jpg` | 1280×1707 | `ypHillSitting` – sitting cross-legged on the hill. **Not shown** since Dec 2026 | **replace** |
 | `Weixin Image_…2049_4.jpg` | 1280×1707 | `ypHillSun2` – nearly the same as 2297. **Not shown** | – |
 | `Weixin Image_…2050_4.jpg` | 1280×1707 | `ypHilltopArms` – arms stretched out on the hilltop | **replace** |
 | `Weixin Image_…2295_4.jpg` | 1276×1702 | the same photo as `meditation_hd.jpg` (WeChat copy). Not registered | can be deleted |
 | `Weixin Image_…2298_4.jpg` | 1280×1707 | the same photo as `shi_yanpeng_004.jpg` (WeChat copy). Not registered | can be deleted |
+| `Every movement, every breath … Feel the c.jpg` | 1128×636 | `ypHallPunch` – fist towards the camera, training hall | **replace** (small) |
+| `Every movement, … (1).jpg` | 1128×636 | `ypHallStance` – low stance, hand reaching out, training hall | **replace** (small) |
+| `Every movement, … (2).jpg` | 1128×636 | `ypRedWallFist` – close up, fist and open hand, red wall | **replace** (small) |
+
+### Students (`gallery/students/`, Dec 2026)
+
+Six square photos of partner drills, file names as received. All in the gallery (group "Students"). The students wear
+black T-shirts printed with a yin-yang sign and 武当山 (Wudang Mountain).
+
+| File | Size | Id – shows | Status |
+|---|---|---|---|
+| `Are you ready.jpg` | 1440×1440 | `stShavedHead` – shaved head, nose ring, forearm against a tattooed arm | keep |
+| `Are you ready (1).jpg` | 1080×1080 | `stTattooArm` – man, short dark hair, tattooed forearm against his hand | **replace** (1080 px) |
+| `Are you ready (2).jpg` | 1440×1440 | `stArmRaised` – woman, hair tied back, forearm raised against a fist | keep |
+| `Are you ready (3).jpg` | 1440×1440 | `stGuard` – young woman, red-tinted hair, both fists up | keep |
+| `Are you ready (4).jpg` | 1440×1440 | `stGlasses` – young man with glasses, fists meeting | keep |
+| `Are you ready (5).jpg` | 1080×1080 | `stTemple` – man with shaved head, black jacket, finger at his temple | **replace** (1080 px) |
 
 ## Still missing (rendered as marked placeholders)
 

@@ -4,6 +4,6 @@ topic: life
 order: 2
 ---
 
-Meals are part of the training programs.
+Meals are part of the training program: three meals a day.
 
-[PLACEHOLDER: how many meals per day, typical dishes, and whether vegetarian or other diets are possible.]
+[PLACEHOLDER: typical dishes, and whether vegetarian or other diets are possible.]

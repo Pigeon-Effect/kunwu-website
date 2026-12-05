@@ -23,12 +23,17 @@
       "one": "1 周",
       "other": "{n} 周"
     },
+    "months": {
+      "one": "1 个月",
+      "other": "{n} 个月"
+    },
+    "days": "{n} 天",
     "draftNotice": "[PLACEHOLDER: 时长与价格为草稿，尚待学校确认]"
   },
   "meta": {
     "home": {
       "title": "坤武功夫 – 山东菏泽功夫学校",
-      "description": "在山东菏泽，跟随梅花拳一脉的师傅学习少林功夫、太极拳、咏春拳与综合格斗。在学校同吃、同住、同练。"
+      "description": "在山东菏泽，跟随梅花拳一脉的师傅学习少林功夫、太极拳、咏春拳、综合格斗与内功。在学校同吃、同住、同练。"
     },
     "master": {
       "title": "师资 – 坤武功夫",
@@ -36,11 +41,11 @@
     },
     "gallery": {
       "title": "相册 – 坤武功夫",
-      "description": "师傅们练功的照片，以及位于菏泽的学校。"
+      "description": "师傅们和学员练功的照片，以及位于菏泽的学校。"
     },
     "training": {
       "title": "课程与价格 – 坤武功夫",
-      "description": "少林功夫、太极拳、综合格斗与咏春拳。时长与价格；每次学习均包含住宿与餐食。"
+      "description": "一个课程：少林功夫、太极拳、综合格斗与咏春拳，以及功夫的内在一面——内功。学习时长与价格；每次学习均包含住宿与餐食。"
     },
     "apply": {
       "title": "报名 – 坤武功夫",
@@ -73,8 +78,9 @@
   },
   "gallery": {
     "title": "相册",
-    "lede": "师傅们练功的身影，和学校的样子。",
+    "lede": "师傅们练功的身影、学员，和学校的样子。",
     "practiceTitle": "习武",
+    "studentsTitle": "学员",
     "schoolTitle": "校园",
     "viewerLabel": "照片",
     "close": "关闭",
@@ -85,9 +91,20 @@
   },
   "training": {
     "title": "课程与价格",
-    "lede": "四个项目，一所学校。每次学习均包含训练、住宿与餐食。",
-    "focusTitle": "训练内容",
-    "durationsTitle": "时长与价格",
+    "lede": "一个课程，人人相同：四门功夫，以及功夫内在的、精神的一面——内功。你只需选择学习多长时间。每次学习均包含训练、住宿与餐食。",
+    "kungfuTitle": "功夫",
+    "kungfuLede": "四门功夫，以少林功夫为根本。",
+    "durationsTitle": "学习时长与价格",
+    "durationsText": "无论学习多久，都是同一个课程——价格只取决于学习时长。",
+    "perMonth": "每月 {price}",
+    "currency": "价格以人民币计。",
+    "includedTitle": "每次学习均包含",
+    "included": ["课程训练——完整的课程", "一日三餐", "双人间住宿，房间配有独立卫浴和免费 Wi-Fi"],
+    "registrationTitle": "报名费",
+    "registrationText": "{price}，单独缴纳，不包含在训练费用中。包含服装、学习资料以及邀请函相关手续。",
+    "extrasTitle": "附加选项",
+    "singleRoom": "单人入住单间：每月另加 {price}。单人间达到国内四星级酒店客房标准，空间宽敞，带有阳台和独立卫浴。",
+    "privateLessons": "私教课可于周六、周日单独预约：每小时 {price}。",
     "duration": "时长",
     "price": "价格",
     "pricePh": "[PLACEHOLDER: 价格]"
@@ -103,13 +120,12 @@
     "sendText": "将两份签好字的表格扫描或拍照后发送给学校。",
     "email": "邮箱",
     "wechat": "微信",
-    "payText": "然后支付训练费用：",
-    "program": "项目",
+    "payText": "然后支付报名费与学习费用：",
     "pay": "付款",
-    "payLabel": "支付{program}，{duration}（打开 Stripe）",
+    "payLabel": "支付{item}的费用（打开 Stripe）",
     "notOpen": "尚未开放",
     "secureNote": "付款由 Stripe 处理，我们不会看到你的银行卡信息。",
-    "currencyNote": "[PLACEHOLDER: 币种与支持的付款方式（银行卡？微信支付？支付宝？）]",
+    "methodsNote": "[PLACEHOLDER: 支持的付款方式（银行卡？微信支付？支付宝？）]",
     "policyNote": "[PLACEHOLDER: 取消与退款政策]"
   },
   "forms": {

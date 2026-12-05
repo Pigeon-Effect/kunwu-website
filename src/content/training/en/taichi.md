@@ -1,5 +1,5 @@
 ---
-program: taichi
+part: kungfu
 title: Tai Chi
 nameZh: 太极拳
 order: 2
@@ -10,4 +10,4 @@ focus:
   - Push hands (推手) basics
 ---
 
-Tai Chi trains the same body as kung fu from the opposite direction: slowly, softly and with full attention. Many students combine it with Shaolin training as a counterweight to the hard practice; others come for Tai Chi alone.
+Tai Chi trains the same body as kung fu from the opposite direction: slowly, softly and with full attention – a counterweight to the hard practice of Shaolin kung fu.

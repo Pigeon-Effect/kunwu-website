@@ -4,4 +4,4 @@ topic: training
 order: 1
 ---
 
-[PLACEHOLDER: whether beginners are welcome in every program, and how students of different levels are grouped.]
+[PLACEHOLDER: whether beginners are welcome, and how students of different levels are grouped.]

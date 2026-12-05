@@ -23,9 +23,10 @@ export const useT = (lang: Lang): Dict => dicts[lang];
 export const fill = (template: string, values: Record<string, string | number>): string =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
 
-export const weeksLabel = (lang: Lang, weeks: number): string => {
-  const w = dicts[lang].common.weeks;
-  return weeks === 1 ? w.one : fill(w.other, { n: weeks });
+/** "1 week", "3 weeks", "1 month", "2 months" – 1 周, 3 周, 1 个月, 2 个月 */
+export const lengthLabel = (lang: Lang, length: { unit: 'week' | 'month'; count: number }): string => {
+  const w = dicts[lang].common[length.unit === 'week' ? 'weeks' : 'months'];
+  return length.count === 1 ? w.one : fill(w.other, { n: length.count });
 };
 
 /** Route keys → URL segment. Same slugs in both languages, so switching only swaps the prefix. */

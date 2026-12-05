@@ -1,29 +1,27 @@
 ---
 /**
  * /apply – three steps: the application form, the medical confirmation (both to fill in here and download as
- * PDF, or blank), then sending them and paying. Prices and Stripe Payment Links: src/config/booking.ts.
+ * PDF, or blank), then sending them and paying: the registration fee, and the stay – one program, so one row per
+ * length of stay. Prices and Stripe Payment Links: src/config/booking.ts.
  */
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FormFill from '../../components/FormFill.astro';
 import { formById } from '../../data/forms';
 import { contact } from '../../config/site';
-import { getBooking, formatPrice, isLiveLink, CURRENCY_CONFIRMED } from '../../config/booking';
-import { fill, getLangStaticPaths, intlLocale, splitId, useT, weeksLabel, type Lang } from '../../i18n/utils';
+import { stays, registration, formatPrice, isLiveLink, PAYMENT_METHODS_CONFIRMED, PRICES_CONFIRMED } from '../../config/booking';
+import { fill, getLangStaticPaths, intlLocale, lengthLabel, useT, type Lang } from '../../i18n/utils';
 
 export const getStaticPaths = getLangStaticPaths;
 
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
-const programs = (await getCollection('programs', (e) => splitId(e.id).lang === lang))
-  .sort((a, b) => a.data.order - b.data.order)
-  .map((e) => ({ ...e.data, booking: getBooking(e.data.program) }));
 
 const steps = [
   { id: 'application', title: t.apply.applicationTitle, text: t.apply.applicationText, form: formById('application') },
   { id: 'medical', title: t.apply.medicalTitle, text: t.apply.medicalText, form: formById('medical') },
 ];
 const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i + 1));
+const price = (n: number, currency?: string) => formatPrice(n, intlLocale[lang], currency);
 ---
 
 <Base lang={lang} title={t.meta.apply.title} description={t.meta.apply.description} route="apply">
@@ -76,54 +74,65 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     }
 
     <p class="pay-text">{t.apply.payText}</p>
-    {
-      programs.map((p) => (
-        <div class="program">
-          <h3>
-            {p.title}
-            {lang === 'en' && (
-              <span class="han soft" lang="zh-Hans">
-                {p.nameZh}
-              </span>
-            )}
-          </h3>
-          <table class="rows">
-            <thead class="sr-only">
-              <tr>
-                <th scope="col">{t.training.duration}</th>
-                <th scope="col">{t.training.price}</th>
-                <th scope="col">{t.apply.pay}</th>
+
+    <table class="rows pay">
+      <thead class="sr-only">
+        <tr>
+          <th scope="col">{t.training.duration}</th>
+          <th scope="col">{t.training.price}</th>
+          <th scope="col">{t.apply.pay}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="registration">
+          <th scope="row">{t.training.registrationTitle}</th>
+          <td class="num">{price(registration.price, registration.currency)}</td>
+          <td class="end">
+            {
+              isLiveLink(registration.paymentLink) ? (
+                <a
+                  href={registration.paymentLink}
+                  rel="noopener"
+                  aria-label={fill(t.apply.payLabel, { item: t.training.registrationTitle })}
+                >
+                  {t.apply.pay} →
+                </a>
+              ) : (
+                <span class="soft small">{t.apply.notOpen}</span>
+              )
+            }
+          </td>
+        </tr>
+      </tbody>
+      <tbody>
+        {
+          stays.map((s) => {
+            const duration = lengthLabel(lang, s.length);
+            return (
+              <tr id={s.id}>
+                <th scope="row">{duration}</th>
+                <td class="num">{s.price !== null ? price(s.price) : t.training.pricePh}</td>
+                <td class="end">
+                  {isLiveLink(s.paymentLink) ? (
+                    <a href={s.paymentLink} rel="noopener" aria-label={fill(t.apply.payLabel, { item: duration })}>
+                      {t.apply.pay} →
+                    </a>
+                  ) : (
+                    <span class="soft small">{t.apply.notOpen}</span>
+                  )}
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {p.booking.options.map((o) => {
-                const duration = weeksLabel(lang, o.weeks);
-                return (
-                  <tr id={o.id}>
-                    <th scope="row">{duration}</th>
-                    <td class="num">{o.price !== null ? formatPrice(o.price, intlLocale[lang]) : t.training.pricePh}</td>
-                    <td class="end">
-                      {isLiveLink(o.paymentLink) ? (
-                        <a href={o.paymentLink} rel="noopener" aria-label={fill(t.apply.payLabel, { program: p.title, duration })}>
-                          {t.apply.pay} →
-                        </a>
-                      ) : (
-                        <span class="soft small">{t.apply.notOpen}</span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          {!p.booking.confirmed && <p class="soft small note">{t.common.draftNotice}</p>}
-        </div>
-      ))
-    }
+            );
+          })
+        }
+      </tbody>
+    </table>
+    <p class="soft small note">{t.training.currency}</p>
+    {!PRICES_CONFIRMED && <p class="soft small note">{t.common.draftNotice}</p>}
 
     <ul class="list soft small notes">
       <li>{t.apply.secureNote}</li>
-      {!CURRENCY_CONFIRMED && <li>{t.apply.currencyNote}</li>}
+      {!PAYMENT_METHODS_CONFIRMED && <li>{t.apply.methodsNote}</li>}
       <li>{t.apply.policyNote}</li>
     </ul>
   </section>
@@ -152,22 +161,26 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     padding-top: 1.25rem;
     border-top: 1px solid var(--color-line);
   }
-  .program {
-    margin-top: 1.75rem;
+  .pay {
+    margin-top: 1rem;
   }
-  .program h3 {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 0.75rem;
-    margin-bottom: 0.5rem;
+  /* the registration fee first, then – after a little space – the lengths of stay */
+  .pay tbody + tbody tr:first-child > * {
+    border-top: 1px solid var(--color-line);
   }
-  .program .han {
-    font-size: 0.9375rem;
-    letter-spacing: 0.2em;
+  .pay tbody + tbody::before {
+    content: '';
+    display: table-row;
+    height: 1rem;
   }
-  .program .rows th {
-    width: 40%;
+  /* the length never breaks; a long price (or its placeholder) and the note beside it may */
+  .pay th {
+    padding-right: 1rem;
+    white-space: nowrap;
+  }
+  .pay .num {
+    padding-right: 1rem;
+    white-space: normal;
   }
   .note {
     margin-top: 0.5rem;
