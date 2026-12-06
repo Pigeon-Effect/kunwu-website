@@ -14,6 +14,7 @@ Astro 7 · Tailwind CSS 4 · TypeScript (strict). Zero external requests – see
 | `npm run placeholders` | list all missing content (`[PLACEHOLDER: …]`) |
 | `npm run forms` | rebuild the two fillable PDF forms in English and Chinese from `src/data/forms.ts` (XeLaTeX; needs MiKTeX or TeX Live) → `public/forms/` |
 | `npm run icons` | cut the logo out of its source image and make the favicons, touch icons and the social image |
+| `npm run map` | fetch the OpenStreetMap tiles for the map on /contact once, toned to the site's colours (`scripts/map.mjs`) → `public/map/`, `src/data/map.json`; re-run after setting the school's coordinates |
 | `npm run calligraphy` | paint the brush characters for 坤武功夫 and the master names (`scripts/ink/calligraphy.mjs`) → `src/assets/calligraphy/` |
 
 ### Windows with Smart App Control
@@ -69,7 +70,7 @@ language's pages show (`scripts/fonts.mjs`: ~16 KB for the English pages, ~140 K
 
 **Layout** – everything in one centred column (`.col`, 42rem), and every part of a page in its own card (`.card`:
 rounded 18 px, hairline edge); photos inside are rounded 12 px. The home page is exactly one screen: the logo beside
-the brush name, the full name, and three photographs that take the rest of the height. The header holds the logo (the monk in the taiji, home
+the brush name, the full name, and one photograph – masters and students on the steps of a temple hall – in the rest of the height. The header holds the logo (the monk in the taiji, home
 link), the five pages in one rounded groove (the current one raised) and the language switch (EN | 中文, a knob that
 slides to the other language), set off from the page by a hairline; on phones the pages sit on their own line. The
 footer: the logo on the left, © and the school's name in the page's language in the middle, the legal notice on the
@@ -82,6 +83,11 @@ and returns when you scroll up.
 come into view (`Calligraphy.astro`; the real text is always there for screen readers and search). The characters are
 painted by `npm run calligraphy` from Make Me a Hanzi's stroke data and Arphic PL KaitiM GB outlines (licence in
 `public/licenses/`); new characters: add them to `SITE` in `scripts/ink/calligraphy.mjs`.
+
+**Map** – /contact shows a small map: Leaflet, bundled with the site, on OpenStreetMap tiles that `npm run map` fetched
+once and serves from the site itself (nothing is loaded from a map service – fast in China too). Without JavaScript,
+and until the map is ready, a picture of the same view stands in its place. It shows Heze until the school's
+coordinates are set (`contact.coordinates` in `src/config/site.ts`, then `npm run map`), and then a pin.
 
 **Forms** – `src/data/forms.ts` defines both forms once. `npm run forms` sets them with XeLaTeX
 (`scripts/forms/kunwu-form.sty`) as fillable A4 PDFs in English and Chinese. On /apply visitors can fill them in on the

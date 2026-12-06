@@ -41,7 +41,7 @@ export interface Stay {
   paymentLink: string;
 }
 
-// per week: €450 · €400 · €367 · €327 (a month = 30 days) · €303 · €280 – a month: €1,400 · €1,300 · €1,200
+// per week (perWeek below, shown beside each price): €450 · €400 · €367 · €327 · €303 · €280
 export const stays: Stay[] = [
   { id: 'stay-1w', length: { unit: 'week', count: 1 }, days: 7, price: { EUR: 450, USD: 500, CNY: 3400 }, paymentLink: 'https://buy.stripe.com/PLACEHOLDER-1w' },
   { id: 'stay-2w', length: { unit: 'week', count: 2 }, days: 14, price: { EUR: 800, USD: 850, CNY: 6000 }, paymentLink: 'https://buy.stripe.com/PLACEHOLDER-2w' },
@@ -79,8 +79,10 @@ export const formatPrice = (price: number, locale: string, currency: Currency): 
     price,
   );
 
-/** The price of one month of a stay booked by the month (2 or 3 months), in each currency. */
-export const perMonth = (stay: Stay): Money | null =>
-  stay.price && stay.length.unit === 'month' && stay.length.count > 1
-    ? { EUR: stay.price.EUR / stay.length.count, USD: stay.price.USD / stay.length.count, CNY: stay.price.CNY / stay.length.count }
-    : null;
+/** What a week of a stay costs, in each currency, to the whole unit – a month counted as 30 days, as the school does. */
+export const perWeek = (stay: Stay): Money | null => {
+  if (!stay.price) return null;
+  const days = stay.days ?? stay.length.count * (stay.length.unit === 'week' ? 7 : 30);
+  const week = (amount: number) => Math.round((amount * 7) / days);
+  return { EUR: week(stay.price.EUR), USD: week(stay.price.USD), CNY: week(stay.price.CNY) };
+};

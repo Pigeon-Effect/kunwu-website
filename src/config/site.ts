@@ -3,6 +3,7 @@
  * See CLAUDE.md → open questions.
  */
 import type { ImageMetadata } from 'astro';
+import map from '../data/map.json';
 
 export interface SiteContact {
   email: string | null;
@@ -10,7 +11,7 @@ export interface SiteContact {
   wechatId: string | null;
   /** import the QR image from src/assets/contact/ once available */
   wechatQr: ImageMetadata | null;
-  /** Exact coordinates for the OpenStreetMap link – [lat, lon] */
+  /** The school's exact coordinates – [lat, lon]: the pin on the map (re-run `npm run map`) and the OpenStreetMap link */
   coordinates: [number, number] | null;
 }
 
@@ -40,7 +41,9 @@ export const mapLink = (): string => {
     const [lat, lon] = contact.coordinates;
     return `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
   }
-  return `https://www.openstreetmap.org/search?query=${encodeURIComponent('菏泽 牡丹区 尧舜')}`;
+  // OpenStreetMap does not know the hotel or the industrial park: Heze, where the map on /contact opens
+  const [lat, lon] = map.centre;
+  return `https://www.openstreetmap.org/#map=${map.zoom}/${lat}/${lon}`;
 };
 
 /** Heze is on China Standard Time (UTC+8, no daylight saving). */

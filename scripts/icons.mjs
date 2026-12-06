@@ -183,7 +183,8 @@ const text = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"
   <path fill="${SOFT}" d="${line(latinFont, latin[2], X, 462, 24)}"/>
 </svg>`;
 
-const photo = await sharp(path('src/assets/photos/gallery/shi_yanpeng/meditation_hd.jpg'))
+// the home photograph: everyone on the temple steps, cut around the monk in the middle
+const photo = await sharp(path('src/assets/photos/gallery/others/Weixin Image_20261206004646_2362_4.jpg'))
   .resize(PHOTO_W, H, { fit: 'cover', position: 'centre' })
   .toBuffer();
 

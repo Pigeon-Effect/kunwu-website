@@ -61,7 +61,7 @@
     },
     "legal": {
       "title": "Legal notice – Kunwu Kung Fu",
-      "description": "Privacy, and the fonts and calligraphy on this website."
+      "description": "Privacy, and the fonts, calligraphy and map on this website."
     }
   },
   "master": {
@@ -95,8 +95,8 @@
     "kungfuTitle": "Kung fu",
     "kungfuLede": "Four branches, with Shaolin kung fu at the core.",
     "durationsTitle": "Lengths of stay and prices",
-    "durationsText": "One program for every stay – the price depends only on how long you stay.",
-    "perMonth": "{price} a month",
+    "perWeek": "{price} a week",
+    "perWeekTitle": "Price per week",
     "currency": "Fixed prices in each currency, not converted at the day's rate.",
     "currencyLabel": "Currency",
     "currencyNames": { "EUR": "Euro", "USD": "US dollar", "CNY": "Chinese yuan" },
@@ -150,6 +150,12 @@
     "driverTitle": "For your taxi driver",
     "driverText": "Show this address in Chinese when you take a taxi or ask for directions.",
     "mapLink": "Open in OpenStreetMap",
+    "mapLabel": "Map of Heze",
+    "mapAlt": "Map of Heze: the city centre with its districts, main roads and railway lines.",
+    "mapHint": "Drag to move, + and − to zoom.",
+    "mapCredit": "© {osm} contributors",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
     "wechatTitle": "WeChat",
     "wechatId": "WeChat ID",
     "wechatQrAlt": "WeChat QR code of Kunwu Kung Fu",
@@ -167,7 +173,7 @@
   },
   "legal": {
     "title": "Legal notice",
-    "lede": "How your data is handled, and where the fonts and the calligraphy come from.",
+    "lede": "How your data is handled, and where the fonts, the calligraphy and the map come from.",
     "operatorTitle": "Site operator",
     "operatorText": "",
     "privacyTitle": "Privacy",
@@ -181,8 +187,9 @@
     "termsText": "",
     "creditsTitle": "Photographs",
     "photosText": "",
-    "fontsTitle": "Fonts and calligraphy",
+    "fontsTitle": "Fonts, calligraphy and map",
     "fonts": "Source Serif 4 and Noto Serif SC (Source Han Serif), both under the SIL Open Font License.",
-    "calligraphy": "The brush calligraphy of the names is painted along the stroke data of Make Me a Hanzi; its character outlines derive from Arphic PL KaitiM GB (Arphic Public License)."
+    "calligraphy": "The brush calligraphy of the names is painted along the stroke data of Make Me a Hanzi; its character outlines derive from Arphic PL KaitiM GB (Arphic Public License).",
+    "map": "The map on the contact page shows OpenStreetMap data, © OpenStreetMap contributors, under the Open Database License; its tiles are served by this website itself."
   }
 }

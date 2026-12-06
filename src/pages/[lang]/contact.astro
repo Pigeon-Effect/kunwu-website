@@ -1,10 +1,11 @@
 ---
 /**
- * /contact – the address (with the Chinese address large, for a taxi driver); WeChat, email and phone as soon
- * as they are known. Details: src/config/site.ts – a card appears only for what is filled in there.
+ * /contact – the address with a small map (SchoolMap.astro), the Chinese address large for a taxi driver;
+ * WeChat, email and phone as soon as they are known. Details: src/config/site.ts – a card appears only for what is filled in there.
  */
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import SchoolMap from '../../components/SchoolMap.astro';
 import { address, contact, mapLink } from '../../config/site';
 import { getLangStaticPaths, useT, type Lang } from '../../i18n/utils';
 
@@ -26,6 +27,7 @@ const sep = lang === 'zh' ? '：' : ': ';
     <address>
       {(lang === 'zh' ? address.zhLines : address.enLines).map((l) => <span>{l}</span>)}
     </address>
+    <SchoolMap lang={lang} />
     <p class="map">
       <a href={mapLink()} rel="noopener">{t.contact.mapLink} ↗</a>
     </p>
@@ -92,7 +94,7 @@ const sep = lang === 'zh' ? '：' : ': ';
     font-style: normal;
   }
   .map {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
   }
   .driver {
     display: flex;

@@ -7,7 +7,7 @@ import { join, extname } from 'node:path';
 import { existsSync } from 'node:fs';
 
 const DIST = new URL('../dist/', import.meta.url);
-const FORBIDDEN = /google|gstatic|googleapis|doubleclick|youtube\.com\/embed|ytimg|jsdelivr|unpkg|cdnjs|cloudflare|fontawesome|typekit/i;
+const FORBIDDEN = /google|gstatic|googleapis|doubleclick\.net|youtube\.com\/embed|ytimg|jsdelivr|unpkg|cdnjs|cloudflare|fontawesome|typekit/i;
 
 /** Attributes that make the browser fetch something */
 const FETCHING = [
@@ -43,8 +43,12 @@ for await (const file of walk(DIST.pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
       }
     }
   }
-  // xmlns="http://www.google.com/schemas/..." in the sitemap is an identifier, not a request
-  const forbidden = text.replace(/\sxmlns(:\w+)?="[^"]*"/g, '').match(FORBIDDEN);
+  // xmlns="http://www.google.com/schemas/..." in the sitemap is an identifier, not a request; nor is the bare
+  // string "Google" as a user-agent token (Leaflet's browser detection) – any Google host still fails
+  const forbidden = text
+    .replace(/\sxmlns(:\w+)?="[^"]*"/g, '')
+    .replace(/(["'`])Google\1/g, '')
+    .match(FORBIDDEN);
   if (forbidden) problems.push(`${rel}: forbidden host/string "${forbidden[0]}"`);
 }
 

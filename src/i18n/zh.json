@@ -61,7 +61,7 @@
     },
     "legal": {
       "title": "法律声明 – 坤武功夫",
-      "description": "隐私，以及本站的字体与书法。"
+      "description": "隐私，以及本站的字体、书法与地图。"
     }
   },
   "master": {
@@ -95,8 +95,8 @@
     "kungfuTitle": "功夫",
     "kungfuLede": "四门功夫，以少林功夫为根本。",
     "durationsTitle": "学习时长与价格",
-    "durationsText": "无论学习多久，都是同一个课程——价格只取决于学习时长。",
-    "perMonth": "每月 {price}",
+    "perWeek": "每周 {price}",
+    "perWeekTitle": "每周价格",
     "currency": "各币种均为固定价格，不按当日汇率换算。",
     "currencyLabel": "币种",
     "currencyNames": { "EUR": "欧元", "USD": "美元", "CNY": "人民币" },
@@ -150,6 +150,12 @@
     "driverTitle": "给出租车司机看",
     "driverText": "乘坐出租车或问路时，可出示这个中文地址。",
     "mapLink": "在 OpenStreetMap 中打开",
+    "mapLabel": "菏泽地图",
+    "mapAlt": "菏泽地图：市中心及各街道、主要道路与铁路线。",
+    "mapHint": "拖动可移动地图，用 + 和 − 缩放。",
+    "mapCredit": "© {osm} 贡献者",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
     "wechatTitle": "微信",
     "wechatId": "微信号",
     "wechatQrAlt": "坤武功夫微信二维码",
@@ -167,7 +173,7 @@
   },
   "legal": {
     "title": "法律声明",
-    "lede": "本站如何处理你的数据，以及字体与书法的来源。",
+    "lede": "本站如何处理你的数据，以及字体、书法与地图的来源。",
     "operatorTitle": "网站运营者",
     "operatorText": "",
     "privacyTitle": "隐私",
@@ -181,8 +187,9 @@
     "termsText": "",
     "creditsTitle": "照片",
     "photosText": "",
-    "fontsTitle": "字体与书法",
+    "fontsTitle": "字体、书法与地图",
     "fonts": "Source Serif 4 与 Noto Serif SC（思源宋体），均采用 SIL Open Font License 授权。",
-    "calligraphy": "名字的书法依据 Make Me a Hanzi 的笔画数据绘制；字形轮廓源自文鼎PL简中楷（Arphic Public License）。"
+    "calligraphy": "名字的书法依据 Make Me a Hanzi 的笔画数据绘制；字形轮廓源自文鼎PL简中楷（Arphic Public License）。",
+    "map": "联系页面上的地图采用 OpenStreetMap 数据，© OpenStreetMap 贡献者，依据开放数据库许可（ODbL）提供；地图图块由本网站自身提供。"
   }
 }

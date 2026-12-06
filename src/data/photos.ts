@@ -54,6 +54,26 @@ import stArmRaised from '../assets/photos/gallery/students/Are you ready (2).jpg
 import stGuard from '../assets/photos/gallery/students/Are you ready (3).jpg';
 import stGlasses from '../assets/photos/gallery/students/Are you ready (4).jpg';
 import stTemple from '../assets/photos/gallery/students/Are you ready (5).jpg';
+// Training together and group photos (Dec 2026, WeChat copies), file names as received.
+import grpTempleSteps from '../assets/photos/gallery/others/Weixin Image_20261206004646_2362_4.jpg';
+import grpBlueRobePalms from '../assets/photos/gallery/others/Weixin Image_20261206004646_2363_4.png';
+import grpPadsHillside from '../assets/photos/gallery/others/Weixin Image_20261206004648_2364_4.jpg';
+import grpTempleGateStance from '../assets/photos/gallery/others/Weixin Image_20261206004651_2365_4.jpg';
+import grpBlackRobeCourtyard from '../assets/photos/gallery/others/Weixin Image_20261206004652_2366_4.jpg';
+import grpCourtyardRows from '../assets/photos/gallery/others/Weixin Image_20261206004653_2367_4.jpg';
+import grpArmDrill from '../assets/photos/gallery/others/Weixin Image_20261206004653_2368_4.jpg';
+import grpMountainGroup from '../assets/photos/gallery/others/Weixin Image_20261206004654_2369_4.jpg';
+import grpWelcomeHall from '../assets/photos/gallery/others/Weixin Image_20261206004655_2370_4.jpg';
+import grpBrooms from '../assets/photos/gallery/others/Weixin Image_20261206004656_2371_4.jpg';
+import grpStaffStance from '../assets/photos/gallery/others/Weixin Image_20261206004657_2372_4.jpg';
+import grpKneelingCorrection from '../assets/photos/gallery/others/Weixin Image_20261206004658_2373_4.jpg';
+import grpBendingDrill from '../assets/photos/gallery/others/Weixin Image_20261206004700_2374_4.jpg';
+import grpOrangeRobeWatching from '../assets/photos/gallery/others/Weixin Image_20261206004706_2375_4.jpg';
+import grpPouringDrinks from '../assets/photos/gallery/others/Weixin Image_20261206004707_2376_4.jpg';
+import grpGreyGownCollage from '../assets/photos/gallery/others/Weixin Image_20261206004853_2377_4.jpg';
+import grpGrandHall from '../assets/photos/gallery/others/Weixin Image_20261206004854_2378_4.jpg';
+import grpSwordKick from '../assets/photos/gallery/others/Weixin Image_20261206004855_2379_4.jpg';
+import grpYellowWall from '../assets/photos/gallery/others/Weixin Image_20261206004856_2380_4.jpg';
 // side-kick.jpg = Shi Yantao's portrait (the school's choice, Nov 2026); original in master/originals/.
 import yantaoSideKick from '../assets/photos/master/side-kick.jpg';
 // Shi Yanpeng (entry hidden, see src/data/masters.ts): early-years.jpg = scan with the white scanner edge trimmed.
@@ -406,6 +426,169 @@ export const photos = {
       zh: '一位剃光头、身穿立领黑色上衣的男子用手指点着自己的太阳穴，面对一位穿白色T恤的同伴；身后是山坡上的城镇。',
     },
     todoReplace: true,
+  },
+  grpTempleSteps: {
+    src: grpTempleSteps,
+    alt: {
+      en: 'A monk in an ochre robe sits in a wide stance at the foot of the steps of a temple hall; around him some twenty students in grey training clothes and black T-shirts pose with fists raised and arms crossed, one in the splits.',
+      zh: '一位身穿土黄色僧袍的僧人在殿前台阶下摆出宽大的坐姿；周围约二十名身穿灰色练功服和黑色T恤的学员握拳、抱臂摆出姿势，其中一人劈叉。',
+    },
+    todoReplace: false,
+  },
+  grpBlueRobePalms: {
+    src: grpBlueRobePalms,
+    alt: {
+      en: 'A monk in a long dark-blue robe stands with his palms forward; behind him students in black T-shirts and grey trousers copy the movement in a temple courtyard.',
+      zh: '一位身穿深蓝色长袍的僧人双掌向前；身后穿黑色T恤和灰色练功裤的学员在寺院庭院中跟着做同样的动作。',
+    },
+    position: '35% 50%',
+    todoReplace: true,
+  },
+  grpPadsHillside: {
+    src: grpPadsHillside,
+    alt: {
+      en: 'A large group in grey training clothes, some with boxing gloves, headguards and red striking pads, crouch in fighting stances around a monk in an ochre robe on a dirt yard below wooded hills.',
+      zh: '一大群身穿灰色练功服的人，有的戴着拳套、护头，拿着红色手靶，在树木葱郁的山下土场上围着一位身穿土黄色僧袍的僧人摆出格斗架势。',
+    },
+    todoReplace: true,
+  },
+  grpTempleGateStance: {
+    src: grpTempleGateStance,
+    alt: {
+      en: 'A man in a long grey gown sinks into a low, wide stance with his arms spread, in front of a red temple gate with round windows and lanterns.',
+      zh: '一位身穿灰色长衫的男子双臂张开，压低身体成宽大的步型；身后是带圆窗和灯笼的红色寺门。',
+    },
+    position: '55% 50%',
+    todoReplace: false,
+  },
+  grpBlackRobeCourtyard: {
+    src: grpBlackRobeCourtyard,
+    alt: {
+      en: 'A man in a black robe stands in a stance with one palm raised; around him students in grey training clothes practise the same form on a paved square before a red wall.',
+      zh: '一位身穿黑色长袍的男子站成步型、单掌立起；周围身穿灰色练功服的学员在红墙前的石板广场上练习同一个套路。',
+    },
+    position: '35% 50%',
+    todoReplace: false,
+  },
+  grpCourtyardRows: {
+    src: grpCourtyardRows,
+    alt: {
+      en: 'Students in grey training clothes stand spread out across a sunny temple courtyard, holding their hands in front of them; a woman stands in front.',
+      zh: '身穿灰色练功服的学员分散站在阳光下的寺院庭院中，双手置于身前；一位女学员站在最前面。',
+    },
+    position: '33% 50%',
+    todoReplace: false,
+  },
+  grpArmDrill: {
+    src: grpArmDrill,
+    alt: {
+      en: 'A man in a dark-blue jacket holds the forearm of a woman in a black T-shirt and guides her arm in a partner drill; others practise behind them.',
+      zh: '一位身穿深蓝色上衣的男子握住一位穿黑色T恤的女学员的前臂，引导她做对练动作；后面还有其他人在练习。',
+    },
+    todoReplace: false,
+  },
+  grpMountainGroup: {
+    src: grpMountainGroup,
+    alt: {
+      en: 'A group of about thirty students, most in grey training clothes with yellow sashes and some holding certificates, poses on a square in front of wooded mountains.',
+      zh: '约三十名学员合影，大多身穿系黄色腰带的灰色练功服，有人手持证书，身后是树木覆盖的群山。',
+    },
+    todoReplace: false,
+  },
+  grpWelcomeHall: {
+    src: grpWelcomeHall,
+    alt: {
+      en: 'Children in yellow monk outfits crouch in a row in front of adults in grey training clothes with yellow sashes, who stand with their palms together under a banner reading 欢迎莅临 ("welcome").',
+      zh: '身穿黄色武僧服的孩子们在前排蹲成一行，后面身穿系黄色腰带灰色练功服的大人们双手合十站立，上方横幅写着“欢迎莅临”。',
+    },
+    todoReplace: false,
+  },
+  grpBrooms: {
+    src: grpBrooms,
+    alt: {
+      en: 'In a temple courtyard a young man in a black T-shirt stands on one leg holding a long bamboo broom upright; a monk in an ochre robe does the same further back, and a student in grey watches.',
+      zh: '寺院庭院中，一位穿黑色T恤的年轻人单腿站立，竖握一把长竹扫帚；后方一位身穿土黄色僧袍的僧人做同样的动作，一位穿灰衣的学员在旁观看。',
+    },
+    position: '40% 50%',
+    todoReplace: false,
+  },
+  grpStaffStance: {
+    src: grpStaffStance,
+    alt: {
+      en: 'Students in black T-shirts and a monk in orange trousers hold long wooden staffs in deep horse stances on a red mat before a richly painted temple hall.',
+      zh: '身穿黑色T恤的学员和一位穿橙色裤子的僧人在彩绘华丽的殿堂前的红色垫子上，扎着低马步手持长棍。',
+    },
+    position: '45% 50%',
+    todoReplace: true,
+  },
+  grpKneelingCorrection: {
+    src: grpKneelingCorrection,
+    alt: {
+      en: 'A monk in an ochre robe kneels behind a student in a dark-blue top and corrects his low stance, one hand on his back.',
+      zh: '一位身穿土黄色僧袍的僧人跪在一位穿深蓝色上衣的学员身后，一手扶着他的后背，纠正他的低步型。',
+    },
+    position: '55% 50%',
+    todoReplace: false,
+  },
+  grpBendingDrill: {
+    src: grpBendingDrill,
+    alt: {
+      en: 'A monk in an orange robe bends forward beside a student in grey who leans back with one arm raised high; students in black T-shirts practise the same move on a red mat.',
+      zh: '一位身穿橙色僧袍的僧人俯身在一位身穿灰衣、后仰并高举一臂的学员旁边；穿黑色T恤的学员在红色垫子上练习同一个动作。',
+    },
+    todoReplace: true,
+  },
+  grpOrangeRobeWatching: {
+    src: grpOrangeRobeWatching,
+    alt: {
+      en: 'A monk in an orange robe watches students in grey and black punch forward among green trees.',
+      zh: '一位身穿橙色僧袍的僧人看着身穿灰衣和黑衣的学员在绿树间向前出拳。',
+    },
+    position: '42% 50%',
+    todoReplace: true,
+  },
+  grpPouringDrinks: {
+    src: grpPouringDrinks,
+    alt: {
+      en: 'A monk in an ochre robe pours a drink from a large steel pot into a cup held by a man in a grey jacket with a red armband; another man in grey stands in front, both wearing face masks.',
+      zh: '一位身穿土黄色僧袍的僧人从大钢桶里把饮品倒进一位戴红袖章、穿灰色外衣的男子手中的杯子；前面还站着一位穿灰衣的男子，两人都戴着口罩。',
+    },
+    todoReplace: false,
+  },
+  grpGreyGownCollage: {
+    src: grpGreyGownCollage,
+    alt: {
+      en: 'Two photos one above the other: a smiling man in a long grey gown, and the same man standing among students in a courtyard with autumn trees.',
+      zh: '上下两张照片：一位微笑的、身穿灰色长衫的男子；以及同一位男子站在秋树环绕的庭院中的学员之间。',
+    },
+    todoReplace: false,
+  },
+  grpGrandHall: {
+    src: grpGrandHall,
+    alt: {
+      en: 'A large group of students in black T-shirts and grey trousers poses at the foot of the wide stone stairs of a grand three-storey hall.',
+      zh: '一大群身穿黑色T恤和灰色裤子的学员在一座宏伟的三层殿宇宽阔的石阶下合影。',
+    },
+    position: '45% 70%',
+    todoReplace: false,
+  },
+  grpSwordKick: {
+    src: grpSwordKick,
+    alt: {
+      en: 'A man in grey holds a sword out in a low stance while a student in a white T-shirt balances on one leg with the other kicked high behind him, on a dirt yard below wooded hills.',
+      zh: '一位身穿灰衣的男子压低步型向前举剑，一位穿白色T恤的学员单腿站立、另一条腿向后高高踢起，背景是树木葱郁的山坡和土场。',
+    },
+    position: '55% 50%',
+    todoReplace: true,
+  },
+  grpYellowWall: {
+    src: grpYellowWall,
+    alt: {
+      en: 'A group of students and monks, some holding certificates, stands in front of a yellow building with blue window frames and red lanterns.',
+      zh: '一群学员和僧人站在一座有蓝色窗框和红灯笼的黄色建筑前合影，有人手持证书。',
+    },
+    position: '50% 60%',
+    todoReplace: false,
   },
   yanpengEarlyYears: {
     src: yanpengEarlyYears,

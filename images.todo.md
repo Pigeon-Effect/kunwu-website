@@ -75,6 +75,33 @@ black T-shirts printed with a yin-yang sign and 武当山 (Wudang Mountain).
 | `Are you ready (4).jpg` | 1440×1440 | `stGlasses` – young man with glasses, fists meeting | keep |
 | `Are you ready (5).jpg` | 1080×1080 | `stTemple` – man with shaved head, black jacket, finger at his temple | **replace** (1080 px) |
 
+### Training together and group photos (`gallery/others/`, Dec 2026)
+
+WeChat copies, file names as received. The first is the home photograph (and the social preview); the other 18 are in
+the gallery (group "Students", before the partner drills).
+
+| File | Size | Id | Status |
+|---|---|---|---|
+| `Weixin Image_20261206004646_2362_4.jpg` | 2338×1080 | `grpTempleSteps` | home page · keep |
+| `Weixin Image_20261206004646_2363_4.png` | 922×653 | `grpBlueRobePalms` | gallery · **replace** (922 px) |
+| `Weixin Image_20261206004648_2364_4.jpg` | 853×640 | `grpPadsHillside` | gallery · **replace** (853 px) |
+| `Weixin Image_20261206004651_2365_4.jpg` | 1920×1280 | `grpTempleGateStance` | gallery · keep |
+| `Weixin Image_20261206004652_2366_4.jpg` | 2275×1280 | `grpBlackRobeCourtyard` | gallery · keep |
+| `Weixin Image_20261206004653_2367_4.jpg` | 2048×1362 | `grpCourtyardRows` | gallery · keep · **watermark QQ+AI修复** (outside the gallery tile, visible in the viewer) |
+| `Weixin Image_20261206004653_2368_4.jpg` | 1600×2133 | `grpArmDrill` | gallery · keep |
+| `Weixin Image_20261206004654_2369_4.jpg` | 2844×1600 | `grpMountainGroup` | gallery · keep |
+| `Weixin Image_20261206004655_2370_4.jpg` | 2400×1600 | `grpWelcomeHall` | gallery · keep |
+| `Weixin Image_20261206004656_2371_4.jpg` | 1440×1080 | `grpBrooms` | gallery · keep |
+| `Weixin Image_20261206004657_2372_4.jpg` | 1000×666 | `grpStaffStance` | gallery · **replace** (1000 px) |
+| `Weixin Image_20261206004658_2373_4.jpg` | 1440×1080 | `grpKneelingCorrection` | gallery · keep |
+| `Weixin Image_20261206004700_2374_4.jpg` | 1080×751 | `grpBendingDrill` | gallery · **replace** (1080 px) · **watermark 船夫摄影集** (outside the gallery tile, visible in the viewer) |
+| `Weixin Image_20261206004706_2375_4.jpg` | 1080×705 | `grpOrangeRobeWatching` | gallery · **replace** (1080 px) · **watermark 船夫摄影集** (outside the gallery tile, visible in the viewer) |
+| `Weixin Image_20261206004707_2376_4.jpg` | 1440×1080 | `grpPouringDrinks` | gallery · keep |
+| `Weixin Image_20261206004853_2377_4.jpg` | 972×1446 | `grpGreyGownCollage` | gallery · keep |
+| `Weixin Image_20261206004854_2378_4.jpg` | 2275×1279 | `grpGrandHall` | gallery · keep · **watermark QQ+AI修复** (outside the gallery tile, visible in the viewer) |
+| `Weixin Image_20261206004855_2379_4.jpg` | 853×640 | `grpSwordKick` | gallery · **replace** (853 px) |
+| `Weixin Image_20261206004856_2380_4.jpg` | 1440×1080 | `grpYellowWall` | gallery · keep |
+
 ## Still missing (rendered as marked placeholders)
 
 - WeChat QR code (/contact) → `src/config/site.ts` → `wechatQr`
