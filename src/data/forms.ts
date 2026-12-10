@@ -7,10 +7,12 @@
  *   - the forms on the Apply page (src/components/FormFill.astro), which fill those PDFs in the browser
  *   - the names of the PDF form fields (see `pdfName`): letters only, no "_" or "." (LaTeX/PDF)
  *
- * Content is the school's own forms (src/assets/forms/*.pdf, Dec 2026), with two changes:
+ * Content is the school's own forms (src/assets/forms/*.pdf, Dec 2026), with three changes:
  *   - the medical form names this school (the source named "Shaolin, Wudang, Plum Blossom, Traditional Kung Fu
  *     Art Center"), and refers to "the applicant named above" instead of "[Student's Name]"
  *   - the medical form has a section for the doctor (name, hospital, signature, stamp), which its title asked for
+ *   - the fee is the registration fee of €200 the site names (the source: "application fee of USD 200"; corrected by
+ *     the site owner, 2026-12-10)
  * After changing anything here: `npm run forms`.
  *
  * Plain TypeScript without imports: scripts/forms/build.mjs loads this file with Node's type stripping.
@@ -189,21 +191,21 @@ export const forms: FormDef[] = [
       },
       {
         id: 'fee',
-        title: { en: 'Application fee', zh: '申请费' },
+        title: { en: 'Registration fee', zh: '报名费' },
         items: [
           {
             kind: 'note',
             text: {
-              en: 'A non-refundable application fee of USD 200 is required to process your application.',
-              zh: '处理报名申请须缴纳申请费 200 美元，概不退还。',
+              en: 'A non-refundable registration fee of €200 is required to process your application.',
+              zh: '处理报名申请须缴纳报名费 200 欧元，概不退还。',
             },
           },
           {
             kind: 'confirm',
             name: 'feeConfirmed',
             label: {
-              en: 'I confirm that I will pay the USD 200 application fee upon submission of this form.',
-              zh: '本人确认在提交本表时缴纳 200 美元申请费。',
+              en: 'I confirm that I will pay the €200 registration fee upon submission of this form.',
+              zh: '本人确认在提交本表时缴纳 200 欧元报名费。',
             },
           },
         ],
@@ -232,8 +234,8 @@ export const forms: FormDef[] = [
           {
             kind: 'note',
             text: {
-              en: 'I confirm that all information provided above is true and accurate. I understand that martial arts training involves physical activity, and I take full responsibility for my participation. I also understand that the USD 200 application fee is non-refundable and must be paid before my application is processed.',
-              zh: '本人确认以上所填信息真实、准确。本人了解武术训练包含体力活动，并对自己的参与承担全部责任。本人亦了解 200 美元申请费概不退还，且须在申请受理前缴清。',
+              en: 'I confirm that all information provided above is true and accurate. I understand that martial arts training involves physical activity, and I take full responsibility for my participation. I also understand that the €200 registration fee is non-refundable and must be paid before my application is processed.',
+              zh: '本人确认以上所填信息真实、准确。本人了解武术训练包含体力活动，并对自己的参与承担全部责任。本人亦了解 200 欧元报名费概不退还，且须在申请受理前缴清。',
             },
           },
           { kind: 'sign', label: { en: 'Signature', zh: '签名' }, date: 'signDate' },

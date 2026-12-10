@@ -17,8 +17,8 @@ import { blur, clamp01, fbm, rng, smoothstep, spline, valueNoise } from './lib.m
 const root = new URL('../../', import.meta.url);
 const DATA = new URL('node_modules/hanzi-writer-data/', root);
 
-/** What the site writes in calligraphy: the school's name and the masters' names. */
-const SITE = ['坤武功夫', '释延朋', '释延淞', '释延涛'];
+/** What the site writes in calligraphy: the school's name, the masters' names and the numbers of the steps on the home page. */
+const SITE = ['坤武功夫', '释延朋', '释延淞', '释延涛', '一二三四五六七'];
 
 // The brush's ink carries from one character to the next, so every character depends on all before it.
 // This is the order in which the characters were first painted (the Nov 2026 design wrote more texts);
@@ -36,6 +36,7 @@ const HISTORY = [
   '声明',
   // Dec 2026
   '释延朋',
+  '一二三四五六七',
 ];
 const TEXTS = [...HISTORY, ...SITE.filter((t) => !HISTORY.includes(t))];
 const keep = new Set(SITE.join(''));

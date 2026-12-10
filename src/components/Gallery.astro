@@ -17,7 +17,13 @@ interface Props {
 
 const { groups, lang } = Astro.props;
 const t = useT(lang);
-const titles = { practice: t.gallery.practiceTitle, students: t.gallery.studentsTitle, school: t.gallery.schoolTitle };
+const titles = {
+  practice: t.gallery.practiceTitle,
+  class: t.gallery.classTitle,
+  drills: t.gallery.drillsTitle,
+  together: t.gallery.togetherTitle,
+  school: t.gallery.schoolTitle,
+};
 
 const shown = await Promise.all(
   groups.map(async (group) => ({

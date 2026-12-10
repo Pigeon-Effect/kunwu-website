@@ -1,17 +1,14 @@
 ---
 /**
  * /training – the one program: the branches of kung fu in one card (each with what it is and what you train),
- * neigong – their inner, spiritual side – in the next, then the lengths of stay and their prices, what every stay
- * includes, the registration fee and the extras (single room, private lessons) – in euro, dollar or yuan (the
- * switch beside the heading). There is nothing to choose but how long you stay. Content: src/content/training/;
- * prices: src/config/booking.ts.
+ * neigong – their inner, spiritual side – in the next, then a day at the school, Monday to Friday: a dial of the
+ * day and its times (DayDial.astro), with the school's notes on the classes. Content: src/content/training/; the
+ * day: src/data/schedule.ts. The lengths of stay and their prices are on /apply.
  */
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import CurrencySwitch from '../../components/CurrencySwitch.astro';
-import Money from '../../components/Money.astro';
-import { stays, perWeek, registration, singleRoomPerMonth, privateLessonPerHour, PRICES_CONFIRMED } from '../../config/booking';
-import { fill, getLangStaticPaths, lengthLabel, splitId, useT, type Lang } from '../../i18n/utils';
+import DayDial from '../../components/DayDial.astro';
+import { getLangStaticPaths, splitId, useT, type Lang } from '../../i18n/utils';
 
 export const getStaticPaths = getLangStaticPaths;
 
@@ -91,55 +88,17 @@ const inner = parts.filter((p) => p.data.part === 'neigong');
     ))
   }
 
-  <section id="prices" class="col card" aria-labelledby="prices-title">
-    <div class="prices-head">
-      <h2 id="prices-title">{t.training.durationsTitle}</h2>
-      <CurrencySwitch lang={lang} />
-    </div>
-    <table class="rows">
-      <thead class="sr-only">
-        <tr>
-          <th scope="col">{t.training.duration}</th>
-          <th scope="col">{t.training.price}</th>
-          <th scope="col">{t.training.perWeekTitle}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          stays.map((s) => {
-            const week = perWeek(s);
-            return (
-              <tr>
-                <th scope="row">
-                  <span class="stay">
-                    <span class="len">{lengthLabel(lang, s.length)}</span>
-                    {s.days && <span class="soft detail">{fill(t.common.days, { n: s.days })}</span>}
-                  </span>
-                </th>
-                <td class="num end">{s.price ? <Money value={s.price} lang={lang} /> : t.training.pricePh}</td>
-                <td class="num end soft week">{week && <Money value={week} lang={lang} text={t.training.perWeek} />}</td>
-              </tr>
-            );
-          })
-        }
-      </tbody>
-    </table>
-    <p class="soft small note">{t.training.currency}</p>
-    {!PRICES_CONFIRMED && <p class="soft small note">{t.common.draftNotice}</p>}
+  <section id="schedule" class="col card" aria-labelledby="schedule-title">
+    <h2 id="schedule-title" class="title">
+      <span>{t.training.scheduleTitle}</span>
+      <span class="soft when">{t.training.scheduleDays}</span>
+    </h2>
+    <DayDial lang={lang} />
+    <p class="soft small note">{t.training.scheduleWeekend}</p>
 
-    <h3>{t.training.includedTitle}</h3>
-    <ul class="list">
-      {t.training.included.map((item) => <li>{item}</li>)}
-    </ul>
-
-    <h3>{t.training.registrationTitle}</h3>
-    <p><Money value={registration.price} lang={lang} text={t.training.registrationText} /></p>
-
-    <h3>{t.training.extrasTitle}</h3>
-    <ul class="list">
-      <li><Money value={singleRoomPerMonth} lang={lang} text={t.training.singleRoom} /></li>
-      <li><Money value={privateLessonPerHour} lang={lang} text={t.training.privateLessons} /></li>
-    </ul>
+    <h3>{t.training.classesTitle}</h3>
+    <p>{t.training.classesText}</p>
+    <p>{t.training.classesCustom}</p>
   </section>
 </Base>
 
@@ -188,48 +147,26 @@ const inner = parts.filter((p) => p.data.part === 'neigong');
     margin-top: 1.25rem;
   }
 
-  /* the prices: heading and currency switch on one line (wrapping on narrow phones); the length (and its days)
-     on the left, the total and what a week costs on the right */
-  .prices-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1rem;
-  }
-  table {
-    margin-top: 1.25rem;
-  }
-  /* the price of a week, after the price: smaller, set a little apart */
-  .rows .week {
-    width: 1%;
-    padding-left: 1.25rem;
-    font-size: 0.875rem;
-  }
-  /* on narrow phones the days go under the length – each stays whole ("2 weeks", "14 days") */
-  .rows tbody th {
-    padding-right: 1rem;
-  }
-  .stay {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 0.6rem;
-  }
-  .len,
-  .detail {
-    white-space: nowrap;
-  }
-  .detail {
-    font-size: 0.875rem;
+  /* the day */
+  h2 .when {
+    font-size: 1rem;
   }
   .note {
-    margin-top: 0.75rem;
+    margin-top: 1.25rem;
+    text-align: center;
   }
-  #prices h3 {
+  @media (min-width: 40rem) {
+    .note {
+      text-align: left;
+    }
+  }
+  #schedule h3 {
     margin-top: 2rem;
   }
-  #prices h3 + * {
+  #schedule h3 + * {
     margin-top: 0.6rem;
+  }
+  #schedule p + p {
+    margin-top: 0.75em;
   }
 </style>

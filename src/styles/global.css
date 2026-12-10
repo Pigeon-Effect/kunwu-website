@@ -319,19 +319,6 @@
 }
 
 /* ------------------------------------------------------------------
-   One screen (Base `fit`, the home page): the main area takes the height between bar and footer, its last
-   element (the photographs) the rest of it.
-   ------------------------------------------------------------------ */
-body.fit main {
-  display: flex;
-  flex-direction: column;
-}
-body.fit .foot {
-  margin-top: var(--gap);
-  padding-block: 1rem 1.25rem;
-}
-
-/* ------------------------------------------------------------------
    Prices in three currencies (Money.astro): one is shown – the page's default, or the one picked in the
    CurrencySwitch on the page. CSS only; without :has() the switch is hidden and the default stays.
    ------------------------------------------------------------------ */

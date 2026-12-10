@@ -44,12 +44,12 @@
       "description": "师傅们和学员练功的照片，以及位于菏泽的学校。"
     },
     "training": {
-      "title": "课程与价格 – 坤武功夫",
-      "description": "一个课程：少林功夫、太极拳、综合格斗与咏春拳，以及功夫的内在一面——内功。学习时长与价格；每次学习均包含住宿与餐食。"
+      "title": "课程 – 坤武功夫",
+      "description": "一个课程：少林功夫、太极拳、综合格斗与咏春拳，以及功夫的内在一面——内功；还有学校的一天，从晨起太极到晚间课程。"
     },
     "apply": {
       "title": "报名 – 坤武功夫",
-      "description": "报名表与健康证明表——可在线填写并下载 PDF——以及付款。"
+      "description": "学习时长与价格、报名表与健康证明表——可在线填写并下载 PDF——以及付款。"
     },
     "contact": {
       "title": "联系方式与地址 – 坤武功夫",
@@ -78,9 +78,11 @@
   },
   "gallery": {
     "title": "相册",
-    "lede": "师傅们练功的身影、学员，和学校的样子。",
+    "lede": "师傅们练功的身影、课堂与对练、相聚的时光，以及学校的样子。",
     "practiceTitle": "习武",
-    "studentsTitle": "学员",
+    "classTitle": "课堂",
+    "drillsTitle": "对练",
+    "togetherTitle": "相聚",
     "schoolTitle": "校园",
     "viewerLabel": "照片",
     "close": "关闭",
@@ -90,13 +92,25 @@
     "videosLede": "训练片段。更多视频请看我们的频道。"
   },
   "training": {
-    "title": "课程与价格",
+    "title": "课程",
     "lede": "一个课程，人人相同：四门功夫，以及功夫内在的、精神的一面——内功。你只需选择学习多长时间。每次学习均包含训练、住宿与餐食。",
     "kungfuTitle": "功夫",
     "kungfuLede": "四门功夫，以少林功夫为根本。",
+    "scheduleTitle": "作息课表",
+    "scheduleDays": "周一至周五",
+    "dialTop": "每日课程",
+    "dialBig": "{n} 小时",
+    "dialBottom": "",
+    "classHours": "每日课程 {n} 小时。",
+    "scheduleWeekend": "周六、周日为休息日。",
+    "classesTitle": "课程说明",
+    "classesText": "除清晨太极训练外，功夫课程包含少林功夫、咏春、散打、硬气功、健身气功、八段锦、易筋经、五禽戏、禅修、兵器、象形拳、擒拿、梅花拳、力量训练及各类中国传统功夫修习。",
+    "classesCustom": "除统一大课之外，我们也会根据每个人不同的身体状况进行专属定制训练内容。"
+  },
+  "prices": {
+    "aboutTitle": "费用说明",
     "durationsTitle": "学习时长与价格",
     "perWeek": "每周 {price}",
-    "perWeekTitle": "每周价格",
     "currency": "各币种均为固定价格，不按当日汇率换算。",
     "currencyLabel": "币种",
     "currencyNames": { "EUR": "欧元", "USD": "美元", "CNY": "人民币" },
@@ -110,6 +124,11 @@
     "duration": "时长",
     "price": "价格",
     "pricePh": "[PLACEHOLDER: 价格]"
+  },
+  "home": {
+    "aboutLabel": "学校简介",
+    "stepsLabel": "入门七步",
+    "tip": "叮咛"
   },
   "apply": {
     "title": "报名",

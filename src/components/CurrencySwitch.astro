@@ -18,11 +18,11 @@ const sign = { EUR: '€', USD: '$', CNY: '¥' } as const;
 ---
 
 <fieldset class="currency-switch">
-  <legend class="sr-only">{t.training.currencyLabel}</legend>
+  <legend class="sr-only">{t.prices.currencyLabel}</legend>
   {
     currencies.map((c) => (
       <label>
-        <input type="radio" name="currency" value={c} checked={c === defaultCurrency[lang]} aria-label={t.training.currencyNames[c]} />
+        <input type="radio" name="currency" value={c} checked={c === defaultCurrency[lang]} aria-label={t.prices.currencyNames[c]} />
         <span aria-hidden="true">{sign[c]}</span>
       </label>
     ))

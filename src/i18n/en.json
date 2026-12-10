@@ -44,12 +44,12 @@
       "description": "Photos of the masters and students in training, and of the school in Heze."
     },
     "training": {
-      "title": "Training and prices – Kunwu Kung Fu",
-      "description": "One program: Shaolin kung fu, Tai Chi, MMA and Wing Chun, and neigong, their inner side. Lengths of stay and prices; every stay includes accommodation and meals."
+      "title": "Training – Kunwu Kung Fu",
+      "description": "One program: Shaolin kung fu, Tai Chi, MMA and Wing Chun, and neigong, their inner side – and a day at the school, from Tai Chi at first light to the evening class."
     },
     "apply": {
       "title": "Apply – Kunwu Kung Fu",
-      "description": "The application form and the medical confirmation form – fill them in online and download them as PDF – and payment."
+      "description": "Lengths of stay and prices, the application form and the medical confirmation form – fill them in online and download them as PDF – and payment."
     },
     "contact": {
       "title": "Contact and address – Kunwu Kung Fu",
@@ -78,9 +78,11 @@
   },
   "gallery": {
     "title": "Gallery",
-    "lede": "The masters at practice, students, and the school.",
+    "lede": "The masters at practice, in class and in partner drills, days together, and the school.",
     "practiceTitle": "Practice",
-    "studentsTitle": "Students",
+    "classTitle": "In class",
+    "drillsTitle": "Partner drills",
+    "togetherTitle": "Together",
     "schoolTitle": "The school",
     "viewerLabel": "Photo",
     "close": "Close",
@@ -90,13 +92,25 @@
     "videosLede": "Short clips from training. Longer videos on our channel."
   },
   "training": {
-    "title": "Training and prices",
+    "title": "Training",
     "lede": "One program for everyone: four branches of kung fu, and neigong, their inner, spiritual side. You choose only how long you stay. Every stay includes training, accommodation and meals.",
     "kungfuTitle": "Kung fu",
     "kungfuLede": "Four branches, with Shaolin kung fu at the core.",
+    "scheduleTitle": "Daily schedule",
+    "scheduleDays": "Monday to Friday",
+    "dialTop": "",
+    "dialBig": "{n} hours",
+    "dialBottom": "of classes a day",
+    "classHours": "{n} hours of classes a day.",
+    "scheduleWeekend": "Saturdays and Sundays are rest days.",
+    "classesTitle": "The classes",
+    "classesText": "Apart from Tai Chi in the early morning, the kung fu classes cover Shaolin kung fu, Wing Chun, Sanda (Chinese kickboxing), hard qigong, health qigong, Baduanjin, Yijinjing, Wuqinxi (the Five Animals), Chan meditation, weapons, animal styles, Qinna (seizing and locking), Meihua Quan, strength training and much else of traditional Chinese kung fu.",
+    "classesCustom": "Besides the classes for everyone, we also tailor the training to each person’s physical condition."
+  },
+  "prices": {
+    "aboutTitle": "About the prices",
     "durationsTitle": "Lengths of stay and prices",
     "perWeek": "{price} a week",
-    "perWeekTitle": "Price per week",
     "currency": "Fixed prices in each currency, not converted at the day's rate.",
     "currencyLabel": "Currency",
     "currencyNames": { "EUR": "Euro", "USD": "US dollar", "CNY": "Chinese yuan" },
@@ -110,6 +124,11 @@
     "duration": "Duration",
     "price": "Price",
     "pricePh": "[PLACEHOLDER: price]"
+  },
+  "home": {
+    "aboutLabel": "About the school",
+    "stepsLabel": "Seven steps to Kunwu",
+    "tip": "A word of advice"
   },
   "apply": {
     "title": "Apply",

@@ -1,0 +1,279 @@
+---
+/**
+ * The day at the school as a dial of twenty-four hours, laid out like the sun's course: midnight at the bottom,
+ * morning on the left, noon at the top, evening on the right. The classes are ink arcs in the dial's groove, the
+ * midday rest and the night pale ones, the meals dots; in the middle, how many hours of classes a day.
+ * Beside it (below it on phones) the same day as a list – the times and what happens – which is also what screen
+ * readers get: the dial itself is decorative.
+ *
+ * Motion, CSS only: as the dial scrolls into view the day fills in, clockwise from waking (a scroll-driven
+ * animation of a mask). Without support for that, or with reduced motion, the dial is simply whole. Pointing at a
+ * time in the list brings out its mark on the dial, and pointing at a mark its time (`:has()`; the rules per item
+ * are written below, as CSS cannot compare two attributes).
+ * Data: src/data/schedule.ts.
+ */
+import { schedule, hours, classHours, type ScheduleKind } from '../data/schedule';
+import { fill, useT, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useT(lang);
+
+// geometry (viewBox 0 0 320 320): the groove's centre line, its width
+const C = 160;
+const R = 124;
+const W = 20;
+/** a point on a circle of radius r at hour h (0 = bottom, 6 = left, 12 = top, 18 = right) */
+const at = (h: number, r: number) => {
+  const a = (h / 24) * 2 * Math.PI;
+  return [C - r * Math.sin(a), C + r * Math.cos(a)] as const;
+};
+const f = (n: number) => n.toFixed(2);
+/** an arc along the groove from hour a to hour b, clockwise; `inset` leaves a hair of space at both ends */
+const arc = (a: number, b: number, inset = 0.07) => {
+  const from = a + inset;
+  const to = b - inset;
+  const span = (to - from + 24) % 24;
+  const [x1, y1] = at(from, R);
+  const [x2, y2] = at(to, R);
+  return `M${f(x1)} ${f(y1)}A${R} ${R} 0 ${span > 12 ? 1 : 0} 1 ${f(x2)} ${f(y2)}`;
+};
+
+// every mark on the dial knows the items of the list it stands for (`data-i`; the night: waking and lights out)
+const items = schedule.map((s, i) => ({ ...s, i }));
+const wake = items.find((s) => s.kind === 'wake')!;
+const sleep = items.find((s) => s.kind === 'sleep')!;
+const arcs: { d: string; kind: ScheduleKind; i: string }[] = [
+  // the night: from lights out round to waking
+  { d: arc(hours(sleep.from), hours(wake.from) + 24), kind: 'rest', i: `${wake.i} ${sleep.i}` },
+  ...items
+    .filter((s) => s.to && (s.kind === 'class' || s.kind === 'rest'))
+    .map((s) => ({ d: arc(hours(s.from), hours(s.to!)), kind: s.kind, i: String(s.i) })),
+];
+const meals = items.filter((s) => s.kind === 'meal').map((s) => ({ at: at(hours(s.from), R), i: String(s.i) }));
+// pointing at a time brings out its mark, and the other way round – unscoped, so the rule for one item outweighs
+// the rule for all
+const linking =
+  '.day:has(.times li:hover) .mark,.day:has(.mark:hover) .times li{opacity:.22}' +
+  items
+    .map(
+      ({ i }) =>
+        `.day:has(.times li[data-i="${i}"]:hover) .mark[data-i~="${i}"],` +
+        `.day:has(.mark[data-i~="${i}"]:hover) .times li[data-i="${i}"]{opacity:1}`,
+    )
+    .join('');
+
+// the hours: a fine tick for each, a longer one with its number every six
+const ticks = Array.from({ length: 24 }, (_, h) => {
+  const major = h % 6 === 0;
+  const [x1, y1] = at(h, R - W / 2 - 4);
+  const [x2, y2] = at(h, R - W / 2 - (major ? 11 : 7));
+  return { x1, y1, x2, y2, major };
+});
+const numbers = [0, 6, 12, 18].map((h) => {
+  const [x, y] = at(h, R - W / 2 - 22);
+  return { h, x, y };
+});
+
+// the day fills in from waking: the mask's circle starts at 3 o'clock (hour 18) and runs clockwise
+const startTurn = ((hours(wake.from) - 18) / 24) * 360;
+
+const n = Number.isInteger(classHours) ? String(classHours) : classHours.toFixed(1);
+const big = fill(t.training.dialBig, { n });
+const span = (s: (typeof schedule)[number]) => (s.to ? `${s.from}–${s.to}` : s.from);
+---
+
+<div class="day">
+  <svg class="dial" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+    <defs>
+      <mask id="day-fill" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="320">
+        <circle class="sweep" cx={C} cy={C} r="80" pathLength="1" transform={`rotate(${f(startTurn)} ${C} ${C})`} />
+      </mask>
+    </defs>
+    <circle class="groove" cx={C} cy={C} r={R} />
+    {ticks.map((k) => <line class:list={['tick', { major: k.major }]} x1={f(k.x1)} y1={f(k.y1)} x2={f(k.x2)} y2={f(k.y2)} />)}
+    {
+      numbers.map((k) => (
+        <text class="hour" x={f(k.x)} y={f(k.y)}>
+          {k.h}
+        </text>
+      ))
+    }
+    <g mask="url(#day-fill)">
+      {arcs.map((a) => <path class:list={['mark', 'arc', a.kind]} data-i={a.i} d={a.d} />)}
+      {meals.map(({ at: [x, y], i }) => <circle class="mark meal" data-i={i} cx={f(x)} cy={f(y)} r="4" />)}
+    </g>
+    {t.training.dialTop && <text class="small-line" x={C} y={C - 26}>{t.training.dialTop}</text>}
+    <text class="big-line" x={C} y={C + 6}>{big}</text>
+    {t.training.dialBottom && <text class="small-line" x={C} y={C + 34}>{t.training.dialBottom}</text>}
+  </svg>
+
+  <ol class="times" aria-label={t.training.scheduleTitle}>
+    {
+      items.map((s) => (
+        <li class:list={{ soft: s.kind !== 'class' }} data-i={s.i}>
+          <span class:list={['key', s.kind]} aria-hidden="true" />
+          <time>{span(s)}</time>
+          <span>{s.what[lang]}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="sr-only">{fill(t.training.classHours, { n })}</p>
+</div>
+<style is:inline set:html={linking} />
+
+<style>
+  /* the dial beside the list on wider screens; on phones the dial above, the list below */
+  .day {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: center;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 40rem) {
+    .day {
+      grid-template-columns: 17rem minmax(0, 1fr);
+      align-items: center;
+      gap: 2.5rem;
+      justify-items: stretch;
+    }
+  }
+
+  .dial {
+    display: block;
+    width: min(100%, 17rem);
+    height: auto;
+    overflow: visible;
+  }
+  .groove {
+    fill: none;
+    stroke: var(--color-track);
+    stroke-width: 20;
+  }
+  .tick {
+    stroke: var(--color-line);
+    stroke-width: 1;
+  }
+  .tick.major {
+    stroke: rgb(28 27 25 / 0.3);
+  }
+  .hour {
+    font-size: 12px;
+    fill: var(--color-ink-soft);
+    text-anchor: middle;
+    dominant-baseline: central;
+    letter-spacing: 0;
+  }
+  .arc {
+    fill: none;
+    stroke-width: 20;
+    stroke-linecap: butt;
+  }
+  .arc.class {
+    stroke: var(--color-ink);
+  }
+  .arc.rest {
+    stroke: rgb(28 27 25 / 0.17);
+  }
+  .meal {
+    fill: var(--color-ink-soft);
+  }
+  .big-line {
+    font-size: 36px;
+    fill: var(--color-ink);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .small-line {
+    font-size: 15px;
+    fill: var(--color-ink-soft);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  /* the mask: a disc drawn as one wide stroke – whole, or (scrolling) growing clockwise from waking */
+  .sweep {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 160;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .day {
+        view-timeline: --day block;
+      }
+      .sweep {
+        animation: day-fill linear both;
+        animation-timeline: --day;
+        animation-range: entry 30% cover 55%;
+      }
+    }
+  }
+  @keyframes day-fill {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* pointing at a time or a mark: the others step back */
+  .mark,
+  .times li {
+    transition: opacity 0.2s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mark,
+    .times li {
+      transition: none;
+    }
+  }
+
+  /* the list: a key like the dial's marks, the time, what happens; classes in ink, the rest softer */
+  .times {
+    width: 100%;
+    max-width: 22rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .times li {
+    display: grid;
+    grid-template-columns: 1.1rem 6.6rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.6rem;
+    padding: 0.18rem 0;
+  }
+  .times time {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .key {
+    justify-self: center;
+    width: 1.1rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: rgb(28 27 25 / 0.17);
+  }
+  .key.class {
+    background: var(--color-ink);
+  }
+  .key.meal {
+    width: 0.45rem;
+    background: var(--color-ink-soft);
+  }
+  .key.wake,
+  .key.sleep {
+    width: 0.12rem;
+    height: 0.9rem;
+    border-radius: 0;
+    background: rgb(28 27 25 / 0.35);
+  }
+</style>

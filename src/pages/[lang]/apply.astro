@@ -2,8 +2,9 @@
 /**
  * /apply – three steps: the application form, the medical confirmation (both to fill in here and download as
  * PDF, or blank), then sending them and paying: the registration fee, and the stay – one program, so one row per
- * length of stay, in euro, dollar or yuan (the switch beside the table). Prices and Stripe Payment Links:
- * src/config/booking.ts.
+ * length of stay (its days and what a week of it costs, the price, the Payment Link), in euro, dollar or yuan (the
+ * switch beside the table). The only place on the site with the prices: after the steps, what every stay includes,
+ * the registration fee and the extras. Prices and Stripe Payment Links: src/config/booking.ts.
  */
 import Base from '../../layouts/Base.astro';
 import FormFill from '../../components/FormFill.astro';
@@ -11,7 +12,16 @@ import CurrencySwitch from '../../components/CurrencySwitch.astro';
 import Money from '../../components/Money.astro';
 import { formById } from '../../data/forms';
 import { contact } from '../../config/site';
-import { stays, perWeek, registration, isLiveLink, PAYMENT_METHODS_CONFIRMED, PRICES_CONFIRMED } from '../../config/booking';
+import {
+  stays,
+  perWeek,
+  registration,
+  singleRoomPerMonth,
+  privateLessonPerHour,
+  isLiveLink,
+  PAYMENT_METHODS_CONFIRMED,
+  PRICES_CONFIRMED,
+} from '../../config/booking';
 import { fill, getLangStaticPaths, lengthLabel, useT, type Lang } from '../../i18n/utils';
 
 export const getStaticPaths = getLangStaticPaths;
@@ -83,14 +93,14 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     <table class="rows pay">
       <thead class="sr-only">
         <tr>
-          <th scope="col">{t.training.duration}</th>
-          <th scope="col">{t.training.price}</th>
+          <th scope="col">{t.prices.duration}</th>
+          <th scope="col">{t.prices.price}</th>
           <th scope="col">{t.apply.pay}</th>
         </tr>
       </thead>
       <tbody>
         <tr id="registration">
-          <th scope="row">{t.training.registrationTitle}</th>
+          <th scope="row">{t.prices.registrationTitle}</th>
           <td class="num"><Money value={registration.price} lang={lang} /></td>
           <td class="end">
             {
@@ -98,7 +108,7 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
                 <a
                   href={registration.paymentLink}
                   rel="noopener"
-                  aria-label={fill(t.apply.payLabel, { item: t.training.registrationTitle })}
+                  aria-label={fill(t.apply.payLabel, { item: t.prices.registrationTitle })}
                 >
                   {t.apply.pay} →
                 </a>
@@ -116,15 +126,19 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
             const week = perWeek(s);
             return (
               <tr id={s.id}>
-                <th scope="row">{duration}</th>
-                <td class="num">
-                  {s.price ? <Money value={s.price} lang={lang} /> : t.training.pricePh}
-                  {week && (
-                    <span class="soft week">
-                      <Money value={week} lang={lang} text={t.training.perWeek} />
-                    </span>
-                  )}
-                </td>
+                <th scope="row">
+                  <span class="stay">
+                    <span class="len">{duration}</span>
+                    {(s.days || week) && (
+                      <span class="soft week">
+                        {s.days && fill(t.common.days, { n: s.days })}
+                        {s.days && week && <span aria-hidden="true"> · </span>}
+                        {week && <Money value={week} lang={lang} text={t.prices.perWeek} />}
+                      </span>
+                    )}
+                  </span>
+                </th>
+                <td class="num">{s.price ? <Money value={s.price} lang={lang} /> : t.prices.pricePh}</td>
                 <td class="end">
                   {isLiveLink(s.paymentLink) ? (
                     <a href={s.paymentLink} rel="noopener" aria-label={fill(t.apply.payLabel, { item: duration })}>
@@ -140,13 +154,31 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
         }
       </tbody>
     </table>
-    <p class="soft small note">{t.training.currency}</p>
+    <p class="soft small note">{t.prices.currency}</p>
     {!PRICES_CONFIRMED && <p class="soft small note">{t.common.draftNotice}</p>}
 
     <ul class="list soft small notes">
       <li>{t.apply.secureNote}</li>
       {!PAYMENT_METHODS_CONFIRMED && <li>{t.apply.methodsNote}</li>}
       <li>{t.apply.policyNote}</li>
+    </ul>
+  </section>
+
+  <section id="prices" class="col card" aria-labelledby="prices-title">
+    <h2 id="prices-title">{t.prices.aboutTitle}</h2>
+
+    <h3>{t.prices.includedTitle}</h3>
+    <ul class="list">
+      {t.prices.included.map((item) => <li>{item}</li>)}
+    </ul>
+
+    <h3>{t.prices.registrationTitle}</h3>
+    <p><Money value={registration.price} lang={lang} text={t.prices.registrationText} /></p>
+
+    <h3>{t.prices.extrasTitle}</h3>
+    <ul class="list">
+      <li><Money value={singleRoomPerMonth} lang={lang} text={t.prices.singleRoom} /></li>
+      <li><Money value={privateLessonPerHour} lang={lang} text={t.prices.privateLessons} /></li>
     </ul>
   </section>
 </Base>
@@ -206,16 +238,31 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     padding-right: 1rem;
     white-space: normal;
   }
-  /* what a week costs, under the price */
-  .pay .week {
-    display: block;
-    font-size: 0.8125rem;
+  /* what a week costs, after the length – under it on narrow phones – so the price keeps its own column */
+  .stay {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6rem;
+  }
+  .len,
+  .week {
     white-space: nowrap;
+  }
+  .week {
+    font-size: 0.8125rem;
   }
   .note {
     margin-top: 0.5rem;
   }
   .notes {
     margin-top: 2.25rem;
+  }
+  #prices h3 {
+    margin-top: 1.5rem;
+    font-size: 1.1875rem;
+  }
+  #prices h3 + * {
+    margin-top: 0.5rem;
   }
 </style>

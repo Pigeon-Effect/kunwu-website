@@ -7,7 +7,9 @@ import { join, extname } from 'node:path';
 import { existsSync } from 'node:fs';
 
 const DIST = new URL('../dist/', import.meta.url);
-const FORBIDDEN = /google|gstatic|googleapis|doubleclick\.net|youtube\.com\/embed|ytimg|jsdelivr|unpkg|cdnjs|cloudflare|fontawesome|typekit/i;
+// Google by its host names (google.com, google-analytics.com, googletagmanager.com, googleapis.com …): the word
+// itself may stand in the text ("for Google, Instagram and WhatsApp" on the home page)
+const FORBIDDEN = /google[\w-]*\.[a-z]|gstatic|googleapis|doubleclick\.net|youtube\.com\/embed|ytimg|jsdelivr|unpkg|cdnjs|cloudflare|fontawesome|typekit/i;
 
 /** Attributes that make the browser fetch something */
 const FETCHING = [
