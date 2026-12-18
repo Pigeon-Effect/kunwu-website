@@ -92,6 +92,14 @@ import grpProcession from '../assets/photos/gallery/others/Weixin Image_20261206
 import grpMistCourtyard from '../assets/photos/gallery/others/Weixin Image_20261206045632_2404_4.jpg';
 import grpRainSteps from '../assets/photos/gallery/others/Weixin Image_20261206045633_2406_4.jpg';
 import grpSpearDoors from '../assets/photos/gallery/others/Weixin Image_20261206045634_2407_4.jpg';
+// Dec 18, 2026 (WeChat copies), file names as received.
+import grpCypressCrouch from '../assets/photos/gallery/others/Weixin Image_20261218051534_2487_4.jpg';
+import grpRedJacketDoors from '../assets/photos/gallery/others/Weixin Image_20261218051536_2488_4.jpg';
+import grpRedJacketHall from '../assets/photos/gallery/others/Weixin Image_20261218051538_2489_4.jpg';
+import grpBlackRobeTemple from '../assets/photos/gallery/others/Weixin Image_20261218051539_2490_4.jpg';
+import grpCypressKnee from '../assets/photos/gallery/others/Weixin Image_20261218051541_2491_4.jpg';
+import grpVisitorsHall from '../assets/photos/gallery/others/Weixin Image_20261218051542_2492_4.jpg';
+import grpWuDoor from '../assets/photos/gallery/others/Weixin Image_20261218051543_2493_4.jpg';
 // side-kick.jpg = Shi Yantao's portrait (the school's choice, Nov 2026); original in master/originals/.
 import yantaoSideKick from '../assets/photos/master/side-kick.jpg';
 // Shi Yanpeng (entry hidden, see src/data/masters.ts): early-years.jpg = scan with the white scanner edge trimmed.
@@ -743,6 +751,69 @@ export const photos = {
       en: 'An early photograph of Shi Yanpeng in a saffron robe and prayer beads, balancing on one leg on a rock with his arms spread wide, wooded hills behind him.',
       zh: '释延朋早年留影：身着黄色僧袍、佩戴念珠，单腿立于山石之上，双臂展开，身后是青山。',
     },
+    todoReplace: false,
+  },
+  grpCypressCrouch: {
+    src: grpCypressCrouch,
+    alt: {
+      en: 'A young man in a long black robe with prayer beads crouches low among cypress trees, one hand raised before his face, the other held low, looking to the side.',
+      zh: '一位身穿黑色长袍、佩戴念珠的年轻人在柏树间压低身形，一手立掌于面前，一手置于身下，目视一侧。',
+    },
+    position: '75% 50%',
+    todoReplace: false,
+  },
+  grpRedJacketDoors: {
+    src: grpRedJacketDoors,
+    alt: {
+      en: 'A young man in a red padded jacket and grey scarf stands with his palms together before a row of red wooden lattice doors.',
+      zh: '一位身穿红色棉袄、围着灰色围巾的年轻人站在一排红色木格门前，双手合十。',
+    },
+    position: '21% 50%',
+    todoReplace: false,
+  },
+  grpRedJacketHall: {
+    src: grpRedJacketHall,
+    alt: {
+      en: 'Before the open doors of a temple hall with a golden statue inside, a young man in a red padded jacket sinks into a low stance, one arm raised high, the other reaching out.',
+      zh: '在一座殿门敞开、内有金色塑像的殿堂前，一位身穿红色棉袄的年轻人压低身形，一臂高举，一臂前伸。',
+    },
+    position: '58% 50%',
+    todoReplace: false,
+  },
+  grpBlackRobeTemple: {
+    src: grpBlackRobeTemple,
+    alt: {
+      en: 'Close up: a young man in a black robe with prayer beads holds a stance with one arm raised high and the other stretched out, before a great red hall and a bronze incense burner.',
+      zh: '近景：一位身穿黑色长袍、佩戴念珠的年轻人一臂高举、一臂平伸定势，身后是红色大殿和青铜香炉。',
+    },
+    position: '45% 50%',
+    todoReplace: false,
+  },
+  grpCypressKnee: {
+    src: grpCypressKnee,
+    alt: {
+      en: 'A young man in a black robe with prayer beads stands on one leg among cypress trees, the other knee drawn up, both arms bent at shoulder height.',
+      zh: '一位身穿黑色长袍、佩戴念珠的年轻人在柏树间单腿独立，另一膝提起，两臂屈于肩高。',
+    },
+    position: '57% 50%',
+    todoReplace: false,
+  },
+  grpVisitorsHall: {
+    src: grpVisitorsHall,
+    alt: {
+      en: 'Nine people stand in a row in a hall with red wooden shelves of vases and carvings: in the middle a man with a shaved head in black, around him visitors in T-shirts and shorts.',
+      zh: '九个人在一间摆满花瓶与雕刻的红木博古架前站成一排：中间是一位身穿黑衣的光头男子，周围是穿T恤和短裤的访客。',
+    },
+    position: '48% 50%',
+    todoReplace: false,
+  },
+  grpWuDoor: {
+    src: grpWuDoor,
+    alt: {
+      en: 'Two men stand side by side before a white building with a grey tiled roof and red lanterns; above the door the character 武 in gold on red, beside it a plum-blossom taiji sign and a China Intangible Cultural Heritage sign.',
+      zh: '两位男子并肩站在一座灰瓦白墙、挂着红灯笼的建筑前；门上是红底金字的“武”，两旁是梅花太极标志和“中国非物质文化遗产”标志。',
+    },
+    position: '50% 62%',
     todoReplace: false,
   },
 } satisfies Record<string, SitePhoto>;

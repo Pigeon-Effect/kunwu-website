@@ -3,7 +3,7 @@
  * the photos show (Dec 2026):
  *   practice  – a master alone, at practice
  *   class     – the masters with their students in training: leading a form, correcting a stance, a hand on the arm
- *   drills    – six partner drills, close up (one series: square, the same black T-shirts)
+ *   (drills   – the six partner drills in black T-shirts, students' photos; taken off the site 2026-12-18)
  *   together  – group photos and moments off the training floor
  *   school    – the place
  * Each group holds a multiple of six photos, so the rows close (three to a row on wide screens, two on phones).
@@ -21,34 +21,28 @@ export interface GalleryGroup {
 export const gallery: GalleryGroup[] = [
   {
     key: 'practice',
-    // Shi Yanpeng, then Shi Yansong and Shi Yantao. Not shown, as near-copies of their neighbours: ypHillSun2
-    // (≈ ypHillSun1), ypStepsKnee2 (≈ ypStepsKnee1); to make room for the three hall photos (Dec 2026): ypHillBow3
-    // (a third bow stance on the hill), ypHillSitting (≈ ypHillSunSitting), ypStepsTilted (tilted view); and for the
-    // spear and the studio portrait (Dec 2026): ypHillSun1 and ypHilltopArms (two more small figures on the hilltop)
+    // Shi Yanpeng (eight), Shi Yansong and Shi Yantao, and the young man of the Dec 18 photos. Cut on 2026-12-18 (too
+    // many of one master): ypRedDoorsHigh, ypBambooStep, ypStepsWings, ypHilltopPalms, ypHillSunSitting, ypRedDoorsLow,
+    // ypHallPunch, ypRedWallFist, ypStepsKnee1, ypHillBow2, grpStudioGuard. Earlier: ypHillSun1/2, ypStepsKnee2,
+    // ypHillBow3, ypHillSitting, ypStepsTilted, ypHilltopArms
     photos: [
       'ypMeditation',
-      'ypTempleWall',
-      'ypBlueDoors',
-      'ypRedDoorsHigh',
-      'ypHillBow1',
-      'ypBambooStep',
-      'ypTerraceCrane',
-      'ypStepsWings',
-      'ypHilltopPalms',
-      'ypHillSunSitting',
-      'ypRedDoorsLow',
-      'ypBambooStance',
-      'ypHallPunch',
-      'grpSpearDoors',
-      'ypRedWallFist',
-      'ypStepsKnee1',
-      'ypHallStance',
-      'ypHillBow2',
-      'grpStudioGuard',
+      'grpRedJacketDoors',
       'yansongSwordBamboo',
+      'ypTempleWall',
+      'grpBlackRobeTemple',
       'yantaoGuandaoTemple',
+      'ypHillBow1',
+      'grpRedJacketHall',
       'yansongBlueRobe',
+      'ypBlueDoors',
+      'grpCypressKnee',
       'yansongGuandaoHall',
+      'ypBambooStance',
+      'ypHallStance',
+      'grpCypressCrouch',
+      'grpSpearDoors',
+      'ypTerraceCrane',
       'yantaoSideKick',
     ],
   },
@@ -76,25 +70,22 @@ export const gallery: GalleryGroup[] = [
     ],
   },
   {
-    key: 'drills',
-    photos: ['stShavedHead', 'stTattooArm', 'stArmRaised', 'stGlasses', 'stGuard', 'stTemple'],
-  },
-  {
     key: 'together',
     // not shown: grpRedFans (an AI-restored copy with the "QQ+AI修复" mark, and two people across the whole width,
-    // whom the 3 : 4 tile would cut apart)
+    // whom the 3 : 4 tile would cut apart); since 2026-12-18 also grpSelfie (students in black T-shirts) and
+    // grpGreyGownCollage, to keep the rows closed with the two new photos
     photos: [
       'grpStatueSteps',
-      'grpSelfie',
+      'grpVisitorsHall',
       'grpGrandHall',
       'grpWillowPalms',
       'grpMountainGroup',
       'grpProcession',
       'grpWelcomeHall',
+      'grpWuDoor',
       'grpCostumeHall',
       'grpPouringDrinks',
       'grpRainSteps',
-      'grpGreyGownCollage',
       'grpYellowWall',
     ],
   },
