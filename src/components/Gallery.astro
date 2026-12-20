@@ -1,10 +1,14 @@
 ---
 /**
- * Photos in an even grid of rounded tiles (3 : 4 frames, two or three to a row), one card per group. Each one
+ * Photos in an even grid of rounded tiles, one card per group: upright photos in a cell of their own (3 : 4),
+ * horizontal ones across two cells (about 3 : 2) – four cells to a row on wider screens, two on phones, every row
+ * the same height. So that the rows close, each group's order keeps the upright photos in pairs between the
+ * horizontal ones and fills whole rows of four; the build stops when it does not (checkRows below). Each one
  * links to the whole picture; with JavaScript it opens in a quiet viewer on the paper instead – arrows to move
  * on, Escape to close.
  */
 import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Photo from './Photo.astro';
 import { photos, type SitePhoto } from '../data/photos';
 import type { GalleryGroup } from '../data/gallery';
@@ -25,19 +29,44 @@ const titles = {
   school: t.gallery.schoolTitle,
 };
 
+/** horizontal = wider than about 11 : 10 – the tile spans two cells */
+const isWide = (src: ImageMetadata) => src.width / src.height > 1.1;
+
+/** upright photos in pairs between the horizontal ones (phones: two to a row), whole rows of four (wider screens) */
+const checkRows = (key: string, ids: string[]) => {
+  let run = 0;
+  let cells = 0;
+  for (const id of [...ids, null]) {
+    const wide = id === null || isWide(photos[id as keyof typeof photos].src);
+    if (wide && run % 2) throw new Error(`gallery "${key}": an odd number of upright photos before ${id ?? 'the end'}`);
+    if (wide) run = 0;
+    else run++;
+    if (id !== null) cells += wide ? 2 : 1;
+  }
+  if (cells % 4) throw new Error(`gallery "${key}": ${cells} cells – the last row of four is not full`);
+};
+
 const shown = await Promise.all(
-  groups.map(async (group) => ({
-    ...group,
-    items: await Promise.all(
-      group.photos.map(async (id) => {
-        const p = photos[id];
-        const large = await getImage({ src: p.src, width: Math.min(1600, p.src.width), format: 'webp' });
-        return { id, p, large: large.src };
-      }),
-    ),
-  })),
+  groups.map(async (group) => {
+    checkRows(group.key, group.photos);
+    return {
+      ...group,
+      items: await Promise.all(
+        group.photos.map(async (id) => {
+          const p = photos[id];
+          const large = await getImage({ src: p.src, width: Math.min(1600, p.src.width), format: 'webp' });
+          return { id, p, wide: isWide(p.src), large: large.src };
+        }),
+      ),
+    };
+  }),
 );
-const thumbSizes = '(min-width: 40rem) calc((min(100vw - 3rem, 42rem) - 5rem) / 3), calc((100vw - 5rem) / 2)';
+// a cell: a quarter of the card's inner width on wider screens, half on phones; a horizontal tile is two
+const inner = 'min(100vw - 3rem, 42rem) - 4rem';
+const sizes = {
+  cell: `(min-width: 40rem) calc((${inner}) / 4), calc((100vw - 5rem) / 2)`,
+  wide: `(min-width: 40rem) calc((${inner}) / 2), calc(100vw - 4.5rem)`,
+};
 ---
 
 <div data-gallery>
@@ -46,16 +75,16 @@ const thumbSizes = '(min-width: 40rem) calc((min(100vw - 3rem, 42rem) - 5rem) / 
       <section class="col card group" aria-labelledby={`gallery-${group.key}`}>
         <h2 id={`gallery-${group.key}`}>{titles[group.key]}</h2>
         <ul class="grid" role="list">
-          {group.items.map(({ p, large }) => (
-            <li>
+          {group.items.map(({ p, wide, large }) => (
+            <li class:list={{ wide }}>
               <a href={large} class="tile">
                 <Photo
                   src={p.src}
                   alt={p.alt[lang]}
-                  ratio="3/4"
+                  ratio={wide ? '3/2' : '3/4'}
                   position={(p as SitePhoto).position}
-                  sizes={thumbSizes}
-                  widths={[200, 300, 400, 600]}
+                  sizes={wide ? sizes.wide : sizes.cell}
+                  widths={wide ? [400, 600, 800, 1200] : [200, 300, 400, 600]}
                 />
               </a>
             </li>
@@ -123,10 +152,13 @@ const thumbSizes = '(min-width: 40rem) calc((min(100vw - 3rem, 42rem) - 5rem) / 
 <style>
   .group {
     margin-top: var(--gap);
+    /* the grid's width, for the height of its rows */
+    container-type: inline-size;
   }
   .grid {
+    --cols: 2;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: 0.5rem;
     margin-top: 1rem;
     padding: 0;
@@ -134,7 +166,23 @@ const thumbSizes = '(min-width: 40rem) calc((min(100vw - 3rem, 42rem) - 5rem) / 
   }
   @media (min-width: 40rem) {
     .grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      --cols: 4;
+    }
+  }
+  .wide {
+    grid-column: span 2;
+  }
+  /* every row as high as an upright 3 : 4 cell, so a horizontal tile (two cells and the gap between them) lines
+     up with the upright ones beside it; without container units each tile keeps its own frame */
+  @supports (height: 1cqi) {
+    .grid {
+      grid-auto-rows: calc((100cqi - (var(--cols) - 1) * 0.5rem) / var(--cols) * 4 / 3);
+    }
+    .tile,
+    .tile :global(picture),
+    .tile :global(img) {
+      height: 100%;
+      width: 100%;
     }
   }
   .tile {

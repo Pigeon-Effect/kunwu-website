@@ -1,21 +1,16 @@
 /**
- * Booking configuration – the ONLY place where prices and Stripe Payment Links live.
+ * Booking configuration – the ONLY place where prices and the school's bank details live.
  *
  * There is one program – all the branches of kung fu, and neigong. What a visitor chooses is only how long they
- * stay, and so the price: one Stripe Payment Link per length of stay. The registration fee is paid separately.
+ * stay, and so the price. Paid on the site's word is only the registration fee of €200, by bank transfer to the
+ * school's account (`bank` below); the school then contacts the student, and the price of the stay is settled with
+ * the school afterwards (2026-12-20: no Stripe).
  *
- * Prices are fixed in three currencies (visitors switch between them on /training and /apply): euro first – the
+ * Prices are fixed in three currencies (visitors switch between them on /apply): euro first – the
  * longer the stay, the less a week costs, down to €1,200 a month for three months – and dollar and yuan set from it
  * at roughly $1.08 and ¥7.5 to the euro (Dec 2026), rounded. They are not converted at the day's rate: change all
  * three together. The single-room supplement and private lessons are the school's yuan prices, converted the same
  * way.
- *
- * How to go live with a payment:
- *   1. In Stripe: Product catalogue → create a product + price (with the same three amounts as currency options)
- *      → "Create payment link".
- *   2. Paste the link (https://buy.stripe.com/...) into `paymentLink` below.
- *
- * Links containing "PLACEHOLDER" are rendered as "not open yet" and are never clickable.
  */
 import type { Lang } from '../i18n/utils';
 
@@ -37,19 +32,32 @@ export interface Stay {
   days?: number;
   /** total price; null = not decided */
   price: Money | null;
-  /** Stripe Payment Link */
-  paymentLink: string;
+  /** the spring offer's price (springOffer below), while it runs */
+  offer?: Money;
 }
 
 // per week (perWeek below, shown beside each price): €450 · €400 · €367 · €327 · €303 · €280
+// spring offer, per week: €340 · €320 · €300 · €280 · €263 · €245 – lower for every length, and evenly the cheaper the
+// longer the stay (2026-12-20; the school's wish: about ¥2,500 for one week, as in its first list)
 export const stays: Stay[] = [
-  { id: 'stay-1w', length: { unit: 'week', count: 1 }, days: 7, price: { EUR: 450, USD: 500, CNY: 3400 }, paymentLink: 'https://buy.stripe.com/PLACEHOLDER-1w' },
-  { id: 'stay-2w', length: { unit: 'week', count: 2 }, days: 14, price: { EUR: 800, USD: 850, CNY: 6000 }, paymentLink: 'https://buy.stripe.com/PLACEHOLDER-2w' },
-  { id: 'stay-3w', length: { unit: 'week', count: 3 }, days: 21, price: { EUR: 1100, USD: 1200, CNY: 8300 }, paymentLink: 'https://buy.stripe.com/PLACEHOLDER-3w' },
-  { id: 'stay-1m', length: { unit: 'month', count: 1 }, days: 30, price: { EUR: 1400, USD: 1500, CNY: 10500 }, paymentLink: 'https://buy.stripe.com/PLACEHOLDER-1m' },
-  { id: 'stay-2m', length: { unit: 'month', count: 2 }, price: { EUR: 2600, USD: 2800, CNY: 19500 }, paymentLink: 'https://buy.stripe.com/PLACEHOLDER-2m' },
-  { id: 'stay-3m', length: { unit: 'month', count: 3 }, price: { EUR: 3600, USD: 3900, CNY: 27000 }, paymentLink: 'https://buy.stripe.com/PLACEHOLDER-3m' },
+  { id: 'stay-1w', length: { unit: 'week', count: 1 }, days: 7, price: { EUR: 450, USD: 500, CNY: 3400 }, offer: { EUR: 340, USD: 370, CNY: 2500 } },
+  { id: 'stay-2w', length: { unit: 'week', count: 2 }, days: 14, price: { EUR: 800, USD: 850, CNY: 6000 }, offer: { EUR: 640, USD: 690, CNY: 4800 } },
+  { id: 'stay-3w', length: { unit: 'week', count: 3 }, days: 21, price: { EUR: 1100, USD: 1200, CNY: 8300 }, offer: { EUR: 900, USD: 970, CNY: 6800 } },
+  { id: 'stay-1m', length: { unit: 'month', count: 1 }, days: 30, price: { EUR: 1400, USD: 1500, CNY: 10500 }, offer: { EUR: 1200, USD: 1300, CNY: 9000 } },
+  { id: 'stay-2m', length: { unit: 'month', count: 2 }, price: { EUR: 2600, USD: 2800, CNY: 19500 }, offer: { EUR: 2250, USD: 2450, CNY: 16800 } },
+  { id: 'stay-3m', length: { unit: 'month', count: 3 }, price: { EUR: 3600, USD: 3900, CNY: 27000 }, offer: { EUR: 3150, USD: 3400, CNY: 23600 } },
 ];
+
+/**
+ * The spring offer (the school, 2026-12-20): whoever registers before the end of 31 March 2027, China time, pays the
+ * `offer` prices of the stays. /apply shows it at the top and in the table (the usual price struck through) as long
+ * as the site is built before `until`; the deploy workflow rebuilds the site on 1 April, 00:05 China time, so it
+ * goes away by itself. A new offer: new `until`, new `offer` prices, new words in i18n (`offer`).
+ */
+export const springOffer = {
+  until: new Date('2027-03-31T23:59:59+08:00'),
+};
+export const offerRuns = (now: Date = new Date()): boolean => now < springOffer.until;
 
 /** false while lengths of stay and prices are drafts – the site then shows a placeholder notice */
 export const PRICES_CONFIRMED = true;
@@ -60,18 +68,21 @@ export const PRICES_CONFIRMED = true;
  */
 export const registration = {
   price: { EUR: 200, USD: 220, CNY: 1500 } satisfies Money,
-  paymentLink: 'https://buy.stripe.com/PLACEHOLDER-registration',
+};
+
+/** The school's account, for the registration fee only (the school, 2026-12-20). Shown on /apply as given. */
+export const bank = {
+  beneficiary: 'WU YANPENG',
+  account: '6217 8580 0016 5930 170',
+  bank: 'BANK OF CHINA HENAN BRANCH BANKING DEP.',
+  swift: 'BKCHCNBJ530',
+  address: 'Yaoshun Peony Hotel, Yaoshun Peony Industrial Park, Heze, Shandong, China',
+  phone: '+86 156 4971 5565',
 };
 
 /** Extras: a single room instead of the shared double room (a month), private lessons (an hour). */
 export const singleRoomPerMonth: Money = { EUR: 800, USD: 850, CNY: 6000 };
 export const privateLessonPerHour: Money = { EUR: 40, USD: 45, CNY: 300 };
-
-/** false until the school says how it takes payment (card? WeChat Pay? Alipay?) – /apply shows a placeholder note */
-export const PAYMENT_METHODS_CONFIRMED = false;
-
-export const isLiveLink = (url: string): boolean =>
-  url.startsWith('https://buy.stripe.com/') && !url.includes('PLACEHOLDER');
 
 /** "€1,400", "$1,500", "¥10,500" – always the sign, never the code. */
 export const formatPrice = (price: number, locale: string, currency: Currency): string =>
@@ -80,9 +91,9 @@ export const formatPrice = (price: number, locale: string, currency: Currency): 
   );
 
 /** What a week of a stay costs, in each currency, to the whole unit – a month counted as 30 days, as the school does. */
-export const perWeek = (stay: Stay): Money | null => {
-  if (!stay.price) return null;
+export const perWeek = (stay: Stay, price: Money | null | undefined = stay.price): Money | null => {
+  if (!price) return null;
   const days = stay.days ?? stay.length.count * (stay.length.unit === 'week' ? 7 : 30);
   const week = (amount: number) => Math.round((amount * 7) / days);
-  return { EUR: week(stay.price.EUR), USD: week(stay.price.USD), CNY: week(stay.price.CNY) };
+  return { EUR: week(price.EUR), USD: week(price.USD), CNY: week(price.CNY) };
 };

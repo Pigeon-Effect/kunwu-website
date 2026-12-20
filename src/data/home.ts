@@ -19,7 +19,7 @@ export interface Intro {
 export const intro: Intro = {
   lede: {
     en: 'Kunwu is a school of traditional Chinese kung fu in Heze, in the southwest of Shandong.',
-    zh: '坤武功夫国际交流中心坐落于鲁西南的菏泽，是一所传习中国传统功夫的学校。',
+    zh: '坤武国际功夫文化中心坐落于鲁西南的菏泽，是一所传习中国传统功夫的学校。',
   },
   paragraphs: {
     en: [
@@ -47,6 +47,8 @@ export interface Step {
   items: L<string[]>;
   /** a line after the points */
   after?: L;
+  /** a link to one of the site's pages after the points (step 1: the masters) */
+  more?: { route: 'master'; label: L };
   /** the school's word of advice (温馨提示 in its text) – one or more lines */
   tip: L<string[]>;
 }
@@ -54,16 +56,15 @@ export interface Step {
 export const steps: Step[] = [
   {
     title: { en: 'Choose your master', zh: '择师而从' },
-    subtitle: { en: 'Master Shi Yanpeng', zh: '释延朋师父' },
+    // no name here (2026-12-20): the masters are introduced on their own page
     items: {
       en: [
-        'A 34th-generation lay disciple of the Shaolin Temple',
-        'More than thirty years of practice and teaching',
-        'Entered Shaolin as a boy to learn traditional Chinese kung fu',
-        'Teaches day to day at the school in Heze',
+        'Three masters teach at Kunwu, all of them lay disciples of the Shaolin Temple.',
+        'Each has his own path and his own strengths in kung fu – read about them before you choose.',
       ],
-      zh: ['少林寺第三十四代俗家弟子', '习武授艺三十余载', '自幼入少林，修习中国传统功夫', '日常在菏泽校区亲授课程'],
+      zh: ['坤武有三位师父授课，皆为少林寺俗家弟子。', '三位师父各有其道、各有所长——择师之前，不妨先细读他们的经历。'],
     },
+    more: { route: 'master', label: { en: 'The masters', zh: '师资介绍' } },
     tip: {
       en: [
         'Choose a master with your heart, not by pictures and promotion.',
@@ -95,14 +96,14 @@ export const steps: Step[] = [
     title: { en: 'Reserve your place', zh: '预订名额' },
     items: {
       en: [
-        'A deposit secures your dates and holds your place.',
-        'You then receive our guide to the school: what to bring, how to travel, and how to reach your driver.',
-        'The balance is paid on arrival – in cash (yuan), by Alipay or by WeChat Pay.',
+        'The registration fee of €200, paid by bank transfer, holds your place.',
+        'The school then contacts you about your stay. You pay for it all at once in advance, or a part ahead and the rest on arrival.',
+        'You also receive our guide to the school: what to bring, how to travel, and how to reach your driver.',
       ],
       zh: [
-        '支付定金，锁定学习档期，预留名额。',
-        '随后获取入校指引：备物清单、出行路线，以及对接司机的联系方式。',
-        '到校后结清余款，可用人民币现金、支付宝或微信支付。',
+        '银行转账支付报名费200欧元，即可预留名额。',
+        '随后学校将与你联系，商定学习安排。学费可一次性提前付清，也可先付一部分，余款到校后再付。',
+        '同时获取入校指引：备物清单、出行路线，以及对接司机的联系方式。',
       ],
     },
     tip: {
@@ -115,15 +116,17 @@ export const steps: Step[] = [
     items: {
       en: [
         'From Beijing: by high-speed train to Heze East.',
-        'From Shanghai: by high-speed train, or on a domestic flight to Heze.',
         'From Heze, the last stretch to the school by car.',
         'Ideally, arrive at the school before 9 pm.',
       ],
-      zh: ['自北京：乘高铁至菏泽东站。', '自上海：乘高铁，或搭国内航班飞抵菏泽。', '抵达菏泽后，乘车前往校区。', '建议晚九点前到校报到。'],
+      zh: ['自北京：乘高铁至菏泽东站。', '抵达菏泽后，乘车前往校区。', '建议晚九点前到校报到。'],
     },
     tip: {
-      en: ['There is no need to hurry. After a long journey, rest a night in Beijing or Shanghai and arrive with a clear head.'],
-      zh: ['远道而来，不必急于一时。可在北京或上海歇息一晚，养足精神再启程。'],
+      en: [
+        'Wherever you set out from, fly to Beijing first and travel on from there – it is the simplest way to Heze.',
+        'There is no need to hurry: after a long journey, rest a night in Beijing and arrive with a clear head.',
+      ],
+      zh: ['无论从何处出发，都建议先飞抵北京，再由北京转往菏泽——这是最省心的路线。', '远道而来，不必急于一时：可在北京歇息一晚，养足精神再启程。'],
     },
   },
   {

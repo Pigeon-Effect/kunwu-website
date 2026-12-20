@@ -17,22 +17,22 @@ export interface SiteContact {
 
 export const contact: SiteContact = {
   email: null,
-  phone: null,
+  phone: '+86 156 4971 5565',
   wechatId: null,
   wechatQr: null,
   coordinates: null,
 };
 
-/** Address as given in content/master.md. Spelling to be confirmed by the school. */
+/** The school's address – the English one as the school gave it with its bank details (2026-12-20). */
 export const address = {
-  confirmed: false,
-  zh: '山东省菏泽市牡丹区尧舜产业园内尧舜牡丹酒店 坤武功夫国际交流中心',
-  zhLines: ['坤武功夫国际交流中心', '尧舜牡丹酒店（尧舜产业园内）', '山东省菏泽市牡丹区'],
+  confirmed: true,
+  zh: '山东省菏泽市牡丹区尧舜产业园内尧舜牡丹酒店 坤武国际功夫文化中心',
+  zhLines: ['坤武国际功夫文化中心', '尧舜牡丹酒店（尧舜产业园内）', '山东省菏泽市牡丹区'],
   enLines: [
-    'Kunwu Kung Fu International Exchange Center',
-    'Yaoshun Peony Hotel, Yaoshun Industrial Park',
-    'Mudan District, Heze',
-    'Shandong Province, China',
+    'Kunwu International Shaolin Kung Fu Training Center',
+    'Yaoshun Peony Hotel',
+    'Yaoshun Peony Industrial Park',
+    'Heze, Shandong, China',
   ],
 };
 

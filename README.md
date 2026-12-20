@@ -1,6 +1,6 @@
 # Kunwu Kung Fu – website
 
-Static, bilingual (English / 简体中文) site for 坤武功夫国际交流中心 in Heze, Shandong.
+Static, bilingual (English / 简体中文) site for 坤武国际功夫文化中心 in Heze, Shandong.
 Astro 7 · Tailwind CSS 4 · TypeScript (strict). Zero external requests – see `CLAUDE.md` for the rules.
 
 ## Commands

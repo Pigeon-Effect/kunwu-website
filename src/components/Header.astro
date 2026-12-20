@@ -1,7 +1,8 @@
 ---
 /**
- * The bar at the top: the logo (home), the five pages, the language switch – and a hairline that sets it off
- * from the page.
+ * The bar at the top: the logo (home), the five pages, the language switch – no hairline, no strip behind it:
+ * the menu and the switch are panes of glass (light, frosted, a bright rim and a soft shadow) that float over
+ * the page.
  *
  * The pages sit in one rounded groove, the current one raised like a key; the language switch is the same
  * groove with two places and a knob on the current language. Clicking the switch slides the knob over before
@@ -16,8 +17,7 @@
  * other way round.
  *
  * With JavaScript the bar stays at the top of the screen: it slides away while you read down the page and comes
- * back as soon as you scroll up. Over the page it is frosted paper, partly transparent, and fades out below
- * instead of ending in a hard edge, so the page passes softly underneath it.
+ * back as soon as you scroll up. The page passes underneath, blurred behind the glass; nothing fades out.
  */
 import Logo from './Logo.astro';
 import { localePath, switchLangPath, useT, type Lang, type RouteKey } from '../i18n/utils';
@@ -97,18 +97,15 @@ const items: { key: RouteKey; label: string }[] = [
     }),
   );
 
-  // the bar: away while reading down, back on the way up; frosted while the page passes under it
+  // the bar: away while reading down, back on the way up
   const bar = document.querySelector<HTMLElement>('[data-bar]');
   if (bar) {
     let last = scrollY;
     let jumpUntil = 0;
     const hide = (on: boolean) => bar.classList.toggle('is-hidden', on);
-    const float = () => bar.classList.toggle('is-floating', scrollY > 0);
-    float();
     addEventListener(
       'scroll',
       () => {
-        float();
         const y = scrollY;
         if (Math.abs(y - last) < 6) return;
         // a jump to a footnote or a section stays clear of the bar, whichever way it goes
@@ -128,48 +125,15 @@ const items: { key: RouteKey; label: string }[] = [
 </script>
 
 <style>
-  .bar {
-    background: var(--color-paper);
-  }
   :global(.js) .bar {
     position: sticky;
     top: 0;
     z-index: 20;
-    transition:
-      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-      background-color 0.3s;
-  }
-  /* over the page: frosted paper, partly transparent, fading out over --fade below the bar – no hard edge */
-  .bar {
-    --fade: 2rem;
-  }
-  :global(.js) .bar::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 calc(-1 * var(--fade));
-    z-index: -1;
-    background: rgb(247 245 240 / 0.78);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    -webkit-mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent);
-    mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
-  }
-  .bar:global(.is-floating) {
-    background-color: transparent;
-  }
-  .bar:global(.is-floating)::before {
-    opacity: 1;
-  }
-  .bar:global(.is-floating) .head {
-    border-bottom-color: transparent;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .bar:global(.is-hidden) {
-    transform: translateY(calc(-100% - var(--fade)));
+    transform: translateY(-100%);
   }
-
   .head {
     display: flex;
     flex-wrap: wrap;
@@ -177,9 +141,7 @@ const items: { key: RouteKey; label: string }[] = [
     justify-content: space-between;
     gap: 0.9rem 1.25rem;
     padding-block: 1.1rem;
-    border-bottom: 1px solid var(--color-line);
-    margin-bottom: 1.5rem;
-    transition: border-color 0.3s;
+    margin-bottom: 0.5rem;
   }
 
   /* the logo (not on the home page) */
@@ -203,14 +165,30 @@ const items: { key: RouteKey; label: string }[] = [
     transform: rotate(-6deg);
   }
 
-  /* the groove: menu and switch */
+  /* glass: menu and switch – light and frosted, a bright rim above, a faint one below, a soft shadow; the page
+     shows through, blurred, as it passes underneath */
   .groove {
     display: flex;
     padding: 0.25rem;
     border-radius: 999px;
-    background: var(--color-track);
     list-style: none;
     margin: 0;
+    background: rgb(253 252 250 / 0.62);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      inset 0 -1px 0 rgb(28 27 25 / 0.04),
+      0 0 0 0.5px rgb(28 27 25 / 0.08),
+      0 2px 6px rgb(28 27 25 / 0.05),
+      0 10px 28px rgb(28 27 25 / 0.07);
+  }
+  /* the logo floats with them */
+  .logo {
+    box-shadow:
+      0 2px 6px rgb(28 27 25 / 0.08),
+      0 10px 28px rgb(28 27 25 / 0.08);
   }
 
   /* named for the move between pages (with the logo): the groove and the switch glide to their new places */
@@ -248,12 +226,10 @@ const items: { key: RouteKey; label: string }[] = [
   nav a:hover {
     color: var(--color-ink);
   }
+  /* the current page: a darker drop in the glass */
   nav a[aria-current='page'] {
-    background: var(--color-card);
+    background: rgb(28 27 25 / 0.075);
     color: var(--color-ink);
-    box-shadow:
-      0 0 0 1px var(--color-line),
-      0 1px 2px rgb(28 27 25 / 0.06);
   }
 
   /* the language switch: two places, one knob */
@@ -273,10 +249,7 @@ const items: { key: RouteKey; label: string }[] = [
     inset: 0.25rem auto 0.25rem 0.25rem;
     width: calc(50% - 0.25rem);
     border-radius: 999px;
-    background: var(--color-card);
-    box-shadow:
-      0 0 0 1px var(--color-line),
-      0 1px 2px rgb(28 27 25 / 0.08);
+    background: rgb(28 27 25 / 0.075);
     transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .switch[data-on='zh'] .knob {
@@ -302,7 +275,7 @@ const items: { key: RouteKey; label: string }[] = [
   @media (max-width: 45.99rem) and (max-height: 44rem) {
     .head {
       padding-block: 0.7rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.25rem;
     }
     .head {
       --logo: 3rem;
@@ -316,7 +289,7 @@ const items: { key: RouteKey; label: string }[] = [
     .head {
       --logo: 4rem;
       padding-block: 1.25rem;
-      margin-bottom: 2rem;
+      margin-bottom: 0.75rem;
     }
     nav {
       order: 0;

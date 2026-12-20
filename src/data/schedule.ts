@@ -3,7 +3,7 @@
  * Sunday are rest days. Shown on /training as a dial of the day (DayDial.astro), with the school's notes on the
  * classes (src/i18n: training.classes*).
  *
- * `to`: when a block has an end. `kind`: what the dial draws – `class` an ink arc, `rest` a pale arc (the midday
+ * `to`: when a block has an end – every block but waking and lights out (meals: the school, 2026-12-20). `kind`: what the dial draws – `class` an ink arc, `rest` a pale arc (the midday
  * rest; the night runs from `sleep` to `wake`), `meal` a dot.
  */
 type L = { en: string; zh: string };
@@ -25,7 +25,7 @@ export const schedule: ScheduleItem[] = [
     what: { en: "Tai Chi", zh: "太极" },
     kind: "class",
   },
-  { from: "07:30", what: { en: "Breakfast", zh: "早餐" }, kind: "meal" },
+  { from: "07:30", to: "08:00", what: { en: "Breakfast", zh: "早餐" }, kind: "meal" },
   {
     from: "09:00",
     to: "11:00",
@@ -38,7 +38,7 @@ export const schedule: ScheduleItem[] = [
     what: { en: "Qigong", zh: "气功" },
     kind: "class",
   },
-  { from: "12:00", what: { en: "Lunch", zh: "午餐" }, kind: "meal" },
+  { from: "12:00", to: "12:30", what: { en: "Lunch", zh: "午餐" }, kind: "meal" },
   {
     from: "13:00",
     to: "14:30",
@@ -51,7 +51,7 @@ export const schedule: ScheduleItem[] = [
     what: { en: "Kung fu training", zh: "功夫训练" },
     kind: "class",
   },
-  { from: "18:00", what: { en: "Dinner", zh: "晚餐" }, kind: "meal" },
+  { from: "18:00", to: "18:30", what: { en: "Dinner", zh: "晚餐" }, kind: "meal" },
   {
     from: "19:00",
     to: "20:00",

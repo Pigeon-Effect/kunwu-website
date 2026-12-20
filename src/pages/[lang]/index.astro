@@ -3,8 +3,9 @@
  * Home: the logo beside the name (written with the brush), the full name and the place, one photograph – a monk and
  * his students on the steps of a temple hall – then a short introduction to the school, and the seven steps from
  * choosing a master to the first day of training, each in its own card: its numeral written with the brush (一–七),
- * the points, and the school's word of advice set into the card (words: src/data/home.ts). No links: masters,
- * gallery, training, applying and contact each have their own page, reached from the menu.
+ * the points, and the school's word of advice set into the card (words: src/data/home.ts). One link only: from
+ * the first step (choose your master) to the masters' page – no master is named here.
+ * Each step: the numeral painted into a small grey tile beside the title, everything else below across the card.
  *
  * The logo stands here instead of in the menu bar; on the way to another page it moves up into the bar
  * (Header.astro, `.vt-logo` in global.css).
@@ -15,7 +16,7 @@ import Logo from '../../components/Logo.astro';
 import Photo from '../../components/Photo.astro';
 import { photos } from '../../data/photos';
 import { intro, steps } from '../../data/home';
-import { getLangStaticPaths, useT, type Lang } from '../../i18n/utils';
+import { getLangStaticPaths, localePath, useT, type Lang } from '../../i18n/utils';
 import en from '../../i18n/en.json';
 
 export const getStaticPaths = getLangStaticPaths;
@@ -86,6 +87,11 @@ const NUMERALS = [...'一二三四五六七'];
               ))}
             </ul>
             {step.after && <p class="after">{step.after[lang]}</p>}
+            {step.more && (
+              <p class="more">
+                <a href={localePath(lang, step.more.route)}>{step.more.label[lang]} →</a>
+              </p>
+            )}
             <div class="tip">
               <p class="label">{t.home.tip}</p>
               {step.tip[lang].map((line) => (
@@ -207,45 +213,41 @@ const NUMERALS = [...'一二三四五六七'];
     border-top: 1px solid var(--color-line);
   }
 
-  /* the seven steps: one card each. Phones: the brush numeral beside the title, everything else below across the
-     card. Wider: the numerals form a column on the left, the title and the rest beside them. */
+  /* the seven steps: one card each – the brush numeral in a small grey tile beside the title, everything else
+     below across the whole card */
   .steps {
     margin-top: var(--gap);
     padding: 0;
     list-style: none;
   }
   .step {
-    --num: 3.25rem;
+    --tile: 3.5rem;
+    --num: 2.4rem;
     display: grid;
-    grid-template-columns: var(--num) minmax(0, 1fr);
+    grid-template-columns: var(--tile) minmax(0, 1fr);
     align-items: center;
     column-gap: 1rem;
   }
   .num {
-    display: flex;
-    grid-column: 1;
-    grid-row: 1;
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    border-radius: var(--r-inner);
+    background: var(--color-track);
   }
   .step h2 {
     grid-column: 2;
-    grid-row: 1;
   }
   .body {
     grid-column: 1 / -1;
-    grid-row: 2;
+    margin-top: 0.5rem;
   }
   @media (min-width: 40rem) {
     .step {
-      --num: 4.25rem;
-      grid-template-rows: minmax(var(--num), auto) auto;
-      column-gap: 1.75rem;
-    }
-    .num {
-      grid-row: 1 / 3;
-      align-self: start;
-    }
-    .body {
-      grid-column: 2;
+      --tile: 4rem;
+      --num: 2.75rem;
+      column-gap: 1.25rem;
     }
   }
 
@@ -261,7 +263,8 @@ const NUMERALS = [...'一二三四五六七'];
     letter-spacing: 0.2em;
   }
   .list,
-  .after {
+  .after,
+  .more {
     margin-top: 1rem;
   }
   .body > :first-child {

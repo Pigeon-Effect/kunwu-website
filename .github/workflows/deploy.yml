@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # rebuild when the spring offer ends (src/config/booking.ts → springOffer.until): 1 April, 00:05 China time
+  schedule:
+    - cron: '5 16 31 3 *'
 
 permissions:
   contents: read

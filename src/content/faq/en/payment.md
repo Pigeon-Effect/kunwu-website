@@ -4,6 +4,4 @@ topic: booking
 order: 1
 ---
 
-You pay online by card through Stripe, a secure payment provider. Choose how long you stay on the [Apply page](../apply/); the registration fee (€200) is paid separately. After payment we contact you to confirm your arrival date.
-
-[PLACEHOLDER: accepted payment methods, and whether WeChat Pay / Alipay are available.]
+You transfer the registration fee of €200 to the school's bank account – the details are on the [Apply page](../apply/). Only the registration fee is paid this way. The school then contacts you about your stay and everything still to settle, the price of your stay included. You pay for your stay either all at once in advance, or a part in advance and the rest when you arrive – how much ahead is agreed with the school.

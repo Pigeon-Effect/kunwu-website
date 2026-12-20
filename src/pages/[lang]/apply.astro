@@ -1,10 +1,11 @@
 ---
 /**
  * /apply – three steps: the application form, the medical confirmation (both to fill in here and download as
- * PDF, or blank), then sending them and paying: the registration fee, and the stay – one program, so one row per
- * length of stay (its days and what a week of it costs, the price, the Payment Link), in euro, dollar or yuan (the
- * switch beside the table). The only place on the site with the prices: after the steps, what every stay includes,
- * the registration fee and the extras. Prices and Stripe Payment Links: src/config/booking.ts.
+ * PDF, or blank), then sending them and transferring the registration fee (€200) to the school's account – the only
+ * payment the site asks for; the school then contacts the student about the rest (2026-12-20). The only place on
+ * the site with the prices: after the steps, one row per length of stay (the length, what a week of it costs, the
+ * price) in euro, dollar or yuan (the switch beside the title), what every stay includes, the registration fee and
+ * the extras. Prices and bank details: src/config/booking.ts.
  */
 import Base from '../../layouts/Base.astro';
 import FormFill from '../../components/FormFill.astro';
@@ -18,16 +19,30 @@ import {
   registration,
   singleRoomPerMonth,
   privateLessonPerHour,
-  isLiveLink,
-  PAYMENT_METHODS_CONFIRMED,
+  bank,
+  formatPrice,
+  offerRuns,
   PRICES_CONFIRMED,
 } from '../../config/booking';
-import { fill, getLangStaticPaths, lengthLabel, useT, type Lang } from '../../i18n/utils';
+import { fill, getLangStaticPaths, intlLocale, lengthLabel, useT, type Lang } from '../../i18n/utils';
 
 export const getStaticPaths = getLangStaticPaths;
 
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
+const locale = intlLocale[lang];
+const offer = offerRuns();
+
+// the school's account, one row each – the button copies the value as a banking app wants it (no spaces)
+const bankRows = [
+  { label: t.apply.bank.amount, value: formatPrice(registration.price.EUR, locale, 'EUR'), copy: String(registration.price.EUR) },
+  { label: t.apply.bank.beneficiary, value: bank.beneficiary, copy: bank.beneficiary },
+  { label: t.apply.bank.account, value: bank.account, copy: bank.account.replace(/\s/g, ''), nums: true },
+  { label: t.apply.bank.bank, value: bank.bank, copy: bank.bank },
+  { label: t.apply.bank.swift, value: bank.swift, copy: bank.swift },
+  { label: t.apply.bank.address, value: bank.address, copy: bank.address },
+  { label: t.apply.bank.phone, value: bank.phone, copy: bank.phone.replace(/\s/g, ''), tel: true },
+];
 
 const steps = [
   { id: 'application', title: t.apply.applicationTitle, text: t.apply.applicationText, form: formById('application') },
@@ -42,6 +57,15 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     <p>{t.apply.lede}</p>
     <p class="small wechat">{t.forms.wechat}</p>
   </header>
+
+  {
+    offer && (
+      <section id="offer" class="col card offer" aria-labelledby="offer-title">
+        <h2 id="offer-title">{t.apply.offerTitle}</h2>
+        <p>{t.apply.offerText}</p>
+      </section>
+    )
+  }
 
   {
     steps.map((step, i) => (
@@ -85,67 +109,71 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
       )
     }
 
-    <div class="pay-text">
-      <p>{t.apply.payText}</p>
+    <p class="pay-text">{t.apply.payText}</p>
+    <dl class="bank" data-copy-list data-copied={t.apply.copied}>
+      {
+        bankRows.map((row) => (
+          <div class="bank-row">
+            <dt class="soft">{row.label}</dt>
+            <dd class:list={{ nums: row.nums }}>
+              {row.tel ? <a href={`tel:${row.copy}`}>{row.value}</a> : row.value}
+            </dd>
+            <dd class="copy-cell">
+              <button
+                type="button"
+                class="button copy"
+                data-copy={row.copy}
+                aria-label={fill(t.apply.copyLabel, { item: row.label })}
+                hidden
+              >
+                {t.apply.copy}
+              </button>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="sr-only" aria-live="polite" data-copy-status></p>
+
+    <h3 class="policy-title">{t.apply.stayPayTitle}</h3>
+    <p class="policy">{t.apply.stayPay}</p>
+
+    <h3 class="policy-title">{t.apply.policyTitle}</h3>
+    <p class="policy">{t.apply.policy}</p>
+  </section>
+
+  <section id="prices" class="col card" aria-labelledby="prices-title">
+    <div class="prices-head">
+      <h2 id="prices-title">{t.prices.aboutTitle}</h2>
       <CurrencySwitch lang={lang} />
     </div>
 
-    <table class="rows pay">
+    <table class="rows stays">
       <thead class="sr-only">
         <tr>
           <th scope="col">{t.prices.duration}</th>
+          <th scope="col">{t.prices.weekly}</th>
           <th scope="col">{t.prices.price}</th>
-          <th scope="col">{t.apply.pay}</th>
         </tr>
       </thead>
       <tbody>
-        <tr id="registration">
-          <th scope="row">{t.prices.registrationTitle}</th>
-          <td class="num"><Money value={registration.price} lang={lang} /></td>
-          <td class="end">
-            {
-              isLiveLink(registration.paymentLink) ? (
-                <a
-                  href={registration.paymentLink}
-                  rel="noopener"
-                  aria-label={fill(t.apply.payLabel, { item: t.prices.registrationTitle })}
-                >
-                  {t.apply.pay} →
-                </a>
-              ) : (
-                <span class="soft small">{t.apply.notOpen}</span>
-              )
-            }
-          </td>
-        </tr>
-      </tbody>
-      <tbody>
         {
           stays.map((s) => {
-            const duration = lengthLabel(lang, s.length);
-            const week = perWeek(s);
+            const special = offer ? s.offer : undefined;
+            const week = perWeek(s, special ?? s.price);
             return (
               <tr id={s.id}>
-                <th scope="row">
-                  <span class="stay">
-                    <span class="len">{duration}</span>
-                    {(s.days || week) && (
-                      <span class="soft week">
-                        {s.days && fill(t.common.days, { n: s.days })}
-                        {s.days && week && <span aria-hidden="true"> · </span>}
-                        {week && <Money value={week} lang={lang} text={t.prices.perWeek} />}
-                      </span>
-                    )}
-                  </span>
-                </th>
-                <td class="num">{s.price ? <Money value={s.price} lang={lang} /> : t.prices.pricePh}</td>
-                <td class="end">
-                  {isLiveLink(s.paymentLink) ? (
-                    <a href={s.paymentLink} rel="noopener" aria-label={fill(t.apply.payLabel, { item: duration })}>
-                      {t.apply.pay} →
-                    </a>
-                  ) : (
-                    <span class="soft small">{t.apply.notOpen}</span>
+                <th scope="row">{lengthLabel(lang, s.length)}</th>
+                <td class="soft week">{week && <Money value={week} lang={lang} text={t.prices.perWeek} />}</td>
+                <td class="num">
+                  {special ? <Money value={special} lang={lang} /> : s.price ? <Money value={s.price} lang={lang} /> : t.prices.pricePh}
+                  {special && s.price && (
+                    <span class="usual soft">
+                      <span class="sr-only">{t.prices.usual} </span>
+                      <s>
+                        <Money value={s.price} lang={lang} />
+                      </s>
+                    </span>
                   )}
                 </td>
               </tr>
@@ -156,16 +184,6 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     </table>
     <p class="soft small note">{t.prices.currency}</p>
     {!PRICES_CONFIRMED && <p class="soft small note">{t.common.draftNotice}</p>}
-
-    <ul class="list soft small notes">
-      <li>{t.apply.secureNote}</li>
-      {!PAYMENT_METHODS_CONFIRMED && <li>{t.apply.methodsNote}</li>}
-      <li>{t.apply.policyNote}</li>
-    </ul>
-  </section>
-
-  <section id="prices" class="col card" aria-labelledby="prices-title">
-    <h2 id="prices-title">{t.prices.aboutTitle}</h2>
 
     <h3>{t.prices.includedTitle}</h3>
     <ul class="list">
@@ -182,6 +200,29 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     </ul>
   </section>
 </Base>
+
+<script>
+  // copy a row of the bank details: the buttons appear only where the clipboard can be written
+  const list = document.querySelector<HTMLElement>('[data-copy-list]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  if (list && navigator.clipboard) {
+    list.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+      const label = button.textContent ?? '';
+      const done = list.dataset.copied ?? '';
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy ?? '');
+          button.textContent = done;
+          if (status) status.textContent = `${done}: ${button.dataset.copy}`;
+          setTimeout(() => (button.textContent = label), 1600);
+        } catch {
+          /* the browser refused: the text can still be selected by hand */
+        }
+      });
+    });
+  }
+</script>
 
 <style>
   .step {
@@ -202,61 +243,102 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     margin-top: 0.75rem;
   }
   .pay-text {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+  /* each row: the label, the value, and the copy button on the right; on phones the label above the value */
+  .bank {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-top: 1rem;
+  }
+  .bank-row {
+    display: contents;
+  }
+  .bank dt {
+    grid-column: 1 / -1;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.8125rem;
+  }
+  .bank dd {
+    padding: 0.1rem 0 0.5rem;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 40rem) {
+    .bank {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+    .bank dt {
+      grid-column: auto;
+      padding: 0.45rem 1.25rem 0.45rem 0;
+      font-size: inherit;
+    }
+    .bank dd {
+      padding: 0.45rem 0;
+      border-top: 1px solid var(--color-line);
+    }
+  }
+  .bank .nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .bank .copy-cell {
+    padding-left: 0.75rem;
+    text-align: right;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+  .copy {
+    padding: 0.15rem 0.8rem;
+    font-size: 0.8125rem;
+    border-color: var(--color-line);
+  }
+  .copy:hover {
+    border-color: var(--color-ink);
+  }
+  .copy[hidden] {
+    display: none;
+  }
+  .prices-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem 1rem;
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--color-line);
   }
-  .pay {
+  .stays {
     margin-top: 1rem;
   }
-  /* the registration fee first, then – after a little space – the lengths of stay */
-  .pay tbody + tbody tr:first-child > * {
-    border-top: 1px solid var(--color-line);
-  }
-  .pay tbody + tbody::before {
-    content: '';
-    display: table-row;
-    height: 1rem;
-  }
-  /* the length never breaks; a long price (or its placeholder) and the note beside it may */
-  /* the status stays on one line (from 360 px on); on narrow phones the name of the row gives way first
-     ("Registration / fee") */
-  .pay th {
-    padding-right: 1rem;
-  }
-  @media (min-width: 22.5rem) {
-    .pay .end {
-      white-space: nowrap;
-    }
-  }
-  .pay .num {
-    padding-right: 1rem;
-    white-space: normal;
-  }
-  /* what a week costs, after the length – under it on narrow phones – so the price keeps its own column */
-  .stay {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 0.6rem;
-  }
-  .len,
-  .week {
+  /* three columns: the length, what a week of it costs, the price */
+  .stays th {
     white-space: nowrap;
+    padding-right: 1rem;
   }
-  .week {
-    font-size: 0.8125rem;
+  .stays .week {
+    width: 100%;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .stays .num {
+    text-align: right;
+    padding-right: 0;
   }
   .note {
     margin-top: 0.5rem;
   }
-  .notes {
-    margin-top: 2.25rem;
+  /* the usual price, struck through, small under the offer's */
+  .usual {
+    display: block;
+    font-size: 0.8125rem;
+  }
+  .policy-title {
+    margin-top: 2rem;
+    font-size: 1.1875rem;
+  }
+  .policy {
+    margin-top: 0.5rem;
   }
   #prices h3 {
     margin-top: 1.5rem;

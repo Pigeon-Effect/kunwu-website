@@ -1,13 +1,15 @@
 ---
 /**
- * /training – the one program: the branches of kung fu in one card (each with what it is and what you train),
- * neigong – their inner, spiritual side – in the next, then a day at the school, Monday to Friday: a dial of the
- * day and its times (DayDial.astro), with the school's notes on the classes. Content: src/content/training/; the
+ * /training – the one program: first a day at the school, Monday to Friday: a dial of the day and its times
+ * (DayDial.astro), with the school's notes on the classes; then the branches of kung fu in one card (each with what
+ * it is and what you train), and neigong – their inner, spiritual side – in the next. Each kind of training under
+ * its Chinese name written with the brush (Calligraphy.astro), the English name beside it. Content: src/content/training/; the
  * day: src/data/schedule.ts. The lengths of stay and their prices are on /apply.
  */
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import DayDial from '../../components/DayDial.astro';
+import Calligraphy from '../../components/Calligraphy.astro';
 import { getLangStaticPaths, splitId, useT, type Lang } from '../../i18n/utils';
 
 export const getStaticPaths = getLangStaticPaths;
@@ -32,6 +34,19 @@ const inner = parts.filter((p) => p.data.part === 'neigong');
     <p>{t.training.lede}</p>
   </header>
 
+  <section id="schedule" class="col card" aria-labelledby="schedule-title">
+    <h2 id="schedule-title" class="title">
+      <span>{t.training.scheduleTitle}</span>
+      <span class="soft when">{t.training.scheduleDays}</span>
+    </h2>
+    <DayDial lang={lang} />
+    <p class="soft small note">{t.training.scheduleWeekend}</p>
+
+    <h3>{t.training.classesTitle}</h3>
+    <p>{t.training.classesText}</p>
+    <p>{t.training.classesCustom}</p>
+  </section>
+
   <section id="kungfu" class="col card" aria-labelledby="kungfu-title">
     <h2 id="kungfu-title" class="title">
       <span>{t.training.kungfuTitle}</span>
@@ -42,13 +57,12 @@ const inner = parts.filter((p) => p.data.part === 'neigong');
     {
       branches.map(({ slug, data, Content }) => (
         <section id={slug} class="branch" aria-labelledby={`${slug}-title`}>
-          <h3 id={`${slug}-title`} class="title">
-            <span>{data.title}</span>
-            {lang === 'en' && (
-              <span class="han soft" lang="zh-Hans">
-                {data.nameZh}
-              </span>
-            )}
+          <h3 id={`${slug}-title`} class="title kind">
+            <span class="sr-only" lang="zh-Hans">
+              {data.nameZh}
+            </span>
+            <Calligraphy text={data.nameZh} vertical={false} size="2.25rem" speed={1.8} />
+            {lang === 'en' && <span class="latin">{data.title}</span>}
           </h3>
           <p class="soft summary">{data.summary}</p>
           <div class="text body">
@@ -67,13 +81,12 @@ const inner = parts.filter((p) => p.data.part === 'neigong');
   {
     inner.map(({ slug, data, Content }) => (
       <section id={slug} class="col card" aria-labelledby={`${slug}-title`}>
-        <h2 id={`${slug}-title`} class="title">
-          <span>{data.title}</span>
-          {lang === 'en' && (
-            <span class="han soft" lang="zh-Hans">
-              {data.nameZh}
-            </span>
-          )}
+        <h2 id={`${slug}-title`} class="title kind">
+          <span class="sr-only" lang="zh-Hans">
+            {data.nameZh}
+          </span>
+          <Calligraphy text={data.nameZh} vertical={false} size="2.75rem" speed={1.8} />
+          {lang === 'en' && <span class="latin">{data.title}</span>}
         </h2>
         <p class="soft lede">{data.summary}</p>
         <div class="text body">
@@ -88,18 +101,6 @@ const inner = parts.filter((p) => p.data.part === 'neigong');
     ))
   }
 
-  <section id="schedule" class="col card" aria-labelledby="schedule-title">
-    <h2 id="schedule-title" class="title">
-      <span>{t.training.scheduleTitle}</span>
-      <span class="soft when">{t.training.scheduleDays}</span>
-    </h2>
-    <DayDial lang={lang} />
-    <p class="soft small note">{t.training.scheduleWeekend}</p>
-
-    <h3>{t.training.classesTitle}</h3>
-    <p>{t.training.classesText}</p>
-    <p>{t.training.classesCustom}</p>
-  </section>
 </Base>
 
 <style>
@@ -120,9 +121,13 @@ const inner = parts.filter((p) => p.data.part === 'neigong');
   h3.title {
     font-size: 1.1875rem;
   }
-  h3.title .han {
-    font-size: 0.9375rem;
-    letter-spacing: 0.2em;
+  /* the kinds of training: the Chinese name written with the brush, the English one beside it */
+  .kind {
+    align-items: center;
+    gap: 0.4rem 1rem;
+  }
+  .kind :global(.write) {
+    margin-left: -0.08em;
   }
   .lede {
     margin-top: 0.5rem;

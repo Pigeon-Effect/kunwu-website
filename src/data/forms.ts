@@ -78,7 +78,7 @@ const ifYes: L = { en: 'If yes, please specify:', zh: '如是，请注明：' };
 
 const school: L = {
   en: 'Kunwu International Shaolin Kung Fu Training Center',
-  zh: '坤武功夫国际交流中心',
+  zh: '坤武国际功夫文化中心',
 };
 
 export const forms: FormDef[] = [
