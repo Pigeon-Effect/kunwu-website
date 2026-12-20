@@ -27,6 +27,7 @@ const titles = {
   drills: t.gallery.drillsTitle,
   together: t.gallery.togetherTitle,
   school: t.gallery.schoolTitle,
+  more: t.gallery.moreTitle,
 };
 
 /** horizontal = wider than about 11 : 10 – the tile spans two cells */
@@ -55,12 +56,16 @@ const shown = await Promise.all(
         group.photos.map(async (id) => {
           const p = photos[id];
           const large = await getImage({ src: p.src, width: Math.min(1600, p.src.width), format: 'webp' });
-          return { id, p, wide: isWide(p.src), large: large.src };
+          return { id, p, wide: isWide(p.src), large: large.src, n: 0 };
         }),
       ),
     };
   }),
 );
+// TEMPORARY: one count over all groups, for choosing photos by number
+let count = 0;
+for (const group of shown) for (const item of group.items) item.n = ++count;
+
 // a cell: a quarter of the card's inner width on wider screens, half on phones; a horizontal tile is two
 const inner = 'min(100vw - 3rem, 42rem) - 4rem';
 const sizes = {
@@ -75,8 +80,11 @@ const sizes = {
       <section class="col card group" aria-labelledby={`gallery-${group.key}`}>
         <h2 id={`gallery-${group.key}`}>{titles[group.key]}</h2>
         <ul class="grid" role="list">
-          {group.items.map(({ p, wide, large }) => (
+          {group.items.map(({ p, wide, large, n }) => (
             <li class:list={{ wide }}>
+              <span class="tmp-num" aria-hidden="true">
+                {n}
+              </span>
               <a href={large} class="tile">
                 <Photo
                   src={p.src}
@@ -150,6 +158,27 @@ const sizes = {
 </script>
 
 <style>
+  /* TEMPORARY (2026-12-20): a number on every photo, one count over the whole page (`n`), so the school can say
+     which photos to show – remove together with the group 'more' in gallery.ts */
+  .grid > li {
+    position: relative;
+  }
+  .tmp-num {
+    position: absolute;
+    top: 0.4rem;
+    left: 0.4rem;
+    z-index: 1;
+    min-width: 1.6rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-align: center;
+    pointer-events: none;
+  }
+  /* END TEMPORARY */
   .group {
     margin-top: var(--gap);
     /* the grid's width, for the height of its rows */

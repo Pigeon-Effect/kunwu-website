@@ -16,7 +16,7 @@
 import type { PhotoId } from './photos';
 
 export interface GalleryGroup {
-  key: 'practice' | 'class' | 'drills' | 'together' | 'school';
+  key: 'practice' | 'class' | 'drills' | 'together' | 'school' | 'more';
   photos: PhotoId[];
 }
 
@@ -71,6 +71,22 @@ export const gallery: GalleryGroup[] = [
       'schoolLake', 'schoolForecourt',
       'schoolFlowerBeds', 'lounge',
       'diningHall', 'guestRoom',
+    ],
+  },
+  {
+    // TEMPORARY (2026-12-20): every registered photo not shown above, so the school can choose freely by number
+    // (Gallery.astro numbers all photos on the page, one count). Not here: grpTempleSteps (the home photograph).
+    key: 'more',
+    photos: [
+      'ypBambooStep', 'ypHilltopPalms', 'ypHillBow2', 'ypHillBow3',
+      'ypHallPunch', 'ypRedWallFist',
+      'ypHillSun1', 'ypRedDoorsHigh', 'ypRedDoorsLow', 'ypStepsWings',
+      'ypStepsTilted', 'ypStepsKnee1', 'ypStepsKnee2', 'ypHillSunSitting',
+      'grpStudioGuard', 'grpSelfie',
+      'ypHillSitting', 'ypHillSun2', 'ypHilltopArms', 'yanpengEarlyYears',
+      'stShavedHead', 'stTattooArm', 'stArmRaised', 'stGuard',
+      'grpRedFans', 'banquetRoom',
+      'stGlasses', 'stTemple', 'grpGreyGownCollage', 'grpCourtForm',
     ],
   },
 ];
