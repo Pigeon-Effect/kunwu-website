@@ -235,8 +235,8 @@ export const masters: Master[] = [
         },
       ],
     },
-    image: 'yansongSwordBamboo',
-    imagePosition: '44% 30%',
+    image: 'yansongPortrait',
+    imagePosition: '36% 50%',
   },
   {
     slug: 'shi-yantao',
@@ -368,8 +368,8 @@ export const masters: Master[] = [
       },
       zh: {},
     },
-    image: 'yantaoSideKick',
-    imagePosition: '62% 50%',
+    image: 'yantaoPortrait',
+    imagePosition: '50% 70%',
   },
 ];
 

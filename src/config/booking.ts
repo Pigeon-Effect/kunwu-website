@@ -52,12 +52,13 @@ export const stays: Stay[] = [
  * The spring offer (the school, 2026-12-20): whoever registers before the end of 31 March 2027, China time, pays the
  * `offer` prices of the stays. /apply shows it at the top and in the table (the usual price struck through) as long
  * as the site is built before `until`; the deploy workflow rebuilds the site on 1 April, 00:05 China time, so it
- * goes away by itself. A new offer: new `until`, new `offer` prices, new words in i18n (`offer`).
+ * goes away by itself. Taken off the site on 2026-12-28 (the owner): `active: false` – true brings it back. A new offer: new `until`, new `offer` prices, new words in i18n (`offer`).
  */
 export const springOffer = {
+  active: false,
   until: new Date('2027-03-31T23:59:59+08:00'),
 };
-export const offerRuns = (now: Date = new Date()): boolean => now < springOffer.until;
+export const offerRuns = (now: Date = new Date()): boolean => springOffer.active && now < springOffer.until;
 
 /** false while lengths of stay and prices are drafts – the site then shows a placeholder notice */
 export const PRICES_CONFIRMED = true;

@@ -22,10 +22,6 @@ original, and the photos are kept small on screen. The same goes for the 16 WeCh
 | `gallery/dining-hall.jpg` | 1080×690, 183 KB | Dining hall with buffet | Gallery | **replace**: low resolution |
 | `gallery/guest-room.jpg` | 1080×748, 115 KB | Room with double bed | Gallery | **replace**: low resolution |
 | `gallery/banquet-room.jpg` | 1080×728, 183 KB | Private dining room, round table | Nowhere (the school group shows six photos) | **replace**: low resolution |
-| `master/early-years.jpg` | 502×744 | 释延朋, early photograph | Nowhere | keep |
-| `master/side-kick.jpg` | 3000×2250 | 释延涛, side kick before a red wall | /master portrait Shi Yantao (4:5 crop), gallery | keep (sharp) |
-| `master/originals/shi-yanpeng-side-kick.jpeg` | 3968×2976 | the side kick (original; the file name predates the attribution to 释延涛) | Nowhere | keep |
-| `master/side-kick-portrait.jpg` | 1760×2200 | 4:5 crop of the above | Nowhere | can be deleted |
 | `header/kungfu_landscape_4x.jpg` | 6336×2688 | Ink landscape, figure on a stone bridge | Nowhere (previous design) | keep or delete |
 
 ### Shi Yanpeng (`gallery/shi_yanpeng/`, Dec 2026)
@@ -122,6 +118,24 @@ photos), **In class** (the masters with students in training), **Together** (gro
 
 The photos of 2026-12-06 name nobody: their alt texts say "a monk", "a man". Who is who could be added once the school
 says so (several look like Shi Yanpeng).
+
+### Added 2026-12-28
+
+The school chose the gallery anew by number: `src/data/gallery.ts` says what is shown; "Used in" and "Status" above may name
+places a photo no longer has.
+
+| File | Size | Id | Used in |
+|---|---|---|---|
+| `gallery/Wu Shifu/meditation.jpg` | 3000×1689 (from the RAW) | `wuMeditation` | home page, social image, Practice |
+| `gallery/Wu Shifu/schwert.jpg` | 3000×1689 (from the RAW) | `wuSword` | Practice |
+| `gallery/Wu Shifu/bogenschiessen.jpg` | 1689×3000 (from the RAW) | `wuArchery` | Practice |
+| `gallery/Wu Shifu/bambus.jpg` | 1206×667 | `wuPoles` | In class |
+| `gallery/Wu Shifu/tempel.jpg` | 1206×2120 | `wuTempleTalk` | In class |
+| `gallery/Wu Shifu/akupunktur.jpg` | 1206×2065 | `wuAcupuncture` | Together |
+| `gallery/Wu Shifu/pflaumenblueten.jpg` | 1200×1600 | `wuPlumBlossom` | Together |
+| `gallery/Wu Shifu/sonnenuntergang.jpg` | 1206×2107 | `wuSunset` | Together |
+| `gallery/master/shiyansong.jpg` | 4272×2848 | `yansongPortrait` | /master portrait |
+| `gallery/master/shiyantao.jpg` | 1888×4096 | `yantaoPortrait` | /master portrait (two men in the picture) |
 
 ## Still missing (rendered as marked placeholders)
 

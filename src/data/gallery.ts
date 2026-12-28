@@ -16,77 +16,52 @@
 import type { PhotoId } from './photos';
 
 export interface GalleryGroup {
-  key: 'practice' | 'class' | 'drills' | 'together' | 'school' | 'more';
+  key: 'practice' | 'class' | 'drills' | 'together' | 'school';
   photos: PhotoId[];
 }
 
+// The school's choice of 2026-12-28 (by number, from all photos): what is not listed below stays registered in
+// photos.ts but is not shown.
 // prettier-ignore -- one line, one row of four
 export const gallery: GalleryGroup[] = [
   {
     key: 'practice',
-    // Shi Yanpeng (eight), Shi Yansong and Shi Yantao, and the young man of the Dec 18 photos. Cut on 2026-12-18 (too
-    // many of one master): ypRedDoorsHigh, ypBambooStep, ypStepsWings, ypHilltopPalms, ypHillSunSitting, ypRedDoorsLow,
-    // ypHallPunch, ypRedWallFist, ypStepsKnee1, ypHillBow2, grpStudioGuard. Earlier: ypHillSun1/2, ypStepsKnee2,
-    // ypHillBow3, ypHillSitting, ypStepsTilted, ypHilltopArms
     photos: [
-      'ypMeditation', 'yansongBlueRobe', 'grpRedJacketDoors',
-      'yansongSwordBamboo', 'grpBlackRobeTemple',
-      'ypTempleWall', 'yansongGuandaoHall', 'grpCypressKnee',
-      'yantaoGuandaoTemple', 'ypHallStance',
-      'grpRedJacketHall', 'ypHillBow1', 'ypBlueDoors',
-      'grpSpearDoors', 'grpCypressCrouch',
-      'ypBambooStance', 'ypTerraceCrane', 'yantaoSideKick',
+      'wuSword', 'yansongBlueRobe', 'ypTempleWall',
+      'ypRedDoorsHigh', 'wuArchery', 'grpBlackRobeTemple',
+      'grpCypressKnee', 'ypHillBow1', 'ypTerraceCrane',
+      'ypBambooStep', 'ypHillSun1', 'wuMeditation',
+      'yantaoGuandaoTemple', 'ypStepsWings', 'ypHillSitting',
+      'ypRedDoorsLow', 'ypHilltopPalms', 'grpSpearDoors',
+      'grpCypressCrouch', 'ypStepsKnee1', 'ypHillBow2',
+      'ypMeditation', 'ypStepsTilted', 'grpRedJacketHall',
+      'ypRedWallFist', 'ypHillSunSitting', 'ypStepsKnee2',
     ],
   },
   {
     key: 'class',
-    // not shown since 2026-12-20: grpCourtForm (a third upright photo – the upright ones go in pairs)
     photos: [
-      'grpPondForm', 'grpArmDrill', 'grpKneelingCorrection',
-      'grpMistCourtyard', 'grpPunchingBags',
-      'grpBlackRobeCourtyard', 'grpStaffStance',
-      'grpMonoStances', 'grpBendingDrill',
-      'grpTentHall', 'grpSwordKick',
-      'grpBlueRobePalms', 'grpBrooms',
-      'grpOrangeRobeWatching', 'grpTempleGateStance',
-      'grpCourtyardRows', 'grpPadsHillside',
+      'grpMistCourtyard', 'grpBlackRobeCourtyard',
+      'wuTempleTalk', 'stArmRaised', 'wuPoles',
+      'grpPunchingBags', 'grpBendingDrill',
+      'grpSwordKick', 'grpCourtyardRows',
     ],
   },
   {
     key: 'together',
-    // not shown: grpRedFans (an AI-restored copy with the "QQ+AI修复" mark); since 2026-12-18 grpSelfie (students in
-    // black T-shirts) and grpGreyGownCollage
+    // grpTempleSteps was the home photograph until 2026-12-28; here it also fills the last row
     photos: [
-      'grpStatueSteps', 'grpVisitorsHall',
-      'grpWillowPalms', 'grpProcession', 'grpGrandHall',
-      'grpMountainGroup', 'grpPouringDrinks',
-      'grpWelcomeHall', 'grpWuDoor', 'grpCostumeHall',
-      'grpRainSteps', 'grpYellowWall',
+      'grpTempleSteps', 'grpWuDoor', 'wuAcupuncture',
+      'wuPlumBlossom', 'wuSunset', 'grpMountainGroup',
+      'grpStatueSteps', 'banquetRoom',
     ],
   },
   {
     key: 'school',
-    // banquetRoom is registered in photos.ts but not shown
     photos: [
       'schoolLake', 'schoolForecourt',
       'schoolFlowerBeds', 'lounge',
       'diningHall', 'guestRoom',
-    ],
-  },
-  {
-    // TEMPORARY (2026-12-20): every registered photo not shown above, so the school can choose freely by number
-    // (Gallery.astro numbers all photos on the page, one count). Not here: grpTempleSteps (the home photograph).
-    key: 'more',
-    photos: [
-      'ypBambooStep', 'ypHilltopPalms', 'ypHillBow2', 'ypHillBow3',
-      'ypHallPunch', 'ypRedWallFist',
-      'ypHillSun1', 'ypRedDoorsHigh', 'ypRedDoorsLow', 'ypStepsWings',
-      'ypStepsTilted', 'ypStepsKnee1', 'ypStepsKnee2', 'ypHillSunSitting',
-      'grpStudioGuard', 'grpSelfie',
-      'ypHillSitting', 'ypHillSun2', 'ypHilltopArms', 'yanpengEarlyYears',
-      'stShavedHead', 'stTattooArm', 'stArmRaised', 'stGuard',
-      'grpRedFans', 'banquetRoom',
-      'stGlasses', 'stTemple', 'grpGreyGownCollage', 'grpCourtForm',
     ],
   },
 ];

@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # forms: LaTeX build files
 scripts/forms/.build/
+
+# camera RAW files (50 MB each): the JPEGs made from them are committed instead
+*.ARW

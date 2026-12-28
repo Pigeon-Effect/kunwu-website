@@ -100,10 +100,19 @@ import grpBlackRobeTemple from '../assets/photos/gallery/others/Weixin Image_202
 import grpCypressKnee from '../assets/photos/gallery/others/Weixin Image_20261218051541_2491_4.jpg';
 import grpVisitorsHall from '../assets/photos/gallery/others/Weixin Image_20261218051542_2492_4.jpg';
 import grpWuDoor from '../assets/photos/gallery/others/Weixin Image_20261218051543_2493_4.jpg';
-// side-kick.jpg = Shi Yantao's portrait (the school's choice, Nov 2026); original in master/originals/.
-import yantaoSideKick from '../assets/photos/master/side-kick.jpg';
-// Shi Yanpeng (entry hidden, see src/data/masters.ts): early-years.jpg = scan with the white scanner edge trimmed.
-import yanpengEarlyYears from '../assets/photos/master/early-years.jpg';
+// "Wu Shifu" (Dec 28, 2026): three are the camera's own full-size JPEGs taken out of the RAW files (.ARW, kept beside
+// them but not in git), 3000 px on the long side
+import wuArchery from '../assets/photos/gallery/Wu Shifu/bogenschiessen.jpg';
+import wuMeditation from '../assets/photos/gallery/Wu Shifu/meditation.jpg';
+import wuSword from '../assets/photos/gallery/Wu Shifu/schwert.jpg';
+import wuAcupuncture from '../assets/photos/gallery/Wu Shifu/akupunktur.jpg';
+import wuPoles from '../assets/photos/gallery/Wu Shifu/bambus.jpg';
+import wuPlumBlossom from '../assets/photos/gallery/Wu Shifu/pflaumenblueten.jpg';
+import wuSunset from '../assets/photos/gallery/Wu Shifu/sonnenuntergang.jpg';
+import wuTempleTalk from '../assets/photos/gallery/Wu Shifu/tempel.jpg';
+// The portraits on /master (the school's choice, Dec 28, 2026)
+import yansongPortrait from '../assets/photos/gallery/master/shiyansong.jpg';
+import yantaoPortrait from '../assets/photos/gallery/master/shiyantao.jpg';
 
 export interface SitePhoto {
   src: ImageMetadata;
@@ -282,14 +291,6 @@ export const photos = {
       zh: '释延朋身着深蓝色长袍，在草坡顶上开步站立，双臂向两侧伸展，头顶是深蓝的天空。',
     },
     todoReplace: true,
-  },
-  yantaoSideKick: {
-    src: yantaoSideKick,
-    alt: {
-      en: 'Shi Yantao in a dark blue jacket kicking high to the side, fists raised, in front of a red brick wall above a grey base.',
-      zh: '释延涛身着深蓝色练功服，在红砖墙前高位侧踹，双拳护于身前。',
-    },
-    todoReplace: false,
   },
   yantaoGuandaoTemple: {
     src: yantaoGuandaoTemple,
@@ -745,14 +746,6 @@ export const photos = {
     position: '66% 50%',
     todoReplace: false,
   },
-  yanpengEarlyYears: {
-    src: yanpengEarlyYears,
-    alt: {
-      en: 'An early photograph of Shi Yanpeng in a saffron robe and prayer beads, balancing on one leg on a rock with his arms spread wide, wooded hills behind him.',
-      zh: '释延朋早年留影：身着黄色僧袍、佩戴念珠，单腿立于山石之上，双臂展开，身后是青山。',
-    },
-    todoReplace: false,
-  },
   grpCypressCrouch: {
     src: grpCypressCrouch,
     alt: {
@@ -814,6 +807,92 @@ export const photos = {
       zh: '两位男子并肩站在一座灰瓦白墙、挂着红灯笼的建筑前；门上是红底金字的“武”，两旁是梅花太极标志和“中国非物质文化遗产”标志。',
     },
     position: '50% 62%',
+    todoReplace: false,
+  },
+  wuArchery: {
+    src: wuArchery,
+    alt: {
+      en: 'A smiling man with a shaved head, in a black jacket and a pale skirt, holds a round target of red, blue and yellow rope with arrows in it and raises one hand; a white wall with grey tiles behind him.',
+      zh: '一位面带笑容的光头男子身穿黑色上衣和浅色下装，手扶插着箭的红蓝黄三色圆形绳靶，一手抬起；身后是灰瓦白墙。',
+    },
+    position: '50% 30%',
+    todoReplace: false,
+  },
+  wuMeditation: {
+    src: wuMeditation,
+    alt: {
+      en: 'A man with a shaved head, in a black jacket, sits in meditation before a great weathered rock, eyes closed, his hands resting on his knees.',
+      zh: '一位身穿黑色上衣的光头男子在一块饱经风霜的巨石前静坐，双目微闭，双手置于膝上。',
+    },
+    position: '51% 50%',
+    todoReplace: false,
+  },
+  wuSword: {
+    src: wuSword,
+    alt: {
+      en: 'A man with a shaved head, in a black jacket and blue trousers, points a sword with a red tassel out over still green water, one knee raised.',
+      zh: '一位身穿黑色上衣、蓝色长裤的光头男子提膝持剑，剑系红穗，指向平静的碧水。',
+    },
+    position: '100% 50%',
+    todoReplace: false,
+  },
+  wuAcupuncture: {
+    src: wuAcupuncture,
+    alt: {
+      en: 'An acupuncture figure covered with meridians and points stands on a table; behind it a man with a shaved head sits with his fingers at his temples, calligraphy on the wall.',
+      zh: '桌上立着一尊标满经络与穴位的针灸人偶；后面坐着一位光头男子，手指按着太阳穴，墙上挂着书法。',
+    },
+    position: '50% 25%',
+    todoReplace: false,
+  },
+  wuPoles: {
+    src: wuPoles,
+    alt: {
+      en: 'A person in black leaps with arms spread above a field of upright wooden posts; a man with a shaved head in a long pale robe stands among the posts and watches.',
+      zh: '一位黑衣人在一片木桩之上展臂腾跃；一位身穿浅色长袍的光头男子站在木桩间观看。',
+    },
+    todoReplace: false,
+  },
+  wuPlumBlossom: {
+    src: wuPlumBlossom,
+    alt: {
+      en: 'Pink plum blossoms and buds on the bare branches of an old tree, in soft light.',
+      zh: '柔和的光线中，老树的枯枝上绽放着粉红色的梅花与花苞。',
+    },
+    todoReplace: false,
+  },
+  wuSunset: {
+    src: wuSunset,
+    alt: {
+      en: 'A man with a shaved head, in an ochre robe, leans towards a bush with red buds on a hillside, the sun low in a hazy sky.',
+      zh: '山坡上，一位身穿土黄色僧袍的光头男子俯身靠近一丛缀满红色花苞的灌木，朦胧的天空中太阳低垂。',
+    },
+    position: '50% 95%',
+    todoReplace: false,
+  },
+  wuTempleTalk: {
+    src: wuTempleTalk,
+    alt: {
+      en: 'A young woman with a braid, a book open in her lap, and a man with a shaved head in an ochre robe sit facing each other in conversation, yellow curtains behind them.',
+      zh: '一位梳着辫子、膝上摊开一本书的年轻女子与一位身穿土黄色僧袍的光头男子相对而坐交谈，身后是黄色的帷幔。',
+    },
+    position: '50% 100%',
+    todoReplace: false,
+  },
+  yansongPortrait: {
+    src: yansongPortrait,
+    alt: {
+      en: 'Shi Yansong in a black robe with prayer beads holds a stance, one arm raised high and the other stretched out, before a great red temple hall.',
+      zh: '释延淞身穿黑色长袍、佩戴念珠，一臂高举、一臂平伸定势，身后是红色大殿。',
+    },
+    todoReplace: false,
+  },
+  yantaoPortrait: {
+    src: yantaoPortrait,
+    alt: {
+      en: 'Shi Yantao and another man stand side by side before a white building with a grey tiled roof and red lanterns; above the door the character 武 in gold on red.',
+      zh: '释延涛与另一位男子并肩站在一座灰瓦白墙、挂着红灯笼的建筑前；门上是红底金字的“武”。',
+    },
     todoReplace: false,
   },
 } satisfies Record<string, SitePhoto>;
