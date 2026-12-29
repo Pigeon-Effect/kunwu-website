@@ -17,7 +17,7 @@ Location: Heze, Shandong, China.
 - Content in Astro content collections (Markdown/MDX), one file per language
 - UI strings in `src/i18n/{en,zh}.json`
 - Deployment: Cloudflare Worker with static assets (`wrangler.jsonc`), deployed by Cloudflare on every push to `main`; https://kunwukungfu.com, at the domain root (`SITE_URL` / `SITE_BASE` in `astro.config.mjs`). GitHub Pages only redirects the old address (`.github/workflows/old-address.yml`, run by hand)
-- `worker/index.ts` is the only server code: `/` → `/en/` or `/zh/`, and `/api/signup` → an email to the school (Cloudflare Email Service). Nothing is stored
+- `worker/index.ts` is the only server code: `/` → `/en/` or `/zh/`, and `/api/signup` → an email to the school (Cloudflare Email Service). Nothing is stored. The receiving mailbox is the Worker's secret `MAIL_TO`, set in the Cloudflare dashboard – never in the repository
 
 ## Hard rules (China compatibility)
 - NO Google services: no Google Fonts, Maps, Analytics, reCAPTCHA, YouTube embeds.
@@ -76,4 +76,4 @@ Location: Heze, Shandong, China.
 ## Open questions (do not invent answers)
 - Domain: `kunwukungfu.com` (bought 2026-12-29). The logo's source image shows `yanpengshaolin.com` (cut off in the site's logo).
 - Payment of the stay itself: settled with the school after the registration fee (2026-12-20) – how and when is not on the site. Accommodation details beyond the room (heating, laundry); what exactly neigong covers (the list on /training is a first draft from what the site already shows: breathing, 站桩, 静坐, 八段锦; the school's class notes now name 气功 daily, and 硬气功, 健身气功, 八段锦, 易筋经, 五禽戏, 禅修; they also name 散打 where the site says MMA)
-- Contact details still missing (WeChat ID – address and phone given 2026-12-20, email 2026-12-29); the school's coordinates for the pin on the map (a link from Amap / Baidu / Google Maps would do)
+- Contact details still missing (WeChat ID – address and phone given 2026-12-20; email: `kunwukungfu@atomicmail.io` was given, but goes into `contact.email` only once someone has confirmed that the mailbox exists); the school's coordinates for the pin on the map (a link from Amap / Baidu / Google Maps would do)

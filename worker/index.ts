@@ -2,7 +2,7 @@
  * The only code that runs on a server: everything else is static files (dist/).
  *   /            sends visitors to /zh/ if their browser speaks Chinese, otherwise to /en/ (www → the bare domain)
  *   /api/signup  the short sign-up form on /apply: one email to the school's mailbox, nothing is stored
- * Settings (mailbox, sender, limit): wrangler.jsonc.
+ * Settings (sender, limit): wrangler.jsonc; the mailbox: the secret MAIL_TO in the Cloudflare dashboard.
  */
 import { stays } from '../src/config/booking';
 import { isLang, lengthLabel, type Lang } from '../src/i18n/labels';
@@ -13,7 +13,8 @@ interface Address {
 }
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
-  MAIL_TO: string;
+  /** the mailbox sign-ups go to: a secret, set in the Cloudflare dashboard only; without it nothing is sent */
+  MAIL_TO?: string;
   MAIL_FROM: string;
   /** missing in preview builds of a branch: the form then answers with an error instead of writing to the school */
   MAIL?: {
@@ -91,6 +92,7 @@ const signUp = async (request: Request, env: Env): Promise<Response> => {
 
   try {
     if (!env.MAIL) throw new Error('no MAIL binding');
+    if (!env.MAIL_TO) throw new Error('the secret MAIL_TO is not set');
     await env.MAIL.send({
       to: env.MAIL_TO,
       from: { email: env.MAIL_FROM, name: 'Kunwu Kung Fu Website' },
@@ -101,7 +103,7 @@ const signUp = async (request: Request, env: Env): Promise<Response> => {
   } catch (err) {
     // the reason only, never what the person wrote
     const { code, message: reason } = err as { code?: string; message?: string };
-    console.error('sign-up not sent', code ?? '', reason ?? '');
+    console.error('sign-up not sent', code ?? reason ?? '');
     return answer('error');
   }
   return answer('sent');

@@ -109,6 +109,8 @@ command `npx wrangler deploy`). A Worker and not Cloudflare Pages, because only 
   Actions → "Redirect the old address" → **Run workflow** is run once; then every page there leads to the new one.
 
 **Sign-up form** – `SignUp.astro` on /apply → `/api/signup` → one email to the school's mailbox, with the visitor's
-address as reply-to. To change the mailbox: verify the new address in Cloudflare (Email Service → Email Routing →
-Destination Addresses), then change it in both places in `wrangler.jsonc`. The address shown on the site is
-`contact.email` in `src/config/site.ts`.
+address as reply-to. The mailbox is not in the code: it is the
+secret `MAIL_TO` of the Worker (Cloudflare dashboard → the Worker → Settings → Variables and Secrets), and must be a
+verified address there (Email Service → Email Routing → Destination Addresses). Changing it needs no commit. Locally:
+a file `.dev.vars` with `MAIL_TO=test@example.com` (not committed). The address shown on the site is separate:
+`contact.email` in `src/config/site.ts`, `null` until the school's mailbox is confirmed.

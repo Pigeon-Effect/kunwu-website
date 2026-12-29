@@ -16,7 +16,8 @@ export interface SiteContact {
 }
 
 export const contact: SiteContact = {
-  email: 'kunwukungfu@atomicmail.io',
+  // shown on /apply, /contact and to search engines. Set it once someone has confirmed that the school's mailbox exists
+  email: null,
   phone: '+86 156 4971 5565',
   wechatId: null,
   wechatQr: null,

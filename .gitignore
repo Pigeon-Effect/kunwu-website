@@ -34,3 +34,6 @@ old-address/
 
 # wrangler
 .wrangler/
+
+# local secrets of the Worker
+.dev.vars*
