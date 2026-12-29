@@ -4,17 +4,13 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 /**
- * Base path and site URL come from the environment, so the same code builds for
- * GitHub Pages (sub-folder) and for a domain root (later, China-friendly host).
- *   SITE_BASE  path the site is served under   default: /kunwu-website/
- *              domain root: SITE_BASE=/
- *              (BASE_PATH is still accepted as an older name for the same thing)
+ * The site lives at the root of its own domain. Both can be set from the environment, for another place:
  *   SITE_URL   origin, used for canonical / hreflang / og URLs and the sitemap
- * Git Bash on Windows rewrites values that look like paths – prefix with MSYS_NO_PATHCONV=1.
+ *   SITE_BASE  path the site is served under
  * All internal links go through localePath() / asset() in src/i18n/utils.ts, which read the base.
  */
-const site = process.env.SITE_URL || 'http://localhost:4321';
-const base = process.env.SITE_BASE || process.env.BASE_PATH || '/kunwu-website/';
+const site = process.env.SITE_URL || 'https://kunwukungfu.com';
+const base = process.env.SITE_BASE || '/';
 
 export default defineConfig({
   site,

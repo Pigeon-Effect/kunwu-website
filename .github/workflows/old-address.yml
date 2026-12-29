@@ -1,0 +1,33 @@
+# The site itself is deployed by Cloudflare (wrangler.jsonc), not from here.
+# This turns the old address, https://pigeon-effect.github.io/kunwu-website/, into signposts to kunwukungfu.com.
+# Run it once by hand – Actions → "Redirect the old address" → Run workflow – and only when the new address works.
+name: Redirect the old address
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  redirect:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The new address must answer first
+        run: curl --fail --silent --show-error --location --output /dev/null https://kunwukungfu.com/en/
+      - run: node scripts/old-address.mjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: old-address
+      - id: deployment
+        uses: actions/deploy-pages@v5

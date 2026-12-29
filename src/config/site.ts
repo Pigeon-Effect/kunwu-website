@@ -16,7 +16,7 @@ export interface SiteContact {
 }
 
 export const contact: SiteContact = {
-  email: null,
+  email: 'kunwukungfu@atomicmail.io',
   phone: '+86 156 4971 5565',
   wechatId: null,
   wechatQr: null,

@@ -5,6 +5,7 @@
  */
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import EmailLink from '../../components/EmailLink.astro';
 import SchoolMap from '../../components/SchoolMap.astro';
 import { address, contact, mapLink } from '../../config/site';
 import { getLangStaticPaths, useT, type Lang } from '../../i18n/utils';
@@ -67,7 +68,7 @@ const sep = lang === 'zh' ? '：' : ': ';
       <section class="col card" aria-labelledby="email-title">
         <h2 id="email-title">{t.contact.emailTitle}</h2>
         <p>
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <EmailLink email={contact.email} />
         </p>
       </section>
     )

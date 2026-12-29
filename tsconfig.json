@@ -6,7 +6,7 @@
     "resolveJsonModule": true,
     "noUncheckedIndexedAccess": true,
     "paths": {
-      "~/*": ["src/*"]
+      "~/*": ["./src/*"]
     }
   }
 }

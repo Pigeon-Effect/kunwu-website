@@ -51,8 +51,8 @@ export const stays: Stay[] = [
 /**
  * The spring offer (the school, 2026-12-20): whoever registers before the end of 31 March 2027, China time, pays the
  * `offer` prices of the stays. /apply shows it at the top and in the table (the usual price struck through) as long
- * as the site is built before `until`; the deploy workflow rebuilds the site on 1 April, 00:05 China time, so it
- * goes away by itself. Taken off the site on 2026-12-28 (the owner): `active: false` – true brings it back. A new offer: new `until`, new `offer` prices, new words in i18n (`offer`).
+ * as the site is built before `until`; rebuild the site on 1 April for it to go away (since the move to
+ * Cloudflare nothing does that by itself). Taken off the site on 2026-12-28 (the owner): `active: false` – true brings it back. A new offer: new `until`, new `offer` prices, new words in i18n (`offer`).
  */
 export const springOffer = {
   active: false,

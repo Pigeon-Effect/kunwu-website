@@ -1,0 +1,166 @@
+---
+/**
+ * The short sign-up form on /apply: name, email, arrival, length of stay, message – sent to the school's mailbox by
+ * the Worker (worker/index.ts), stored nowhere. No passport or health details here; those are on the PDF forms.
+ * Without JavaScript the browser posts it and comes back to #signup-sent, #signup-invalid or #signup-error.
+ */
+import EmailLink from './EmailLink.astro';
+import { stays } from '../config/booking';
+import { contact } from '../config/site';
+import { lengthLabel, useT, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = useT(lang).signup;
+---
+
+<section id="signup" class="col card" aria-labelledby="signup-title">
+  <h2 id="signup-title">{s.title}</h2>
+  <p>{s.text}</p>
+
+  <form method="post" action="/api/signup" data-signup>
+    <input type="hidden" name="lang" value={lang} />
+    <div class="field">
+      <label for="signup-name">{s.name}</label>
+      <input id="signup-name" name="name" type="text" autocomplete="name" maxlength="100" required />
+    </div>
+    <div class="field">
+      <label for="signup-email">{s.email}</label>
+      <input id="signup-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+    </div>
+    <div class="field">
+      <label for="signup-arrival">{s.arrival}</label>
+      <input id="signup-arrival" name="arrival" type="date" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="signup-stay">{s.stay}</label>
+      <select id="signup-stay" name="stay">
+        <option value="">{s.stayOpen}</option>
+        {stays.map((stay) => <option value={stay.id}>{lengthLabel(lang, stay.length)}</option>)}
+      </select>
+    </div>
+    <div class="field full">
+      <label for="signup-message">{s.message}</label>
+      <textarea id="signup-message" name="message" rows="4" maxlength="4000"></textarea>
+    </div>
+    <!-- for robots only: nobody sees it, and whoever fills it in is not a person -->
+    <div class="trap" aria-hidden="true">
+      <label for="signup-website">Website</label>
+      <input id="signup-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="full end">
+      <button type="submit" class="button" data-busy={s.busy}>{s.send}</button>
+      <p class="soft small">{s.privacy}</p>
+    </div>
+  </form>
+
+  <div role="status" aria-live="polite">
+    <p id="signup-sent" class="result">{s.sent}</p>
+    <p id="signup-invalid" class="result">{s.invalid}</p>
+    <p id="signup-error" class="result">
+      {s.error}
+      {contact.email && <EmailLink email={contact.email} />}
+    </p>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-signup]');
+  if (form) {
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    const label = button.textContent;
+    const show = (result: string) => {
+      for (const p of document.querySelectorAll('.result')) p.classList.toggle('on', p.id === `signup-${result}`);
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      show('');
+      button.disabled = true;
+      button.textContent = button.dataset.busy ?? label;
+      let result = 'error';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        result = ((await res.json()) as { result: string }).result;
+      } catch {
+        /* offline, or no server behind the form: the error line names the school's address */
+      }
+      button.disabled = false;
+      button.textContent = label;
+      show(result);
+      if (result === 'sent') form.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 1.25rem;
+    margin-top: 1.25rem;
+  }
+  form[hidden] {
+    display: none;
+  }
+  .full {
+    grid-column: 1 / -1;
+  }
+  @media (max-width: 34rem) {
+    .field {
+      grid-column: 1 / -1;
+    }
+  }
+  .field {
+    min-width: 0;
+  }
+  label {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  input,
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    height: 2.6rem;
+    margin-top: 0.15rem;
+    padding: 0.3rem 0.1rem;
+    border: 0;
+    border-bottom: 1px solid rgb(28 27 25 / 0.35);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    line-height: 1.75;
+  }
+  textarea {
+    height: auto;
+    resize: vertical;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-bottom-color: var(--color-ink);
+    background-color: rgb(28 27 25 / 0.04);
+  }
+  .trap {
+    position: absolute;
+    left: -100vw;
+  }
+  .end > p {
+    margin-top: 0.75rem;
+  }
+  .result {
+    display: none;
+    margin-top: 1.25rem;
+  }
+  .result:target,
+  .result.on {
+    display: block;
+  }
+</style>

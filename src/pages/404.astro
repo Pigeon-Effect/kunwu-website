@@ -7,7 +7,7 @@ const en = useT('en');
 const zh = useT('zh');
 ---
 
-<Base lang="en" title={en.meta.notFound.title} description={en.meta.notFound.description}>
+<Base lang="en" title={en.meta.notFound.title} description={en.meta.notFound.description} noindex>
   <section class="col card page-head">
     <h1>{en.notFound.title}</h1>
     <p>{en.notFound.text} <a href={localePath('en')}>{en.notFound.home}</a></p>

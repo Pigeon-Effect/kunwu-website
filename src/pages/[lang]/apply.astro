@@ -1,6 +1,6 @@
 ---
 /**
- * /apply – three steps: the application form, the medical confirmation (both to fill in here and download as
+ * /apply – first the short sign-up (SignUp.astro, an email to the school), then three steps: the application form, the medical confirmation (both to fill in here and download as
  * PDF, or blank), then sending them and transferring the registration fee (€200) to the school's account – the only
  * payment the site asks for; the school then contacts the student about the rest (2026-12-20). The only place on
  * the site with the prices: after the steps, one row per length of stay (the length, what a week of it costs, the
@@ -8,7 +8,9 @@
  * the extras. Prices and bank details: src/config/booking.ts.
  */
 import Base from '../../layouts/Base.astro';
+import EmailLink from '../../components/EmailLink.astro';
 import FormFill from '../../components/FormFill.astro';
+import SignUp from '../../components/SignUp.astro';
 import CurrencySwitch from '../../components/CurrencySwitch.astro';
 import Money from '../../components/Money.astro';
 import { formById } from '../../data/forms';
@@ -67,6 +69,8 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     )
   }
 
+  <SignUp lang={lang} />
+
   {
     steps.map((step, i) => (
       <section id={step.id} class="col card" aria-labelledby={`${step.id}-title`}>
@@ -95,7 +99,7 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
             <>
               <dt class="soft">{t.apply.email}</dt>
               <dd>
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                <EmailLink email={contact.email} />
               </dd>
             </>
           )}
