@@ -174,7 +174,7 @@
     "message": "Message (optional)",
     "send": "Send",
     "busy": "Sending …",
-    "privacy": "What you write is sent by email to the school in China. Please leave out passport and health details.",
+    "privacy": "What you write is sent by email to the people who look after this website, who pass it on to the school in China. Please leave out passport and health details.",
     "sent": "Thank you. Your message is on its way to the school.",
     "invalid": "Please check your name and email address, then send it again.",
     "error": "Your message could not be sent. Please contact the school directly:"
@@ -230,7 +230,7 @@
       "This website sets no cookies and uses no analytics, tracking or advertising services. All fonts, images and scripts are served by this website itself; nothing is loaded from third parties.",
       "The application forms are filled in and turned into PDF files in your own browser. Your answers are not sent to us or to anyone else; only the forms you send yourself reach the school.",
       "Like every web server, the host of this website records technical access data – such as IP address, time and the page requested – in its log files.",
-      "The sign-up form is different: what you write there is sent as an email to the school’s mailbox in order to answer you. The school is in China. Cloudflare, which hosts this website, delivers the email; the website itself keeps no copy.",
+      "The sign-up form is different: what you write there is sent as an email to the people who look after this website. They pass it on to the school in China so that it can answer you. Cloudflare, which hosts this website, delivers the email; the website itself keeps no copy.",
       "The registration fee is paid by bank transfer, straight to the school’s account. This website takes no payments and handles no payment details."
     ],
     "termsTitle": "Booking terms",
