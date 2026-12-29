@@ -1,10 +1,11 @@
 /**
- * Booking configuration – the ONLY place where prices and the school's bank details live.
+ * Booking configuration – the ONLY place where prices live.
  *
  * There is one program – all the branches of kung fu, and neigong. What a visitor chooses is only how long they
  * stay, and so the price. Paid on the site's word is only the registration fee of €200, by bank transfer to the
- * school's account (`bank` below); the school then contacts the student, and the price of the stay is settled with
- * the school afterwards (2026-12-20: no Stripe).
+ * school's account; the price of the stay is settled with the school afterwards (2026-12-20: no Stripe). The bank
+ * details are not on the site and never in this public repository: the school sends them to the student by email
+ * (2026-12-29).
  *
  * Prices are fixed in three currencies (visitors switch between them on /apply): euro first – the
  * longer the stay, the less a week costs, down to €1,200 a month for three months – and dollar and yuan set from it
@@ -69,16 +70,6 @@ export const PRICES_CONFIRMED = true;
  */
 export const registration = {
   price: { EUR: 200, USD: 220, CNY: 1500 } satisfies Money,
-};
-
-/** The school's account, for the registration fee only (the school, 2026-12-20). Shown on /apply as given. */
-export const bank = {
-  beneficiary: 'WU YANPENG',
-  account: '6217 8580 0016 5930 170',
-  bank: 'BANK OF CHINA HENAN BRANCH BANKING DEP.',
-  swift: 'BKCHCNBJ530',
-  address: 'Yaoshun Peony Hotel, Yaoshun Peony Industrial Park, Heze, Shandong, China',
-  phone: '+86 156 4971 5565',
 };
 
 /** Extras: a single room instead of the shared double room (a month), private lessons (an hour). */

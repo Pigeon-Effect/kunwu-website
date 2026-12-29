@@ -5,7 +5,8 @@
  * payment the site asks for; the school then contacts the student about the rest (2026-12-20). The only place on
  * the site with the prices: after the steps, one row per length of stay (the length, what a week of it costs, the
  * price) in euro, dollar or yuan (the switch beside the title), what every stay includes, the registration fee and
- * the extras. Prices and bank details: src/config/booking.ts.
+ * the extras. Prices: src/config/booking.ts. The school's bank details are not on the site: it sends them to the
+ * student by email (2026-12-29).
  */
 import Base from '../../layouts/Base.astro';
 import EmailLink from '../../components/EmailLink.astro';
@@ -21,30 +22,16 @@ import {
   registration,
   singleRoomPerMonth,
   privateLessonPerHour,
-  bank,
-  formatPrice,
   offerRuns,
   PRICES_CONFIRMED,
 } from '../../config/booking';
-import { fill, getLangStaticPaths, intlLocale, lengthLabel, useT, type Lang } from '../../i18n/utils';
+import { getLangStaticPaths, lengthLabel, useT, type Lang } from '../../i18n/utils';
 
 export const getStaticPaths = getLangStaticPaths;
 
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
-const locale = intlLocale[lang];
 const offer = offerRuns();
-
-// the school's account, one row each – the button copies the value as a banking app wants it (no spaces)
-const bankRows = [
-  { label: t.apply.bank.amount, value: formatPrice(registration.price.EUR, locale, 'EUR'), copy: String(registration.price.EUR) },
-  { label: t.apply.bank.beneficiary, value: bank.beneficiary, copy: bank.beneficiary },
-  { label: t.apply.bank.account, value: bank.account, copy: bank.account.replace(/\s/g, ''), nums: true },
-  { label: t.apply.bank.bank, value: bank.bank, copy: bank.bank },
-  { label: t.apply.bank.swift, value: bank.swift, copy: bank.swift },
-  { label: t.apply.bank.address, value: bank.address, copy: bank.address },
-  { label: t.apply.bank.phone, value: bank.phone, copy: bank.phone.replace(/\s/g, ''), tel: true },
-];
 
 const steps = [
   { id: 'application', title: t.apply.applicationTitle, text: t.apply.applicationText, form: formById('application') },
@@ -114,31 +101,6 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     }
 
     <p class="pay-text">{t.apply.payText}</p>
-    <dl class="bank" data-copy-list data-copied={t.apply.copied}>
-      {
-        bankRows.map((row) => (
-          <div class="bank-row">
-            <dt class="soft">{row.label}</dt>
-            <dd class:list={{ nums: row.nums }}>
-              {row.tel ? <a href={`tel:${row.copy}`}>{row.value}</a> : row.value}
-            </dd>
-            <dd class="copy-cell">
-              <button
-                type="button"
-                class="button copy"
-                data-copy={row.copy}
-                aria-label={fill(t.apply.copyLabel, { item: row.label })}
-                hidden
-              >
-                {t.apply.copy}
-              </button>
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
-    <p class="sr-only" aria-live="polite" data-copy-status></p>
-
     <h3 class="policy-title">{t.apply.stayPayTitle}</h3>
     <p class="policy">{t.apply.stayPay}</p>
 
@@ -205,29 +167,6 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
   </section>
 </Base>
 
-<script>
-  // copy a row of the bank details: the buttons appear only where the clipboard can be written
-  const list = document.querySelector<HTMLElement>('[data-copy-list]');
-  const status = document.querySelector<HTMLElement>('[data-copy-status]');
-  if (list && navigator.clipboard) {
-    list.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
-      const label = button.textContent ?? '';
-      const done = list.dataset.copied ?? '';
-      button.hidden = false;
-      button.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(button.dataset.copy ?? '');
-          button.textContent = done;
-          if (status) status.textContent = `${done}: ${button.dataset.copy}`;
-          setTimeout(() => (button.textContent = label), 1600);
-        } catch {
-          /* the browser refused: the text can still be selected by hand */
-        }
-      });
-    });
-  }
-</script>
-
 <style>
   .step {
     display: flex;
@@ -250,59 +189,6 @@ const num = (i: number) => (lang === 'zh' ? ['一', '二', '三'][i] : String(i 
     margin-top: 1.5rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--color-line);
-  }
-  /* each row: the label, the value, and the copy button on the right; on phones the label above the value */
-  .bank {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    margin-top: 1rem;
-  }
-  .bank-row {
-    display: contents;
-  }
-  .bank dt {
-    grid-column: 1 / -1;
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--color-line);
-    font-size: 0.8125rem;
-  }
-  .bank dd {
-    padding: 0.1rem 0 0.5rem;
-    overflow-wrap: anywhere;
-  }
-  @media (min-width: 40rem) {
-    .bank {
-      grid-template-columns: auto minmax(0, 1fr) auto;
-    }
-    .bank dt {
-      grid-column: auto;
-      padding: 0.45rem 1.25rem 0.45rem 0;
-      font-size: inherit;
-    }
-    .bank dd {
-      padding: 0.45rem 0;
-      border-top: 1px solid var(--color-line);
-    }
-  }
-  .bank .nums {
-    font-variant-numeric: tabular-nums;
-  }
-  .bank .copy-cell {
-    padding-left: 0.75rem;
-    text-align: right;
-    white-space: nowrap;
-    overflow-wrap: normal;
-  }
-  .copy {
-    padding: 0.15rem 0.8rem;
-    font-size: 0.8125rem;
-    border-color: var(--color-line);
-  }
-  .copy:hover {
-    border-color: var(--color-ink);
-  }
-  .copy[hidden] {
-    display: none;
   }
   .prices-head {
     display: flex;
