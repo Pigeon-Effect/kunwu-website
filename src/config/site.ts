@@ -24,7 +24,7 @@ export const contact: SiteContact = {
   coordinates: null,
 };
 
-/** The school's address – the English one as the school gave it with its bank details (2026-12-20). */
+/** The school's address – the English one as the school gave it (2026-12-20). */
 export const address = {
   confirmed: true,
   zh: '山东省菏泽市牡丹区尧舜产业园内尧舜牡丹酒店 坤武国际功夫文化中心',
