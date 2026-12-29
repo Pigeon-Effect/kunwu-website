@@ -98,10 +98,19 @@ The previous design (lacquer nav bar, paintings, seals) is on the branch `archiv
 
 ## Deployment
 
-Pushing to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml` (enable Pages → Source: GitHub Actions in the repo settings).
-Without a custom domain the site is served at `https://<owner>.github.io/<repo>/`.
-To redeploy without a new commit: Actions → "Deploy to GitHub Pages" → **Run workflow** (on `main`). Do not re-run old runs – they would put an old build online, so the workflow now refuses to deploy any commit that is not the current `main`.
-The base path comes from `SITE_BASE` (default `/kunwu-website/`; `BASE_PATH` is still accepted). For a domain root – e.g. a
-China-friendly host later – build with `SITE_BASE=/ SITE_URL=https://<domain> npm run build`; all links go through
-`localePath()` / `asset()`, nothing is hard-coded. On GitHub: add `public/CNAME` and set the repository variables
-`SITE_URL=https://<domain>` and `SITE_BASE=/`.
+The site runs on Cloudflare as a Worker with static files (`wrangler.jsonc`), at https://kunwukungfu.com. A push to
+`main` builds and deploys it (Workers Builds, connected to this repository: build command `npm run build`, deploy
+command `npx wrangler deploy`). A Worker and not Cloudflare Pages, because only a Worker can send email.
+
+- `dist/` is served as plain files; cache rules in `public/_headers` (which also keeps the `workers.dev` address out of search engines).
+- `worker/index.ts` answers two addresses: `/` (to `/en/` or `/zh/`, by the browser's language) and `/api/signup`.
+- To try it with the form: `npm run build && npx wrangler dev`. Emails are not sent, but written to `.wrangler/tmp/`.
+- The old address, https://pigeon-effect.github.io/kunwu-website/, keeps the last version deployed there until
+  Actions → "Redirect the old address" → **Run workflow** is run once; then every page there leads to the new one.
+
+**Sign-up form** – `SignUp.astro` on /apply → `/api/signup` → one email to the school's mailbox, with the visitor's
+address as reply-to. The mailbox is not in the code: it is the
+secret `MAIL_TO` of the Worker (Cloudflare dashboard → the Worker → Settings → Variables and Secrets), and must be a
+verified address there (Email Service → Email Routing → Destination Addresses). Changing it needs no commit. Locally:
+a file `.dev.vars` with `MAIL_TO=test@example.com` (not committed). The address shown on the site is separate:
+`contact.email` in `src/config/site.ts`, `null` until the school's mailbox is confirmed.

@@ -28,3 +28,12 @@ scripts/forms/.build/
 
 # camera RAW files (50 MB each): the JPEGs made from them are committed instead
 *.ARW
+
+# signposts at the old address (scripts/old-address.mjs)
+old-address/
+
+# wrangler
+.wrangler/
+
+# local secrets of the Worker
+.dev.vars*

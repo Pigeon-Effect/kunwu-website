@@ -1,6 +1,7 @@
 ---
 /**
- * `/` – sends visitors to /zh/ if their browser prefers Chinese, otherwise to /en/.
+ * `/` – on Cloudflare the Worker answers here with a redirect (worker/index.ts); this page is for everywhere else
+ * (astro dev and preview). It sends visitors to /zh/ if their browser prefers Chinese, otherwise to /en/.
  * Without JavaScript: meta refresh to /en/ plus visible links to both.
  */
 import { localePath } from '../i18n/utils';
@@ -14,7 +15,6 @@ const zh = localePath('zh');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kunwu Kung Fu · 坤武功夫</title>
-    <meta name="robots" content="noindex" />
     <link rel="canonical" href={new URL(en, Astro.site).href} />
     <script is:inline define:vars={{ en, zh }}>
       var langs = navigator.languages || [navigator.language || ''];

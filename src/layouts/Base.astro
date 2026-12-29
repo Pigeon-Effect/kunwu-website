@@ -9,6 +9,7 @@ import latin from '@fontsource/source-serif-4/files/source-serif-4-latin-400-nor
 import latinExt from '@fontsource/source-serif-4/files/source-serif-4-latin-ext-400-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { contact } from '../config/site';
 import { asset, htmlLang, locales, switchLangPath, useT, type Lang, type RouteKey } from '../i18n/utils';
 
 interface Props {
@@ -17,14 +18,38 @@ interface Props {
   description: string;
   /** which menu item is the current page */
   route?: RouteKey;
+  /** keep the page out of search engines (the 404 page) */
+  noindex?: boolean;
 }
 
-const { lang, title, description, route } = Astro.props;
+const { lang, title, description, route, noindex } = Astro.props;
 const t = useT(lang);
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, Astro.site);
 const alternate = (l: Lang) => new URL(switchLangPath(pathname, l), Astro.site).href;
 const ogImage = new URL(asset('og-image.jpg'), Astro.site).href;
+
+// the school, for search engines (schema.org) – on the home pages, only what the site itself says
+const school = route === 'home' && {
+  '@context': 'https://schema.org',
+  '@type': 'SportsActivityLocation',
+  '@id': new URL(asset('#school'), Astro.site).href,
+  name: t.site.fullName,
+  alternateName: [t.site.name, useT(lang === 'en' ? 'zh' : 'en').site.fullName],
+  description,
+  url: canonical.href,
+  logo: new URL(asset('icon-512.png'), Astro.site).href,
+  image: ogImage,
+  telephone: contact.phone ?? undefined,
+  email: contact.email ?? undefined,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: lang === 'zh' ? '尧舜产业园内尧舜牡丹酒店' : 'Yaoshun Peony Hotel, Yaoshun Peony Industrial Park',
+    addressLocality: lang === 'zh' ? '菏泽市' : 'Heze',
+    addressRegion: lang === 'zh' ? '山东省' : 'Shandong',
+    addressCountry: 'CN',
+  },
+};
 
 // Chinese: Noto Serif SC, cut down after the build to the characters this language's pages use
 // (scripts/fonts.mjs writes dist/fonts/han-<lang>.woff2 and, for the odd rare character, han-<lang>-extra.woff2).
@@ -54,9 +79,20 @@ const fontCss = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical.href} />
-    {locales.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={alternate(l)} />)}
-    <link rel="alternate" hreflang="x-default" href={alternate('en')} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={canonical.href} />
+          {locales.map((l) => (
+            <link rel="alternate" hreflang={htmlLang[l]} href={alternate(l)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={alternate('en')} />
+        </>
+      )
+    }
+    {school && <script is:inline type="application/ld+json" set:html={JSON.stringify(school)} />}
 
     <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontCss} />

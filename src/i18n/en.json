@@ -32,28 +32,28 @@
   },
   "meta": {
     "home": {
-      "title": "Kunwu Kung Fu – kung fu school in Heze, China",
+      "title": "Shaolin kung fu school in China – Kunwu Kung Fu, Shandong",
       "description": "Train Shaolin kung fu, Tai Chi, Wing Chun, MMA and neigong in Heze, Shandong, with masters of the Meihua Quan lineage. Live, eat and train at the school."
     },
     "master": {
-      "title": "The masters – Kunwu Kung Fu",
+      "title": "The Shaolin kung fu masters – Kunwu Kung Fu, China",
       "description": "Shi Yanpeng, Shi Yansong and Shi Yantao, lay disciples of the Shaolin Temple – Shi Yansong and Shi Yantao also successors of Meihua Quan (Plum Blossom Fist)."
     },
     "gallery": {
-      "title": "Gallery – Kunwu Kung Fu",
-      "description": "Photos of the masters and students in training, and of the school in Heze."
+      "title": "Photos of kung fu training in China – Kunwu Kung Fu",
+      "description": "Photos of the masters at practice, of students in class, and of the Kunwu kung fu school in Heze, Shandong, China."
     },
     "training": {
-      "title": "Training – Kunwu Kung Fu",
+      "title": "Kung fu training and daily schedule – Kunwu Kung Fu, China",
       "description": "One program: Shaolin kung fu, Tai Chi, MMA and Wing Chun, and neigong, their inner side – and a day at the school, from Tai Chi at first light to the evening class."
     },
     "apply": {
-      "title": "Apply – Kunwu Kung Fu",
-      "description": "Lengths of stay and prices, the application form and the medical confirmation form – fill them in online and download them as PDF – and payment."
+      "title": "Sign up and prices – Kunwu Kung Fu school, China",
+      "description": "Sign up for kung fu training in China, from one week to three months: prices with room and meals, the application form and the medical confirmation."
     },
     "contact": {
-      "title": "Contact and address – Kunwu Kung Fu",
-      "description": "Address of Kunwu Kung Fu in Heze, Shandong, China."
+      "title": "Contact and address – Kunwu Kung Fu, Heze, China",
+      "description": "Address, map and phone number of the Kunwu kung fu school in Heze, Shandong, China."
     },
     "notFound": {
       "title": "Page not found – Kunwu Kung Fu",
@@ -134,7 +134,7 @@
   },
   "apply": {
     "title": "Apply",
-    "lede": "Three steps: the application form, a medical confirmation signed by a doctor, and the registration fee.",
+    "lede": "Sign up with a short message first. Then come three steps: the application form, a medical confirmation signed by a doctor, and the registration fee.",
     "applicationTitle": "Application form",
     "applicationText": "Fill it in here and download it as a PDF – or download the blank form and fill it in on screen or by hand. Then print it and sign it.",
     "medicalTitle": "Medical confirmation",
@@ -162,6 +162,22 @@
     "offerText": "Register by 31 March 2027, China time, and you pay the spring prices for your stay – lower for every length of stay. They are in the prices below, beside the usual ones.",
     "policyTitle": "Cancellation",
     "policy": "Your booking is a commitment. Once the school has started processing your application – from the moment your forms and registration fee arrive – the registration fee is not refunded. Payments for your stay are not refunded either, whether you cancel before you arrive, leave early or miss days. Should something truly serious happen, what you have paid is kept for you as credit, to be used within two years. Only if the school itself cancels is everything already paid refunded in full."
+  },
+  "signup": {
+    "title": "Sign up",
+    "text": "Tell the school who you are and when you would like to come. It answers you by email. This is not a booking yet and costs nothing.",
+    "name": "Name",
+    "email": "Email",
+    "arrival": "When would you like to come? (optional)",
+    "stay": "For how long?",
+    "stayOpen": "Not sure yet",
+    "message": "Message (optional)",
+    "send": "Send",
+    "busy": "Sending …",
+    "privacy": "What you write is sent by email to the school in China. Please leave out passport and health details.",
+    "sent": "Thank you. Your message is on its way to the school.",
+    "invalid": "Please check your name and email address, then send it again.",
+    "error": "Your message could not be sent. Please contact the school directly:"
   },
   "forms": {
     "fill": "Fill in online",
@@ -214,6 +230,7 @@
       "This website sets no cookies and uses no analytics, tracking or advertising services. All fonts, images and scripts are served by this website itself; nothing is loaded from third parties.",
       "The application forms are filled in and turned into PDF files in your own browser. Your answers are not sent to us or to anyone else; only the forms you send yourself reach the school.",
       "Like every web server, the host of this website records technical access data – such as IP address, time and the page requested – in its log files.",
+      "The sign-up form is different: what you write there is sent as an email to the school’s mailbox in order to answer you. The school is in China. Cloudflare, which hosts this website, delivers the email; the website itself keeps no copy.",
       "The registration fee is paid by bank transfer, straight to the school’s account. This website takes no payments and handles no payment details."
     ],
     "termsTitle": "Booking terms",
