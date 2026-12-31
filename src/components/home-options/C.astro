@@ -27,7 +27,7 @@ const vars = (i: number) => {
 };
 ---
 
-<div class="run" data-opt="c" data-run>
+<div class="run" data-opt="c">
   <div class="stage">
     <section class="open">
       <Name center />
@@ -35,13 +35,13 @@ const vars = (i: number) => {
     </section>
     {
       paths.map((p, i) => (
-        <section class="gate" data-at={i ? 0.27 * i + 0.09 : 0.09} data-n={i} style={vars(i)}>
+        <section class="gate" data-n={i} style={vars(i)}>
           <div class="pic" style={`--pos:${wide[p.han]!.at}`}>
             <Photo src={photos[wide[p.han]!.id].src} alt={photos[wide[p.han]!.id].alt[lang]} sizes="(min-width: 60rem) 100vw, 200vw" widths={[640, 960, 1280, 1600, 2000, 2600]} eager={i === 0} />
           </div>
           <div class="words">
-            <div class="sign">
-              <Calligraphy text={p.han} size="var(--sign)" speed={1.5} eager class={p.han === '武' ? 'spear' : ''} />
+            <div class="sign" data-ink={`${0.27 * i + 0.12} ${0.27 * i + 0.255}`}>
+              <Calligraphy text={p.han} size="var(--sign)" speed={1.05} eager />
               <p class="old" lang="zh-Hans">{p.quote.map((q) => <span>{q}</span>)}</p>
             </div>
             <div class="say">

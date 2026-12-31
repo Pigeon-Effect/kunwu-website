@@ -1,120 +1,77 @@
 ---
 /**
- * FOR THE REVIEW (#14), version A – staying: a round window that never moves. The three paths pass through it, and
- * the thin line around it closes to a full circle as you go. CSS scroll-driven; without support, or with reduced
- * motion, the same steps simply stand one below the other.
+ * FOR THE REVIEW (#14), version A – staying: the name, and below it a round window that never moves. The three
+ * pictures pass through it like views past a window – they slide, nothing fades – while the line around it, not there
+ * at first, closes to a full circle. Left of it the character, written anew each time. CSS scroll-driven; without
+ * support, or with reduced motion, the three simply stand one below the other.
  */
 import Calligraphy from '../Calligraphy.astro';
 import Name from './Name.astro';
 import Photo from '../Photo.astro';
-import { photos, type PhotoId } from '../../data/photos';
+import { photos } from '../../data/photos';
 import type { Lang } from '../../i18n/utils';
 import { closing, opening, paths } from './paths';
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const views: { photo: PhotoId; at: string }[] = [
-  { photo: 'ypHillSun1', at: '50% 62%' },
-  { photo: 'wuMeditation', at: '51% 50%' },
-  { photo: 'ypTerraceCrane', at: '50% 36%' },
-  { photo: 'wuAcupuncture', at: '50% 24%' },
-  { photo: 'schoolLake', at: '72% 50%' },
-];
-const n = views.length - 1;
-const pc = (v: number) => `${(Math.min(1, Math.max(0, v / n)) * 100).toFixed(1)}%`;
-const vars = (i: number) => `--pi:${pc(i - 0.58)};--po:${pc(i - 0.36)};--wi:${pc(i - 0.42)};--wo:${pc(i - 0.24)};--xi:${pc(i + 0.36)};--xo:${pc(i + 0.5)}`;
+const at = ['51% 50%', '50% 36%', '50% 24%'];
+// where in the story (0 … 1) one picture gives way to the next
+const CHANGE = [0.27, 0.62];
+const LONG = 0.12;
+const f = (v: number) => `${(v * 100).toFixed(1)}%`;
+const vars = (i: number) => {
+  const a = CHANGE[i - 1] ?? -1;
+  const b = CHANGE[i] ?? 2;
+  return [
+    ['--in-a', a], ['--in-b', a + LONG], ['--say-a', a + LONG * 0.65], ['--say-b', a + LONG * 1.1],
+    ['--out-a', b], ['--out-b', b + LONG], ['--hush-a', b - 0.03], ['--hush-b', b + LONG * 0.35], ['--lift-b', b + LONG * 0.6],
+  ].map(([k, v]) => `${k}:${f(v as number)}`).join(';');
+};
+const ink = (i: number) => `${i ? CHANGE[i - 1]! + LONG * 0.85 : -9} ${i < 2 ? CHANGE[i]! + LONG * 0.65 : 9}`;
 ---
 
-<div class="run" data-opt="a" data-run>
-  <div class="stage">
-    {
-      views.map((v, i) => {
-        const p = paths[i - 1];
-        return (
-          <section class="step" data-at={i ? (i - 0.4) / n : -1} data-n={i} data-last={i === n ? '' : undefined} style={vars(i)}>
-            <div class="pic">
-              <Photo src={photos[v.photo].src} alt={photos[v.photo].alt[lang]} ratio="1/1" position={v.at} sizes="(min-width: 60rem) 34rem, 76vw" widths={[480, 640, 960, 1280, 1600, 2000]} eager={i === 0} />
+<div data-opt="a">
+  <header class="top">
+    <Name center />
+    <p class="lead">{opening[lang]}</p>
+  </header>
+  <div class="run">
+    <div class="stage">
+      {
+        paths.map((p, i) => (
+          <section class:list={['step', { first: i === 0, last: i === 2 }]} style={vars(i)}>
+            <div class="sign" data-ink={ink(i)}>
+              <Calligraphy text={p.han} size="var(--sign)" speed={1.05} delay={150} eager />
+              <p class="old" lang="zh-Hans">{p.quote.map((q) => <span>{q}</span>)}</p>
             </div>
-            {i === 0 && (
-              <div class="words open">
-                <Name />
-                <p class="lead">{opening[lang]}</p>
+            <div class="pic">
+              <div class="view">
+                <Photo src={photos[p.photo].src} alt={photos[p.photo].alt[lang]} ratio="1/1" position={at[i]} sizes="(min-width: 60rem) 32rem, 68vw" widths={[480, 640, 960, 1280, 1600, 2000]} eager={i === 0} />
               </div>
-            )}
-            {p && (
-              <div class="words">
-                <div class="sign">
-                  <Calligraphy text={p.han} size="var(--sign)" speed={1.5} eager class={p.han === '武' ? 'spear' : ''} />
-                  <p class="old" lang="zh-Hans">{p.quote.map((q) => <span>{q}</span>)}</p>
-                </div>
-                <div class="say">
-                  <h2>{lang === 'en' ? p.name : <span class="sr-only">{p.han}</span>}</h2>
-                  {lang === 'en' && <p class="lead">{p.quoteEn}</p>}
-                  <p class="source">{p.source[lang]}</p>
-                  <p class="text">{p.text[lang]}</p>
-                </div>
-              </div>
-            )}
-            {i === n && (
-              <div class="words end">
-                <p class="lead">{closing.lead[lang]}</p>
-                <p class="text">{closing.text[lang]}</p>
-              </div>
-            )}
+            </div>
+            <div class="say">
+              <h2>{lang === 'en' ? p.name : <span class="sr-only">{p.han}</span>}</h2>
+              {lang === 'en' && <p class="lead">{p.quoteEn}</p>}
+              <p class="source">{p.source[lang]}</p>
+              <p class="text">{p.text[lang]}</p>
+            </div>
           </section>
-        );
-      })
-    }
-    <svg class="orbit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.6" pathLength="1" /><circle class="ink" cx="50" cy="50" r="49.6" pathLength="1" /></svg>
+        ))
+      }
+      <div class="place" aria-hidden="true"><svg class="orbit" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.6" pathLength="1" /></svg></div>
+    </div>
+  </div>
+  <div class="col end">
+    <p class="lead">{closing.lead[lang]}</p>
+    <p>{closing.text[lang]}</p>
   </div>
 </div>
 
 <style>
-  .run {
-    --sign: clamp(4.5rem, 20vw, 6rem);
-    width: min(100% - 2 * var(--gutter), 74rem);
-    margin-inline: auto;
-  }
-  .pic {
-    overflow: hidden;
-    aspect-ratio: 1;
-    border-radius: 50%;
-  }
-  .pic :global(.photo) {
-    border-radius: 0;
-  }
-  .orbit {
-    display: none;
-  }
-  .step {
-    display: grid;
-    gap: 1.75rem;
-    justify-items: center;
-    padding-block: 2rem 3rem;
-  }
-  .pic {
-    width: min(76vw, 28rem);
-  }
-  .words {
-    width: min(100%, 30rem);
-  }
-  .sign {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .old {
-    font-size: 1.125rem;
-    line-height: 1.6;
-    letter-spacing: 0.18em;
-  }
-  .old span {
-    display: block;
-  }
-  h2 {
-    font-size: 0.9375rem;
-    color: var(--color-ink-soft);
+  .top {
+    padding: 1.5rem var(--gutter) 0;
+    text-align: center;
   }
   .lead {
     margin-top: 0.35rem;
@@ -122,8 +79,67 @@ const vars = (i: number) => `--pi:${pc(i - 0.58)};--po:${pc(i - 0.36)};--wi:${pc
     line-height: 1.4;
     text-wrap: balance;
   }
-  .open .lead {
-    margin-top: 1.75rem;
+  .top .lead {
+    margin-top: 1.25rem;
+  }
+  .run {
+    --sign: clamp(4rem, 18vw, 5.5rem);
+    --win: min(66vw, 40svh);
+    --gap-x: 1rem;
+    width: min(100% - 2 * var(--gutter), 74rem);
+    margin-inline: auto;
+  }
+  /* left the character, then the window, the words below (phones) or on the right */
+  .step,
+  .place {
+    display: grid;
+    grid-template-columns: var(--sign) var(--win);
+    justify-content: center;
+    align-items: center;
+    column-gap: var(--gap-x);
+  }
+  .step {
+    row-gap: 1.75rem;
+    padding-block: 2.5rem;
+  }
+  .sign {
+    display: contents;
+  }
+  .sign > :global(.write) {
+    grid-area: 1 / 1;
+  }
+  .pic {
+    grid-area: 1 / 2;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .pic :global(.photo) {
+    border-radius: 0;
+  }
+  .place {
+    display: none;
+  }
+  .old {
+    grid-area: 2 / 1 / 3 / 3;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    letter-spacing: 0.18em;
+  }
+  .old span {
+    display: inline-block;
+    margin-right: 0.8em;
+  }
+  .say {
+    grid-area: 3 / 1 / 4 / 3;
+    margin-top: -1.1rem;
+  }
+  h2 {
+    font-size: 0.9375rem;
+    color: var(--color-ink-soft);
+  }
+  .say .lead {
+    font-size: 1.25rem;
   }
   .source {
     margin-top: 0.4rem;
@@ -131,76 +147,65 @@ const vars = (i: number) => `--pi:${pc(i - 0.58)};--po:${pc(i - 0.36)};--wi:${pc
     color: var(--color-ink-soft);
   }
   .text {
-    margin-top: 1rem;
-    line-height: 1.7;
+    margin-top: 0.7rem;
+    line-height: 1.65;
   }
-  @media (max-width: 59.99rem) {
-    .say .lead {
-      font-size: 1.25rem;
-    }
-    .say .text {
-      margin-top: 0.7rem;
-      font-size: 1rem;
-      line-height: 1.6;
-    }
+  .end {
+    margin-top: 2rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .end .lead {
+    margin-bottom: 0.75rem;
   }
   @media (min-width: 60rem) {
     .run {
-      --sign: 9.5rem;
+      --sign: 9rem;
+      --win: min(32rem, 64svh);
+      --gap-x: clamp(2rem, 4vw, 4rem);
     }
-    .step {
-      grid-template-columns: minmax(0, 1fr) min(32rem, 66svh) minmax(0, 1fr);
-      gap: clamp(2rem, 4.5vw, 4.5rem);
-      align-items: center;
-    }
-    .pic {
-      grid-column: 2;
-      grid-row: 1;
-      width: 100%;
-    }
-    .words {
-      display: contents;
+    .step,
+    .place {
+      grid-template-columns: 15rem var(--win) minmax(0, 1fr);
+      justify-content: start;
     }
     .sign {
-      grid-column: 1;
-      grid-row: 1;
-      justify-self: end;
-      align-items: flex-start;
+      display: flex;
       flex-direction: row-reverse;
-      gap: 1.25rem;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: 1.1rem;
+      grid-area: 1 / 1;
     }
     .old {
       display: flex;
       flex-direction: column;
+      padding-top: 0.9rem;
       writing-mode: vertical-rl;
-      padding-top: 1rem;
       font-size: 1.25rem;
       letter-spacing: 0.3em;
       line-height: 1.8;
     }
-    .say,
-    .end {
-      grid-column: 3;
-      grid-row: 1;
+    .old span {
+      margin: 0;
     }
-    .open,
-    .end {
-      display: block;
-      width: auto;
+    .say {
+      grid-area: 1 / 3;
+      margin: 0;
     }
-    .open {
-      grid-column: 3;
-      grid-row: 1;
-    }
-    .lead {
+    .say .lead {
       font-size: 1.625rem;
+    }
+    .text {
+      margin-top: 1rem;
+      line-height: 1.75;
     }
   }
 
   @supports (animation-timeline: view()) and (animation-range: contain 0% contain 10%) {
     @media (prefers-reduced-motion: no-preference) {
       .run {
-        height: 560svh;
+        height: 440svh;
         view-timeline: --run block;
       }
       .stage {
@@ -208,48 +213,82 @@ const vars = (i: number) => `--pi:${pc(i - 0.58)};--po:${pc(i - 0.36)};--wi:${pc
         top: 0;
         height: 100svh;
       }
-      .step {
+      .step,
+      .place {
         position: absolute;
         inset: 0;
         align-content: start;
-        padding-block: 7rem 0;
+        padding-block: 3.25rem 0;
         pointer-events: none;
       }
-      .pic,
-      .orbit {
-        width: min(76vw, 38svh);
-      }
-      .step:not([data-n='0']) {
-        padding-top: 7rem;
-      }
-      .step:not([data-n='0']) .pic {
-        animation: in linear both;
-        animation-timeline: --run;
-        animation-range: contain var(--pi) contain var(--po);
-      }
-      .sign,
-      .say,
-      .open,
-      .end {
+      /* the pictures pass the window: the next one comes up from below and covers the last, which gives way a little */
+      .view {
         animation:
-          in linear both,
-          out linear forwards;
+          come linear both,
+          go linear forwards;
         animation-timeline: --run, --run;
         animation-range:
-          contain var(--wi) contain var(--wo),
-          contain var(--xi) contain var(--xo);
+          contain var(--in-a) contain var(--in-b),
+          contain var(--out-a) contain var(--out-b);
       }
-      .open {
-        animation: out linear forwards;
+      .first .view {
+        animation: go linear forwards;
         animation-timeline: --run;
-        animation-range: contain var(--xi) contain var(--xo);
+        animation-range: contain var(--out-a) contain var(--out-b);
       }
-      .end {
-        animation: in linear both;
+      .last .view {
+        animation: come linear both;
         animation-timeline: --run;
-        animation-range: contain var(--wi) contain var(--wo);
+        animation-range: contain var(--in-a) contain var(--in-b);
       }
-      @keyframes in {
+      @keyframes come {
+        from {
+          transform: translateY(101%);
+        }
+        to {
+          transform: none;
+        }
+      }
+      @keyframes go {
+        to {
+          transform: translateY(-30%);
+        }
+      }
+      /* the character leaves the same way, wiped from below; the next one is written */
+      .step:not(.last) .sign > :global(.write) {
+        clip-path: inset(-10%);
+        animation: lift linear forwards;
+        animation-timeline: --run;
+        animation-range: contain var(--out-a) contain var(--lift-b);
+      }
+      @keyframes lift {
+        to {
+          clip-path: inset(-10% -10% 110% -10%);
+        }
+      }
+      .old,
+      .say {
+        animation:
+          appear linear both,
+          hush linear forwards;
+        animation-timeline: --run, --run;
+        animation-range:
+          contain var(--say-a) contain var(--say-b),
+          contain var(--hush-a) contain var(--hush-b);
+      }
+      .first .old,
+      .first .say {
+        animation: hush linear forwards;
+        animation-timeline: --run;
+        animation-range: contain var(--hush-a) contain var(--hush-b);
+      }
+      .last .old,
+      .last .say {
+        animation: appear linear both;
+        animation-timeline: --run;
+        animation-range: contain var(--say-a) contain var(--say-b);
+      }
+      @keyframes appear {
         from {
           opacity: 0;
         }
@@ -257,52 +296,45 @@ const vars = (i: number) => `--pi:${pc(i - 0.58)};--po:${pc(i - 0.36)};--wi:${pc
           opacity: 1;
         }
       }
-      @keyframes out {
+      @keyframes hush {
         to {
           opacity: 0;
         }
       }
-      /* the line around the window: open at first, a full circle at the end */
-      .orbit {
-        position: absolute;
-        top: 7rem;
-        left: 50%;
-        display: block;
-        overflow: visible;
-        transform: translateX(-50%) rotate(-90deg) scale(1.055);
-        fill: none;
-        stroke: var(--color-line);
-        stroke-width: 0.25;
+      /* the line around the window: nothing at first, a closed circle at the end */
+      .place {
+        display: grid;
       }
-      .orbit .ink {
+      .orbit {
+        grid-area: 1 / 2;
+        width: 100%;
+        overflow: visible;
+        transform: rotate(-90deg) scale(1.055);
+        fill: none;
         stroke: var(--color-ink);
-        stroke-width: 0.45;
-        stroke-dasharray: 1;
+        stroke-width: 0.5;
+        /* a little longer than the circle, so that it closes without a gap; the start lies beyond it, so no dot shows */
+        stroke-dasharray: 1.01 2;
         animation: close linear both;
         animation-timeline: --run;
-        animation-range: contain 0% contain 94%;
+        animation-range: contain 0% contain 97%;
       }
       @keyframes close {
         from {
-          stroke-dashoffset: 0.985;
+          stroke-dashoffset: 1.03;
         }
         to {
           stroke-dashoffset: 0;
         }
       }
       @media (min-width: 60rem) {
+        .run {
+          margin-top: -5svh;
+        }
         .step,
-        .step:not([data-n='0']) {
+        .place {
           align-content: center;
-          padding-block: 3rem 0;
-        }
-        .pic {
-          width: 100%;
-        }
-        .orbit {
-          top: calc(50% + 1.5rem);
-          width: min(32rem, 66svh);
-          transform: translate(-50%, -50%) rotate(-90deg) scale(1.055);
+          padding: 0;
         }
       }
     }

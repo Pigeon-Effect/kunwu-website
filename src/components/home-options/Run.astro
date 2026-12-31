@@ -1,35 +1,53 @@
 ---
-/** FOR THE REVIEW (#14): each character is written when its step has come; in 武 the spear fades and 止, "stop", remains. */
+/**
+ * FOR THE REVIEW (#14): the brush in the scroll stories. A character stays unwritten until it stands well in view, is
+ * then written stroke by stroke, and is wiped once it has left – so it is written anew every time one comes back.
+ *   data-ink="from to"  written while the story stands between these two points (0 … 1)
+ *   data-ink="across"   written once it has come far enough into the screen from the side
+ */
 ---
 
 <script>
-  const runs = [...document.querySelectorAll<HTMLElement>('[data-run]')];
+  const signs = [...document.querySelectorAll<HTMLElement>('[data-ink]')];
+  let asked = false;
   const update = () => {
-    for (const run of runs) {
-      const way = run.offsetHeight - innerHeight;
-      if (way <= 0) continue;
-      const p = -run.getBoundingClientRect().top / way;
-      run.querySelectorAll<HTMLElement>('[data-at]').forEach((s) => p >= Number(s.dataset.at) && s.classList.add('on'));
+    asked = false;
+    for (const sign of signs) {
+      const run = sign.closest<HTMLElement>('.run');
+      const r = sign.querySelector('.write')?.getBoundingClientRect();
+      if (!run || !r || !r.width) {
+        sign.classList.remove('on'); // the version is switched off
+        continue;
+      }
+      const x = (r.left + r.width / 2) / innerWidth;
+      const inHeight = r.top + r.height / 2 > 0 && r.top + r.height * 0.7 < innerHeight;
+      if (sign.dataset.ink === 'across') {
+        if (inHeight && x > 0.16 && x < 0.9) sign.classList.add('on');
+        else if (r.right < 0 || r.left > innerWidth || r.bottom < 0 || r.top > innerHeight) sign.classList.remove('on');
+      } else {
+        const [from = 0, to = 1] = sign.dataset.ink!.split(' ').map(Number);
+        const p = -run.getBoundingClientRect().top / (run.offsetHeight - innerHeight);
+        const here = p >= from && p < to;
+        if (here && inHeight) sign.classList.add('on');
+        else if (!here || r.bottom < 0 || r.top > innerHeight) sign.classList.remove('on');
+      }
     }
   };
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
+  const ask = () => {
+    if (!asked) requestAnimationFrame(update);
+    asked = true;
+  };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
   update();
 </script>
 
 <style is:global>
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) and (animation-range: contain 0% contain 10%) {
-      .js [data-run] [data-at]:not(.on) .write:not(.write-still) mask path {
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 10%) {
+    @media (prefers-reduced-motion: no-preference) {
+      .js [data-ink]:not(.on) .write:not(.write-still) mask path {
         animation: none;
       }
     }
-    .js .spear .write-ch > g {
-      transition: opacity 2.4s 4.5s;
-    }
-  }
-  .js [data-run] .on .spear.is-in .write-ch > g:is(:nth-of-type(1), :nth-of-type(2), :nth-of-type(7), :nth-of-type(8)),
-  .js .paper .spear.is-in .write-ch > g:is(:nth-of-type(1), :nth-of-type(2), :nth-of-type(7), :nth-of-type(8)) {
-    opacity: 0.22;
   }
 </style>
