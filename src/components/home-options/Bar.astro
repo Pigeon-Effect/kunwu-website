@@ -5,9 +5,9 @@
  */
 const options = [
   { id: 'now', key: 'Now', name: 'Live' },
-  { id: 'a', key: 'A', name: 'Masters' },
-  { id: 'b', key: 'B', name: 'The life' },
-  { id: 'c', key: 'C', name: 'Questions' },
+  { id: 'a', key: 'A', name: 'Pictures' },
+  { id: 'b', key: 'B', name: 'Brush' },
+  { id: 'c', key: 'C', name: 'Words' },
 ];
 ---
 
@@ -50,11 +50,6 @@ const options = [
   }
   body {
     padding-bottom: 5rem;
-  }
-  /* Chinese headlines break after their punctuation, not inside a word */
-  html:lang(zh-Hans) .vision h2 {
-    word-break: keep-all;
-    overflow-wrap: anywhere;
   }
   .review {
     position: fixed;

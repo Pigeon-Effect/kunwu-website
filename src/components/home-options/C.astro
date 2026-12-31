@@ -1,175 +1,109 @@
 ---
-/** FOR THE REVIEW (#14), version C – the questions to ask any kung fu school, with this school's answers. */
-import Calligraphy from '../Calligraphy.astro';
+/** FOR THE REVIEW (#14), version C – words: one page, as in a book, with a single photograph. */
+import Logo from '../Logo.astro';
 import Photo from '../Photo.astro';
-import End from './End.astro';
-import { visibleMasters, masterPhoto } from '../../data/masters';
-import { classHours } from '../../data/schedule';
 import { photos } from '../../data/photos';
-import { localePath, type Lang } from '../../i18n/utils';
+import { useT, type Lang } from '../../i18n/utils';
+import en from '../../i18n/en.json';
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const w = {
+const t = useT(lang);
+const page = {
   en: {
-    title: 'Before you choose a kung fu school, ask five questions.',
-    text: 'Ask them of every school you are considering. A good school will answer them gladly. Here are our answers.',
-    q: [
-      ['Who will teach me?', 'Three masters, by name. All are lay disciples of the Shaolin Temple; two are national champions and successors of Meihua Quan. Read about them before you come, and choose the one you want to follow.', 'The masters', 'master'],
-      ['What will I really learn?', 'Kung fu from the ground up: first the basic skills, then the Shaolin forms, and only then does the practice widen, to Tai Chi, Wing Chun, Sanda, weapons and Meihua Quan. You train the inside as well, with breath, stillness and Qigong. And you spar, with protective equipment.', 'The training', 'training'],
-      ['How much will I train?', 'Tai Chi at six, kung fu in the morning and in the afternoon, a class in the evening. Monday to Friday; the weekend is for rest.', 'The whole day', 'training'],
-      ['Will anyone look after me?', 'Places are few, so that the master can give every student his full attention. Besides the classes for everyone, your training is fitted to your own body.'],
-      ['What is included, and what costs extra?', 'Every stay includes the training, three meals a day and a bed in a room for two, with its own bathroom. What costs extra, we tell you now: the registration fee and, only if you want them, a room of your own and private lessons.', 'All prices', 'apply'],
+    before: [
+      'In the southwest of Shandong, in the city of Heze, there is a school where kung fu is learned day by day, from a master, with patience.',
+      'The day begins early. At six there is Tai Chi, slow and without many words. In the morning and in the afternoon the work is harder: the stances, the kicks, the old forms, the staff and the sword. Before lunch, half an hour of Qigong. At ten in the evening the lights go out.',
     ],
-    hours: 'hours of classes a day',
+    after: [
+      'Three masters teach here: Shi Yanpeng, Shi Yansong and Shi Yantao, all of them lay disciples of the Shaolin Temple. Shi Yansong and Shi Yantao also carry on Meihua Quan, the Plum Blossom Fist, in its eighteenth and seventeenth generation.',
+      'The students come from many countries. Some stay for a week, some for months. They live at the school, eat at one table and keep the same hours. They are few, so that the master has time for each of them.',
+      'No one learns every form in a week. Come on time, practise again and again, listen with a quiet mind. That is where it begins.',
+    ],
   },
   zh: {
-    title: '选择功夫学校之前，先问五个问题。',
-    text: '这五个问题，值得向你考虑的每一所学校提出。好的学校，乐于回答。以下是我们的答案。',
-    q: [
-      ['谁来教我？', '三位有名有姓的师父。三位皆为少林寺俗家弟子，其中两位是全国冠军、梅花拳传人。来之前，不妨先细读他们的经历，再决定跟随哪一位。', '师资介绍', 'master'],
-      ['我究竟能学到什么？', '从根基学起：先练基本功，再学少林套路，而后逐步拓展至太极、咏春、散打、兵器与梅花拳。内在同样要练：调息、静坐、气功。也有实战对练，并佩戴护具。', '课程介绍', 'training'],
-      ['每天练多久？', '清晨六点太极，上午、下午功夫训练，晚间再上一课。周一至周五上课，周末休息。', '一天的作息', 'training'],
-      ['有人顾得上我吗？', '名额有限，方能使师父用心指导每一位学员。统一大课之外，也会依你的身体状况调整训练。'],
-      ['费用包含什么，什么另收？', '每次学习均包含训练、一日三餐，以及带独立卫浴的双人间住宿。另收的项目，事先说明：报名费；以及自愿选择的单人间与私教课。', '全部价格', 'apply'],
+    before: [
+      '鲁西南的菏泽，有一所学校。在这里，功夫跟着师父，一日一日，耐心地学。',
+      '一天开始得很早。六点练太极，动作缓慢，言语不多。上午与下午的功课更重：桩步、腿法、古老的套路，还有棍与剑。午饭之前，练半小时气功。夜里十点，熄灯。',
     ],
-    hours: '小时课程，每个训练日',
+    after: [
+      '在此授艺的有三位师父：释延朋、释延淞、释延涛，皆为少林寺俗家弟子。释延淞与释延涛同时传承梅花拳，这门拳法历经十余世，传到他们手中。',
+      '学员来自世界各地，有人住一周，有人住数月。大家同住校内，同桌而食，同守一份作息。人数不多，师父便顾得上每一个人。',
+      '功夫非一周可成。按时到场，反复练习，静心聆听——习武，由此开始。',
+    ],
   },
-}[lang] as { title: string; text: string; q: [string, string, string?, string?][]; hours: string };
-const NUM = [...'一二三四五'];
-const hero = photos.grpKneelingCorrection;
+}[lang];
+const photo = photos.ypHillSunSitting;
 ---
 
-<section class="col card vision" data-opt="c">
-  <h2>{w.title}</h2>
-  <p>{w.text}</p>
-</section>
-<div class="col hero" data-opt="c">
-  <Photo src={hero.src} alt={hero.alt[lang]} sizes="(min-width: 40rem) 42rem, 100vw" widths={[480, 640, 960, 1280, 1440]} />
-</div>
-
-{
-  w.q.map(([question, answer, link, route], i) => (
-    <section class="col card q" data-opt="c">
-      <span class="num">
-        <Calligraphy text={NUM[i]!} vertical={false} size="var(--num)" speed={1.3} />
-      </span>
-      <h2>{question}</h2>
-      <div class="body">
-        {i === 0 && (
-          <ul class="faces">
-            {visibleMasters.map((m) => {
-              const p = masterPhoto(m.image)!;
-              return (
-                <li>
-                  <Photo src={p.src} alt={p.alt[lang]} ratio="4/5" position={m.imagePosition} sizes="(min-width: 40rem) 12rem, 30vw" widths={[160, 240, 360, 480]} />
-                  <span>{m.name[lang]}</span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        {i === 2 && (
-          <p class="big">
-            <b>{classHours}</b> {w.hours}
-          </p>
-        )}
-        <p>{answer}</p>
-        {i === 4 && (
-          <div class="pair">
-            <Photo src={photos.guestRoom.src} alt={photos.guestRoom.alt[lang]} ratio="4/3" sizes="(min-width: 40rem) 19rem, 45vw" widths={[240, 360, 480, 640]} />
-            <Photo src={photos.schoolForecourt.src} alt={photos.schoolForecourt.alt[lang]} ratio="4/3" sizes="(min-width: 40rem) 19rem, 45vw" widths={[240, 360, 480, 640]} />
-          </div>
-        )}
-        {link && (
-          <p class="more">
-            <a href={localePath(lang, route!)}>{link} →</a>
-          </p>
-        )}
-      </div>
-    </section>
-  ))
-}
-<End lang={lang} opt="c" />
+<article class="col page" data-opt="c">
+  <header>
+    <Logo alt="" class="mark" />
+    <h1>{t.site.name}</h1>
+    <p class="soft">{lang === 'zh' ? t.site.fullName : <span lang="en">{en.site.fullName}</span>}</p>
+  </header>
+  <div class="prose">{page.before.map((p) => <p>{p}</p>)}</div>
+  <Photo src={photo.src} alt={photo.alt[lang]} sizes="(min-width: 40rem) 26rem, 80vw" widths={[480, 640, 960, 1280]} />
+  <div class="prose">{page.after.map((p) => <p>{p}</p>)}</div>
+</article>
 
 <style>
-  .col {
-    margin-top: var(--gap) !important;
-  }
-  .vision h2 {
-    font-size: clamp(1.625rem, 6.2vw, 2.25rem);
-    line-height: 1.25;
-  }
-  .hero :global(.photo) {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--r-card);
-  }
-  .q {
-    --tile: 3.5rem;
-    --num: 2.4rem;
-    display: grid;
-    grid-template-columns: var(--tile) minmax(0, 1fr);
+  .page {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    column-gap: 1rem;
   }
-  .num {
-    display: grid;
-    place-items: center;
-    width: var(--tile);
-    height: var(--tile);
-    border-radius: var(--r-inner);
-    background: var(--color-track);
-  }
-  .body {
-    grid-column: 1 / -1;
-    margin-top: 1rem;
-  }
-  .faces,
-  .pair {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-    list-style: none;
-  }
-  .faces {
-    margin-bottom: 1rem;
-    font-size: 0.875rem;
-    line-height: 1.5;
+  header {
+    padding-block: 2.5rem 3.5rem;
     text-align: center;
   }
-  .faces span {
+  header :global(.mark) {
+    width: 6rem;
+    height: 6rem;
+    margin: 0 auto 1.75rem;
+  }
+  h1 {
+    font-size: 2.125rem;
+  }
+  header .soft {
+    max-width: 20rem;
+    margin: 0.5rem auto 0;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  .prose {
+    max-width: 33rem;
+    font-size: 1.1875rem;
+    line-height: 1.85;
+  }
+  html:lang(zh-Hans) .prose {
+    line-height: 2.1;
+  }
+  .prose p + p {
+    margin-top: 1.5em;
+  }
+  .page :global(picture) {
     display: block;
-    margin-top: 0.4rem;
-  }
-  .pair {
-    grid-template-columns: 1fr 1fr;
-    margin-top: 1.1rem;
-  }
-  .big {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    margin-bottom: 0.4rem;
-    font-size: 1.25rem;
-  }
-  .big b {
-    font-size: 4.5rem;
-    line-height: 1;
-  }
-  .more {
-    margin-top: 0.85rem;
+    width: min(80%, 26rem);
+    margin-block: 4rem;
   }
   @media (min-width: 40rem) {
-    .hero :global(.photo) {
-      aspect-ratio: 16 / 9;
-      object-position: 50% 45%;
+    header {
+      padding-block: 3.5rem 5rem;
     }
-    .q {
-      --tile: 4rem;
-      --num: 2.75rem;
-      column-gap: 1.25rem;
+    header :global(.mark) {
+      width: 7.5rem;
+      height: 7.5rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    .prose {
+      font-size: 1.3125rem;
+    }
+    .page :global(picture) {
+      margin-block: 5.5rem;
     }
   }
 </style>
