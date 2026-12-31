@@ -1,126 +1,230 @@
 ---
 /**
- * FOR THE REVIEW (#14), version C – the round window: a moon gate in a garden wall. It stays where it is while the
- * words pass; what is seen through it changes slowly. CSS only (scroll-driven animations); browsers without them,
- * and reduced motion, get every view as a round picture of its own above its words.
+ * FOR THE REVIEW (#14), version C – entering: the gate of a temple is called 三门, the three gates. A small round
+ * opening grows until one stands inside the picture; in it, the next one opens; the last opens onto plain paper.
+ * CSS scroll-driven; without support, or with reduced motion: one below the other.
  */
 import Calligraphy from '../Calligraphy.astro';
+import Name from './Name.astro';
 import Photo from '../Photo.astro';
 import { photos, type PhotoId } from '../../data/photos';
 import type { Lang } from '../../i18n/utils';
-import en from '../../i18n/en.json';
+import { closing, opening, paths } from './paths';
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const views: { photo: PhotoId; at: string; en: string; zh: string }[] = [
-  { photo: 'schoolLake', at: '72% 50%', en: 'A school of traditional Chinese kung fu, by the water in Heze.', zh: '菏泽水畔，一所传习中国传统功夫的学校。' },
-  { photo: 'grpMistCourtyard', at: '64% 50%', en: 'The first class is Tai Chi, at six in the morning.', zh: '第一堂课是太极，清晨六点。' },
-  { photo: 'grpKneelingCorrection', at: '56% 50%', en: 'A stance is learned slowly. The master corrects it by hand.', zh: '桩步要慢慢地学，由师父亲手纠正。' },
-  { photo: 'wuTempleTalk', at: '50% 62%', en: 'Three masters teach, all of them lay disciples of the Shaolin Temple. Martial virtue comes first.', zh: '三位师父授课，皆为少林寺俗家弟子。武德为先。' },
-  { photo: 'ypMeditation', at: '50% 45%', en: 'And part of the practice is to sit, and do nothing else.', zh: '还有一门功课，只是静坐。' },
-];
+// wide pictures for the whole screen; phones get the upright ones where there are two
+const wide: Record<string, { id: PhotoId; at: string }> = {
+  禅: { id: 'wuMeditation', at: '51% 40%' },
+  武: { id: 'wuSword', at: '50% 40%' },
+  医: { id: 'wuAcupuncture', at: '50% 23%' },
+};
+const f = (v: number) => `${(v * 100).toFixed(1)}%`;
+const vars = (i: number) => {
+  const a = i === 0 ? 0 : 0.27 * i;
+  return `--a:${f(a)};--b:${f(a + 0.1)};--c:${f(a + 0.09)};--d:${f(a + 0.13)};--e:${f(a + 0.225)};--f:${f(a + 0.255)}`;
+};
 ---
 
-<div data-opt="c" class="gate">
-  <div class="window" aria-hidden="true">
+<div class="run" data-opt="c" data-run>
+  <div class="stage">
+    <section class="open">
+      <Name center />
+      <p class="lead">{opening[lang]}</p>
+    </section>
     {
-      views.map((v, i) => (
-        <div class="view" style={`--n:${i}`} data-n={i}>
-          <Photo src={photos[v.photo].src} alt="" ratio="1/1" position={v.at} sizes="(min-width: 48rem) 34rem, 88vw" widths={[480, 640, 960, 1280, 1600, 2000]} eager={i === 0} />
-        </div>
-      ))
-    }
-  </div>
-  <div class="words">
-    {
-      views.map((v, i) => (
-        <section data-n={i}>
-          <div class="own">
-            <Photo src={photos[v.photo].src} alt={photos[v.photo].alt[lang]} ratio="1/1" position={v.at} sizes="88vw" widths={[480, 640, 960, 1280]} />
+      paths.map((p, i) => (
+        <section class="gate" data-at={i ? 0.27 * i + 0.09 : 0.09} data-n={i} style={vars(i)}>
+          <div class="pic" style={`--pos:${wide[p.han]!.at}`}>
+            <Photo src={photos[wide[p.han]!.id].src} alt={photos[wide[p.han]!.id].alt[lang]} sizes="(min-width: 60rem) 100vw, 200vw" widths={[640, 960, 1280, 1600, 2000, 2600]} eager={i === 0} />
           </div>
-          {i === 0 ? (
-            <div>
-              <h1>
-                <span class="sr-only" lang="zh-Hans">坤武功夫</span>
-                <Calligraphy text="坤武功夫" vertical={false} size="clamp(3rem, 6.4vw, 4.75rem)" gap="0.02em" eager delay={500} speed={1.5} />
-              </h1>
-              <p class="name" lang="en">{en.site.fullName}</p>
-              <p class="first">{v[lang]}</p>
+          <div class="words">
+            <div class="sign">
+              <Calligraphy text={p.han} size="var(--sign)" speed={1.5} eager class={p.han === '武' ? 'spear' : ''} />
+              <p class="old" lang="zh-Hans">{p.quote.map((q) => <span>{q}</span>)}</p>
             </div>
-          ) : (
-            <p>{v[lang]}</p>
-          )}
+            <div class="say">
+              <h2>{lang === 'en' ? p.name : <span class="sr-only">{p.han}</span>}</h2>
+              {lang === 'en' && <p class="lead">{p.quoteEn}</p>}
+              <p class="source">{p.source[lang]}</p>
+              <p class="text">{p.text[lang]}</p>
+            </div>
+          </div>
         </section>
       ))
     }
+    <section class="end">
+      <div>
+        <p class="lead">{closing.lead[lang]}</p>
+        <p class="text">{closing.text[lang]}</p>
+      </div>
+    </section>
   </div>
 </div>
 
 <style>
-  .gate {
-    width: min(100% - 2 * var(--gutter), 68rem);
+  .run {
+    --sign: clamp(4.5rem, 20vw, 6rem);
+  }
+  .open,
+  .gate,
+  .end {
+    width: min(100% - 2 * var(--gutter), var(--col));
     margin-inline: auto;
+    padding-block: 2rem;
   }
-  .window {
-    display: none;
-  }
-  .gate :global(.photo) {
-    border-radius: 50%;
-  }
-  section {
-    padding-top: 2rem;
-    font-size: 1.375rem;
-    line-height: 1.6;
+  .open,
+  .end {
     text-align: center;
+  }
+  .pic :global(.photo) {
+    max-height: 80svh;
+    object-fit: cover;
+    object-position: var(--pos);
+  }
+  .sign {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .old {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    letter-spacing: 0.18em;
+  }
+  .old span {
+    display: block;
+  }
+  h2 {
+    font-size: 0.9375rem;
+    opacity: 0.75;
+  }
+  .lead {
+    margin-top: 0.35rem;
+    font-size: 1.375rem;
+    line-height: 1.4;
     text-wrap: balance;
   }
-  section + section {
-    padding-top: 5rem;
+  .open .lead {
+    margin-top: 1.5rem;
   }
-  .own {
-    width: min(100%, 28rem);
-    margin: 0 auto 1.75rem;
+  .source {
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+    opacity: 0.75;
   }
-  .name {
-    margin-top: 0.6rem;
-    font-size: 1rem;
-  }
-  .first {
-    margin-top: 1.25rem;
+  .text {
+    margin-top: 1rem;
+    line-height: 1.7;
   }
 
-  @supports (timeline-scope: --a) and (animation-timeline: --a) {
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 10%) {
     @media (prefers-reduced-motion: no-preference) {
-      .gate {
-        timeline-scope: --w0, --w1, --w2, --w3, --w4;
+      .run {
+        height: 680svh;
+        view-timeline: --run block;
       }
-      .own {
-        display: none;
-      }
-      .window {
+      .stage {
         position: sticky;
-        top: 5.5rem;
-        display: block;
-        width: min(88vw, 52svh);
-        aspect-ratio: 1;
-        /* the room below it belongs to the words, so that both leave together at the end */
-        margin: 1.25rem auto 9rem;
+        top: 0;
+        height: 100svh;
+        overflow: clip;
       }
-      .view {
+      .open,
+      .gate,
+      .end {
         position: absolute;
         inset: 0;
+        width: auto;
+        margin: 0;
+        padding: 0;
       }
-      .view :global(.photo) {
+      .open {
+        padding: 8rem var(--gutter) 0;
+      }
+      .gate,
+      .end {
+        --x: 50%;
+        --y: 68%;
+        clip-path: circle(0 at var(--x) var(--y));
+        animation: enter linear both;
+        animation-timeline: --run;
+        animation-range: contain var(--a) contain var(--b);
+      }
+      .gate:not([data-n='0']),
+      .end {
+        --y: 46%;
+      }
+      @keyframes enter {
+        from {
+          clip-path: circle(var(--r, 0px) at var(--x) var(--y));
+        }
+        to {
+          clip-path: circle(82vmax at var(--x) var(--y));
+        }
+      }
+      .gate[data-n='0'] {
+        --r: min(38vw, 25svh);
+      }
+      .pic,
+      .pic :global(picture) {
+        display: block;
         height: 100%;
-        box-shadow: 0 0 0 1px var(--color-line);
       }
-      .view:not([data-n='0']) {
-        opacity: 0;
-        animation: open linear both;
-        animation-range: cover 5% cover 19%;
+      .pic :global(.photo) {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        border-radius: 0;
+        animation: nearer linear both;
+        animation-timeline: --run;
+        animation-range: contain var(--a) contain var(--f);
       }
-      @keyframes open {
+      /* the first gate stands low on the page: the picture starts lower and nearer, so that the face is in it */
+      .gate[data-n='0'] .pic :global(.photo) {
+        animation-name: rise;
+        animation-range: contain var(--a) contain var(--b);
+      }
+      @keyframes rise {
+        from {
+          transform: translateY(20svh) scale(1.4);
+        }
+        to {
+          transform: none;
+        }
+      }
+      @keyframes nearer {
+        from {
+          transform: scale(1.18);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .words {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 9rem max(var(--gutter), calc(50vw - 34rem)) 5.5rem;
+        background: linear-gradient(to top, rgb(20 18 15 / 0.82), rgb(20 18 15 / 0.62) 55%, transparent);
+        color: var(--color-paper);
+        animation:
+          in linear both,
+          out linear forwards;
+        animation-timeline: --run, --run;
+        animation-range:
+          contain var(--c) contain var(--d),
+          contain var(--e) contain var(--f);
+      }
+      .sign {
+        margin: 0;
+      }
+      .sign :global(.write) {
+        filter: invert(1) brightness(1.4);
+        mix-blend-mode: normal;
+      }
+      @keyframes in {
         from {
           opacity: 0;
         }
@@ -128,104 +232,46 @@ const views: { photo: PhotoId; at: string; en: string; zh: string }[] = [
           opacity: 1;
         }
       }
-      section[data-n='0'] { view-timeline: --w0; }
-      section[data-n='1'] { view-timeline: --w1; }
-      section[data-n='2'] { view-timeline: --w2; }
-      section[data-n='3'] { view-timeline: --w3; }
-      section[data-n='4'] { view-timeline: --w4; }
-      .view[data-n='1'] { animation-timeline: --w1; }
-      .view[data-n='2'] { animation-timeline: --w2; }
-      .view[data-n='3'] { animation-timeline: --w3; }
-      .view[data-n='4'] { animation-timeline: --w4; }
-      /* phones: the words stay under the window while their view is open, then give way to the next */
-      section,
-      section + section {
-        display: grid;
-        align-content: start;
-        height: 80svh;
-        padding-top: 0;
-      }
-      .words {
-        margin-top: -9rem;
-      }
-      section:first-child {
-        padding-top: 1.25rem;
-      }
-      section:last-child {
-        height: 46svh;
-      }
-      .words section > :not(.own) {
-        position: sticky;
-        top: calc(6.75rem + min(88vw, 52svh));
-      }
-      section:not(:first-child, :last-child) > :not(.own) {
-        animation: pass linear both;
-        animation-range: cover 0% cover 100%;
-      }
-      section:first-child > :not(.own) {
-        animation: leave linear both;
-        animation-range: cover 34% cover 43%;
-        animation-timeline: --w0;
-      }
-      section:last-child > :not(.own) {
-        min-height: 7.75rem;
-      }
-      @keyframes leave {
+      @keyframes out {
         to {
           opacity: 0;
         }
       }
-      section[data-n='1'] > * { animation-timeline: --w1 !important; }
-      section[data-n='2'] > * { animation-timeline: --w2 !important; }
-      section[data-n='3'] > * { animation-timeline: --w3 !important; }
-      @keyframes pass {
-        0%,
-        10% {
-          opacity: 0;
-        }
-        20%,
-        48% {
-          opacity: 1;
-        }
-        55%,
-        100% {
-          opacity: 0;
-        }
+      .end {
+        --a: 81%;
+        --b: 92%;
+        display: grid;
+        place-items: center;
+        padding: 2rem var(--gutter);
+        background: var(--color-paper);
       }
-      @media (min-width: 48rem) {
-        .gate {
-          display: grid;
-          grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
-          gap: clamp(2rem, 6vw, 5.5rem);
-        }
-        .window {
-          top: max(6rem, calc(50svh - 16rem));
-          align-self: start;
-          width: min(100%, 74svh);
-          margin: 1.5rem 0 0;
+      .end > div {
+        max-width: 34rem;
+      }
+      @media (min-width: 60rem) {
+        .run {
+          --sign: 9rem;
         }
         .words {
-          margin-top: 0;
+          display: grid;
+          grid-template-columns: auto minmax(0, 34rem);
+          align-items: end;
+          gap: 3.5rem;
+          padding-bottom: 6rem;
         }
-        section,
-        section + section,
-        section:last-child {
-          align-content: center;
-          height: 88svh;
-          padding: 0;
+        .sign {
+          align-items: flex-end;
+          gap: 1.25rem;
+        }
+        .old {
+          display: flex;
+          flex-direction: column;
+          writing-mode: vertical-rl;
+          font-size: 1.25rem;
+          letter-spacing: 0.25em;
+        }
+        .lead {
           font-size: 1.75rem;
-          text-align: left;
-        }
-        .words section > :not(.own),
-        section:first-child > :not(.own),
-        section:last-child > :not(.own),
-        section:not(:first-child, :last-child) > :not(.own) {
-          position: static;
-          min-height: 0;
-          animation: none;
-        }
-        .view:not([data-n='0']) {
-          animation-range: entry 30% entry 80%;
         }
       }
     }

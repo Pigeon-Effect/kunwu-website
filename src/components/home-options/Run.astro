@@ -1,0 +1,35 @@
+---
+/** FOR THE REVIEW (#14): each character is written when its step has come; in 武 the spear fades and 止, "stop", remains. */
+---
+
+<script>
+  const runs = [...document.querySelectorAll<HTMLElement>('[data-run]')];
+  const update = () => {
+    for (const run of runs) {
+      const way = run.offsetHeight - innerHeight;
+      if (way <= 0) continue;
+      const p = -run.getBoundingClientRect().top / way;
+      run.querySelectorAll<HTMLElement>('[data-at]').forEach((s) => p >= Number(s.dataset.at) && s.classList.add('on'));
+    }
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+</script>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: contain 0% contain 10%) {
+      .js [data-run] [data-at]:not(.on) .write:not(.write-still) mask path {
+        animation: none;
+      }
+    }
+    .js .spear .write-ch > g {
+      transition: opacity 2.4s 4.5s;
+    }
+  }
+  .js [data-run] .on .spear.is-in .write-ch > g:is(:nth-of-type(1), :nth-of-type(2), :nth-of-type(7), :nth-of-type(8)),
+  .js .paper .spear.is-in .write-ch > g:is(:nth-of-type(1), :nth-of-type(2), :nth-of-type(7), :nth-of-type(8)) {
+    opacity: 0.22;
+  }
+</style>

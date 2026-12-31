@@ -5,9 +5,9 @@
  */
 const options = [
   { id: 'now', key: 'Now', name: 'Live' },
-  { id: 'a', key: 'A', name: 'Three paths' },
-  { id: 'b', key: 'B', name: 'The name' },
-  { id: 'c', key: 'C', name: 'The window' },
+  { id: 'a', key: 'A', name: 'Stay' },
+  { id: 'b', key: 'B', name: 'Unroll' },
+  { id: 'c', key: 'C', name: 'Enter' },
 ];
 ---
 
@@ -33,6 +33,7 @@ const options = [
         show(b.dataset.pick);
         // whole versions of the page: start each at its beginning
         scrollTo({ top: 0, behavior: 'instant' });
+        dispatchEvent(new Event('resize'));
         const url = new URL(location.href);
         url.searchParams.delete('home');
         history.replaceState(null, '', url);

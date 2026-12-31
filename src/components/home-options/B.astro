@@ -1,247 +1,257 @@
 ---
 /**
- * FOR THE REVIEW (#14), version B – 延: the generation poem of the Shaolin Temple. Every generation takes the next
- * character into its name; the thirty-fourth, 延, stands in the names of all three masters.
- * The poem: seventy characters, attributed to the abbot Xueting Fuyu (1203–1275); shown are the first seven of its
- * fourteen lines, up to the generation after the masters'. Later lines differ between the sources.
+ * FOR THE REVIEW (#14), version B – unrolling: a hand scroll. Reading down the page draws one long paper past the
+ * eye, from right to left as such scrolls are read. CSS scroll-driven; without support: one below the other.
  */
 import Calligraphy from '../Calligraphy.astro';
-import Logo from '../Logo.astro';
+import Name from './Name.astro';
 import Photo from '../Photo.astro';
 import { photos } from '../../data/photos';
-import { visibleMasters } from '../../data/masters';
-import { useT, type Lang } from '../../i18n/utils';
+import type { Lang } from '../../i18n/utils';
+import { closing, opening, paths } from './paths';
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const t = useT(lang);
-const poem = [...'福慧智子觉了本圆可悟周洪普广宗道庆同玄祖清净真如海湛寂淳贞素德行永延恒'];
-const w = {
-  en: {
-    first: 'At the Shaolin Temple, each generation takes one character of a poem into its name.',
-    yan: 'The thirty-fourth is 延, yán: to carry on.',
-    names: 'All three masters of Kunwu bear it.',
-    mei: 'Two of them also carry on Meihua Quan, the Plum Blossom Fist: Shi Yantao in its seventeenth generation, Shi Yansong in its eighteenth.',
-    now: 'What was handed to them, they hand on: the stances and forms, the weapons, the breath, the stillness. And before all of these, virtue.',
-    note: 'The poem has seventy characters and is attributed to the abbot Xueting Fuyu (1203–1275). These are the first thirty-five, read from the right.',
-  },
-  zh: {
-    first: '少林弟子，一代一字，同出一首诗。',
-    yan: '第三十四字，为“延”。',
-    names: '坤武三位师父，名中皆有此字。',
-    mei: '其中两位亦传承梅花拳：释延涛为第十七世，释延淞为第十八世。',
-    now: '受之于师，传之于徒：桩步与套路，兵器，调息，静定。而武德，在这一切之先。',
-    note: '全诗七十字，相传为少林寺住持雪庭福裕（1203—1275）所作。此为前三十五字，自右向左读。',
-  },
-}[lang];
+const at: Record<string, string> = { 禅: '51% 50%', 武: '46% 50%', 医: '50% 20%' };
 ---
 
-<div data-opt="b" class="line">
-  <header class="wide">
-    <Logo alt="" class="mark" />
-    <div>
-      <h1>{t.site.name}</h1>
-      <p class="soft">{t.site.place}</p>
-    </div>
-  </header>
-
-  <div class="wide top">
-    <div class="say">
-      <p>{w.first}</p>
-      <p>{w.yan}</p>
-    </div>
-    <div class="poem" lang="zh-Hans" role="img" aria-label={poem.join('')}>
+<div class="run" data-opt="b">
+  <div class="stage">
+    <div class="paper">
+      <section class="open">
+        <Name />
+        <p class="lead">{opening[lang]}</p>
+      </section>
       {
-        poem.map((ch, i) =>
-          ch === '延' ? (
-            <span class="yan"><Calligraphy text="延" size="1.75em" eager delay={2700} speed={0.8} /></span>
-          ) : (
-            <span class:list={{ next: i > 33 }} style={`--i:${i}`}>{ch}</span>
-          ),
-        )
+        paths.map((p) => (
+          <section class="part">
+            <div class="pic">
+              <Photo src={photos[p.photo].src} alt={photos[p.photo].alt[lang]} ratio="4/7" position={at[p.han]} sizes="(min-width: 60rem) 24rem, 60vw" widths={[360, 480, 640, 960, 1280, 1800]} class={p.han === '医' ? 'closer' : ''} />
+            </div>
+            <div class="sign">
+              <Calligraphy text={p.han} size="var(--sign)" speed={1.5} eager class={p.han === '武' ? 'spear' : ''} />
+              <p class="old" lang="zh-Hans">{p.quote.map((q) => <span>{q}</span>)}</p>
+            </div>
+            <div class="say">
+              <h2>{lang === 'en' ? p.name : <span class="sr-only">{p.han}</span>}</h2>
+              {lang === 'en' && <p class="lead">{p.quoteEn}</p>}
+              <p class="source">{p.source[lang]}</p>
+              <p class="text">{p.text[lang]}</p>
+            </div>
+          </section>
+        ))
       }
+      <section class="end">
+        <p class="lead">{closing.lead[lang]}</p>
+        <p class="text">{closing.text[lang]}</p>
+      </section>
     </div>
-  </div>
-
-  <section class="wide masters">
-    <h2>{w.names}</h2>
-    <ul>
-      {
-        visibleMasters.map((m) => {
-          const p = photos[m.image!];
-          return (
-            <li>
-              <Photo src={p.src} alt={p.alt[lang]} ratio="3/4" position={m.imagePosition} sizes="(min-width: 48rem) 20rem, 34vw" widths={[240, 360, 480, 640, 960, 1280]} />
-              <div class="han" aria-hidden="true">
-                {[...m.hanzi].map((c) => <span class:list={{ dim: c !== '延' }}><Calligraphy text={c} size="clamp(1.7rem, 7.6vw, 4.25rem)" animate={c === '延'} speed={0.9} /></span>)}
-              </div>
-              <h3>{m.name[lang]}</h3>
-            </li>
-          );
-        })
-      }
-    </ul>
-  </section>
-
-  <div class="col rest">
-    <p>{w.mei}</p>
-    <p>{w.now}</p>
-    <p class="small soft">{w.note}</p>
   </div>
 </div>
 
 <style>
-  .wide {
-    width: min(100% - 2 * var(--gutter), 60rem);
-    margin-inline: auto;
+  .run {
+    --sign: 5.5rem;
   }
-  header {
+  .paper > section {
+    width: min(100% - 2 * var(--gutter), 30rem);
+    margin-inline: auto;
+    padding-block: 2.5rem;
+  }
+  .pic {
+    width: 70%;
+    overflow: hidden;
+    border-radius: var(--r-inner);
+  }
+  .pic :global(.closer) {
+    transform: scale(1.25);
+    transform-origin: 30% 2%;
+  }
+  .sign {
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding-top: 1.25rem;
+    margin-top: 1rem;
   }
-  header :global(.mark) {
-    width: 4rem;
-    height: 4rem;
+  .old {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    letter-spacing: 0.18em;
   }
-  h1 {
-    font-size: 1.5rem;
-  }
-  header p {
-    font-size: 0.9375rem;
-    line-height: 1.5;
-  }
-  .top {
-    display: grid;
-    gap: 2.5rem;
-    margin-top: 2.25rem;
-  }
-  .say {
-    font-size: 1.4375rem;
-    line-height: 1.55;
-    text-wrap: balance;
-  }
-  .say p + p {
-    margin-top: 0.75rem;
-  }
-  /* Chinese: break after the punctuation, not inside a word */
-  html:lang(zh-Hans) .say {
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
-  /* seven columns of five, from the right */
-  .poem {
-    display: grid;
-    grid-template-rows: repeat(5, 1fr);
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    direction: rtl;
-    justify-items: center;
-    align-items: center;
-    row-gap: 0.55em;
-    font-family: var(--font-serif-zh);
-    font-size: clamp(1.5rem, 7vw, 2.625rem);
-    line-height: 1.25;
-    letter-spacing: 0;
-    color: rgb(28 27 25 / 0.5);
-  }
-  .poem .next {
-    opacity: 0.35;
-  }
-  .yan {
-    position: relative;
-    width: 1em;
-    height: 1.25em;
-  }
-  .yan :global(.write) {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    direction: ltr;
-    transform: translate(-50%, -50%);
-  }
-  /* one generation after the other */
-  @media (prefers-reduced-motion: no-preference) {
-    .poem span[style] {
-      animation: come 0.9s calc(300ms + var(--i) * 65ms) backwards ease-out;
-    }
-    @keyframes come {
-      from {
-        opacity: 0.08;
-      }
-    }
-  }
-  .masters {
-    margin-top: 6rem;
+  .old span {
+    display: block;
   }
   h2 {
-    font-size: 1.4375rem;
-    text-align: center;
-  }
-  ul {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-    margin-top: 2rem;
-    text-align: center;
-  }
-  .han {
-    display: flex;
-    justify-content: center;
-    margin-top: 0.9rem;
-  }
-  .dim {
-    opacity: 0.25;
-  }
-  h3 {
-    margin-top: 0.3rem;
     font-size: 0.9375rem;
+    color: var(--color-ink-soft);
   }
-  .rest {
-    margin-top: 5rem;
-    font-size: 1.1875rem;
-    line-height: 1.75;
+  .lead {
+    margin-top: 0.35rem;
+    font-size: 1.375rem;
+    line-height: 1.4;
+    text-wrap: balance;
   }
-  .rest p + p {
-    margin-top: 1.25em;
+  .open .lead {
+    margin-top: 1.75rem;
   }
-  .rest p.small {
-    margin-top: 2.5rem;
+  .source {
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
   }
-  @media (min-width: 48rem) {
-    header {
-      padding-top: 2rem;
-    }
-    .top {
-      grid-template-columns: 19rem 1fr;
-      align-items: center;
-      gap: 4.5rem;
-      margin-top: 3.5rem;
-    }
-    .say {
-      font-size: 1.75rem;
-    }
-    .poem {
-      row-gap: 0.7em;
-    }
-    .masters {
-      margin-top: 9rem;
-    }
-    h2 {
-      font-size: 1.75rem;
-    }
-    ul {
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-    h3 {
-      font-size: 1.125rem;
-    }
-    .rest {
-      margin-top: 7rem;
-      font-size: 1.3125rem;
+  .text {
+    margin-top: 1rem;
+    line-height: 1.7;
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 10%) {
+    @media (prefers-reduced-motion: no-preference) {
+      .run {
+        height: 560svh;
+        view-timeline: --run block;
+      }
+      .stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: clip;
+      }
+      .paper {
+        position: absolute;
+        top: 7rem;
+        right: 0;
+        bottom: 1.25rem;
+        display: flex;
+        flex-direction: row-reverse;
+        width: max-content;
+        background: var(--color-card);
+        border-block: 1px solid var(--color-line);
+        animation: unroll linear both;
+        animation-timeline: --run;
+        animation-range: contain 0% contain 100%;
+      }
+      @keyframes unroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(calc(100% - 100vw));
+        }
+      }
+      .paper > section {
+        flex: none;
+        width: 86vw;
+        margin: 0;
+        padding: 1.25rem 1.5rem;
+      }
+      .paper > .open,
+      .paper > .end {
+        display: grid;
+        align-content: center;
+        width: 100vw;
+      }
+      /* the first picture already shows at the edge */
+      .paper > .open {
+        width: 90vw;
+      }
+      .part {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto 1fr;
+        column-gap: 1rem;
+      }
+      .pic {
+        width: auto;
+        height: 40svh;
+        aspect-ratio: 4 / 7;
+      }
+      .sign {
+        align-items: flex-end;
+        flex-wrap: wrap;
+        align-content: flex-end;
+        margin: 0;
+        gap: 0.5rem;
+      }
+      .sign .old {
+        font-size: 0.9375rem;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+      .say {
+        grid-column: 1 / -1;
+        margin-top: 0.9rem;
+      }
+      .say .lead {
+        font-size: 1.25rem;
+      }
+      .say .text {
+        margin-top: 0.6rem;
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+      @media (min-width: 60rem) {
+        .run {
+          --sign: clamp(8rem, 21svh, 12rem);
+          height: 520svh;
+        }
+        .paper {
+          top: 7.5rem;
+          bottom: 2.5rem;
+        }
+        /* read from the right: picture, character, the old line, its meaning */
+        .part,
+        .paper > .part {
+          grid-template: 'say sign pic' 1fr / 23rem auto auto;
+          align-items: center;
+          column-gap: 3.5rem;
+          width: auto;
+          padding: 2.5rem 6rem;
+        }
+        .pic {
+          grid-area: pic;
+          height: min(calc(100svh - 15.5rem), 40rem);
+        }
+        .sign {
+          grid-area: sign;
+          flex-flow: row-reverse nowrap;
+          align-items: flex-start;
+          gap: 1.5rem;
+        }
+        .sign .old {
+          font-size: 1.375rem;
+          letter-spacing: 0.3em;
+          display: flex;
+          flex-direction: column;
+          padding-top: 1rem;
+          writing-mode: vertical-rl;
+
+          line-height: 1.8;
+        }
+        .say {
+          grid-area: say;
+          margin: 0;
+        }
+        .say .lead,
+        .lead {
+          font-size: 1.625rem;
+        }
+        .say .text {
+          margin-top: 1rem;
+          font-size: 1.0625rem;
+          line-height: 1.75;
+        }
+        .open,
+        .end {
+          justify-content: center;
+        }
+        .paper > .open {
+          width: 74vw;
+        }
+        .end > * {
+          max-width: 34rem;
+        }
+      }
     }
   }
 </style>

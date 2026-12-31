@@ -1,0 +1,47 @@
+---
+/** FOR THE REVIEW (#14): logo, the name in the brush, the full name */
+import Calligraphy from '../Calligraphy.astro';
+import Logo from '../Logo.astro';
+import en from '../../i18n/en.json';
+interface Props {
+  center?: boolean;
+}
+const { center = false } = Astro.props;
+---
+
+<div class:list={['nm', { center }]}>
+  <Logo alt="" class="mark" />
+  <div>
+    <h1>
+      <span class="sr-only" lang="zh-Hans">坤武功夫</span>
+      <Calligraphy text="坤武功夫" vertical={false} size="clamp(2.6rem, 11.5vw, 3.75rem)" gap="0.02em" eager delay={300} speed={2} />
+    </h1>
+    <p lang="en">{en.site.fullName}</p>
+  </div>
+</div>
+
+<style>
+  .nm {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+  }
+  .center {
+    justify-content: center;
+  }
+  .nm :global(.mark) {
+    flex: none;
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+  h1 :global(.write) {
+    margin-left: -0.1em;
+  }
+  p {
+    margin-top: 0.3rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+  }
+</style>
