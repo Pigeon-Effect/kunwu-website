@@ -1,0 +1,111 @@
+---
+/**
+ * FOR THE REVIEW ONLY (issue #8) – remove this folder before the merge.
+ * All footers in the page, one shown; the bar at the bottom edge switches between them. The choice is kept in
+ * localStorage (reload, other pages, the other language); `?footer=b` in the address picks one as well.
+ */
+import Footer from '../Footer.astro';
+import A from './A.astro';
+import B from './B.astro';
+import C from './C.astro';
+import type { Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  home: boolean;
+}
+const { lang, home } = Astro.props;
+const options = [
+  { id: 'now', key: 'Now', name: 'Live' },
+  { id: 'a', key: 'A', name: 'Quiet' },
+  { id: 'b', key: 'B', name: 'Directory' },
+  { id: 'c', key: 'C', name: 'Dark' },
+];
+---
+
+<script is:inline>
+  (() => {
+    const ids = ['now', 'a', 'b', 'c'];
+    const asked = new URLSearchParams(location.search).get('footer');
+    if (ids.includes(asked)) localStorage.setItem('review-footer', asked);
+    const kept = localStorage.getItem('review-footer');
+    document.documentElement.dataset.footer = ids.includes(kept) ? kept : 'a';
+  })();
+</script>
+<div data-opt="now"><Footer lang={lang} home={home} /></div>
+<div data-opt="a"><A lang={lang} home={home} /></div>
+<div data-opt="b"><B lang={lang} home={home} /></div>
+<div data-opt="c"><C lang={lang} home={home} /></div>
+
+<div class="review" role="group" aria-label="Footer options" lang="en">
+  {options.map((o) => <button type="button" data-pick={o.id}><b>{o.key}</b> <span>{o.name}</span></button>)}
+</div>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-pick]');
+  const mark = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === root.dataset.footer)));
+  mark();
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      root.dataset.footer = b.dataset.pick;
+      localStorage.setItem('review-footer', b.dataset.pick!);
+      const url = new URL(location.href);
+      url.searchParams.delete('footer');
+      history.replaceState(null, '', url);
+      mark();
+      // the footers differ in height: keep the end of the page in view
+      scrollTo({ top: root.scrollHeight, behavior: 'instant' });
+      // a shorter footer looks like scrolling up to the menu bar: keep it out of the picture
+      setTimeout(() => document.querySelector('[data-bar]')?.classList.add('is-hidden'), 60);
+    }),
+  );
+</script>
+
+<style is:global>
+  [data-opt] {
+    display: none;
+  }
+  [data-footer='now'] [data-opt='now'],
+  [data-footer='a'] [data-opt='a'],
+  [data-footer='b'] [data-opt='b'],
+  [data-footer='c'] [data-opt='c'] {
+    display: contents;
+  }
+  /* room for the bar, so that it never covers the footer */
+  body {
+    padding-bottom: 5rem;
+  }
+  .review {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    gap: 0.15rem;
+    padding: 0.25rem;
+    transform: translateX(-50%);
+    border: 1px dashed rgb(28 27 25 / 0.45);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 6px 24px rgb(28 27 25 / 0.18);
+    letter-spacing: 0;
+  }
+  .review button {
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font: 0.8125rem/1.3 var(--font-serif);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .review button[aria-pressed='true'] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  @media (max-width: 30rem) {
+    .review button span {
+      display: block;
+      font-size: 0.6875rem;
+    }
+  }
+</style>

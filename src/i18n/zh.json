@@ -201,7 +201,8 @@
     "timeNote": "菏泽使用北京时间（UTC+8）。"
   },
   "footer": {
-    "legal": "法律声明"
+    "legal": "法律声明",
+    "pages": "页面"
   },
   "notFound": {
     "title": "该页面不存在。",

@@ -201,7 +201,8 @@
     "timeNote": "Heze is on China Standard Time (UTC+8)."
   },
   "footer": {
-    "legal": "Legal notice"
+    "legal": "Legal notice",
+    "pages": "Pages"
   },
   "notFound": {
     "title": "This page does not exist.",

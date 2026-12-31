@@ -9,6 +9,7 @@ import latin from '@fontsource/source-serif-4/files/source-serif-4-latin-400-nor
 import latinExt from '@fontsource/source-serif-4/files/source-serif-4-latin-ext-400-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import FooterReview from '../components/footer-options/Review.astro'; // review only (#8)
 import { contact } from '../config/site';
 import { asset, htmlLang, locales, switchLangPath, useT, type Lang, type RouteKey } from '../i18n/utils';
 
@@ -121,7 +122,7 @@ const fontCss = [
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer lang={lang} home={route === 'home'} />
+    {import.meta.env.DEV ? <FooterReview lang={lang} home={route === 'home'} /> : <Footer lang={lang} home={route === 'home'} />}
   </body>
 </html>
 
