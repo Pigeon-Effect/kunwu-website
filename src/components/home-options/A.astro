@@ -1,93 +1,180 @@
 ---
-/** FOR THE REVIEW (#14), version A – pictures: a slow walk through the school, one short line under each photograph. */
+/**
+ * FOR THE REVIEW (#14), version A – 禅武医: the three things Shaolin holds together, as three hanging pictures.
+ * Wide screens: side by side, the middle one hung lower; phones: one after the other.
+ */
 import Calligraphy from '../Calligraphy.astro';
+import Logo from '../Logo.astro';
 import Photo from '../Photo.astro';
 import { photos, type PhotoId } from '../../data/photos';
-import { useT, type Lang } from '../../i18n/utils';
+import type { Lang } from '../../i18n/utils';
 import en from '../../i18n/en.json';
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const t = useT(lang);
-const walk: { id: PhotoId; size: 'wide' | 'tall'; en: string; zh: string }[] = [
-  { id: 'grpMistCourtyard', size: 'wide', en: 'The day begins at six, with Tai Chi.', zh: '清晨六点，一日自太极始。' },
-  { id: 'grpKneelingCorrection', size: 'wide', en: 'A stance is learned slowly, and corrected by hand.', zh: '一个架子，慢慢地站；师父亲手纠正。' },
-  { id: 'wuPlumBlossom', size: 'tall', en: 'Three masters teach here, lay disciples of the Shaolin Temple. Two of them carry on Meihua Quan, the Plum Blossom Fist.', zh: '三位师父在此授艺，皆为少林寺俗家弟子；其中两位，传承梅花拳。' },
-  { id: 'wuSword', size: 'wide', en: 'The old forms are handed on from master to student.', zh: '古老的套路，由师父传给弟子。' },
-  { id: 'wuTempleTalk', size: 'tall', en: 'There is time to ask, and time to listen.', zh: '有时间发问，也有时间聆听。' },
-  { id: 'schoolLake', size: 'wide', en: 'In the evening the school grows quiet. At ten the lights go out.', zh: '入夜，校园归于宁静。十点，熄灯。' },
+const three: { han: string; photo: PhotoId; at: string; en: [string, string]; zh: string }[] = [
+  {
+    han: '禅',
+    photo: 'wuMeditation',
+    at: '51% 50%',
+    en: ['Stillness', 'Sitting, standing, breathing. Before the body moves, the mind grows quiet.'],
+    zh: '静坐，站桩，调息。身未动，心先静。',
+  },
+  {
+    han: '武',
+    photo: 'ypTerraceCrane',
+    at: '46% 50%',
+    en: ['Kung fu', 'Shaolin kung fu at the root; around it Tai Chi, the weapons, and Meihua Quan, the Plum Blossom Fist.'],
+    zh: '少林功夫为根本，兼习太极、兵器与梅花拳。',
+  },
+  {
+    han: '医',
+    photo: 'wuAcupuncture',
+    at: '50% 60%',
+    en: ['Healing', 'Two of the masters come from a family of martial artists and physicians. The old health exercises are practised alongside kung fu.'],
+    zh: '两位师父出身武医世家。八段锦等养生功法，与拳术一同修习。',
+  },
 ];
-const first = photos.wuMeditation;
 ---
 
-<div class="walk" data-opt="a">
+<div data-opt="a" class="triad">
   <header class="col">
-    <Photo src={first.src} alt={first.alt[lang]} sizes="(min-width: 40rem) 42rem, calc((100vw - 2rem) * 1.42)" widths={[640, 960, 1280, 1600, 2000]} eager />
-    <h1>
-      <span class="sr-only" lang="zh-Hans">坤武功夫</span>
-      <Calligraphy text="坤武功夫" vertical={false} size="clamp(3rem, 13vw, 4.5rem)" gap="0.1em" eager delay={700} speed={1.2} />
-    </h1>
-    <p class="name" lang="en">{en.site.fullName}</p>
-    <p class="soft">{t.site.place}</p>
+    <Logo alt="" class="mark" />
+    <div>
+      <h1>
+        <span class="sr-only" lang="zh-Hans">坤武功夫</span>
+        <Calligraphy text="坤武功夫" vertical={false} size="clamp(2.9rem, 12vw, 4rem)" gap="0.02em" eager delay={300} speed={2} />
+      </h1>
+      <p lang="en">{en.site.fullName}</p>
+    </div>
   </header>
-  {
-    walk.map((w) => (
-      <figure class:list={['col', w.size]}>
-        <Photo src={photos[w.id].src} alt={photos[w.id].alt[lang]} sizes={w.size === 'wide' ? '(min-width: 40rem) 42rem, 100vw' : '(min-width: 40rem) 24rem, 75vw'} widths={[480, 640, 960, 1280, 1600]} />
-        <figcaption>{w[lang]}</figcaption>
-      </figure>
-    ))
-  }
+
+  <div class="three">
+    {
+      three.map((x, i) => (
+        <section>
+          <Calligraphy text={x.han} size="clamp(5rem, 9vw, 6.75rem)" delay={1200 + i * 800} speed={1.2} class="big" />
+          <div class="frame"><Photo src={photos[x.photo].src} alt={photos[x.photo].alt[lang]} ratio="4/7" position={x.at} sizes="(min-width: 48rem) 20rem, 78vw" widths={[360, 480, 640, 960, 1280, 1800]} eager={i === 0} class={x.han === '医' ? 'closer' : ''} /></div>
+          <div class="under">
+            <h2>{lang === 'en' ? x.en[0] : <span class="sr-only">{x.han}</span>}</h2>
+            <p>{lang === 'en' ? x.en[1] : x.zh}</p>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <p class="col one">
+    {
+      lang === 'en'
+        ? 'In the Shaolin tradition these three are one path. At Kunwu, three masters teach it.'
+        : '禅、武、医，在少林传统中本是一条路。在坤武，由三位师父传授。'
+    }
+  </p>
 </div>
 
 <style>
-  .walk {
-    text-align: center;
+  header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.1rem;
+    padding-top: 1.25rem;
   }
-  header :global(.photo) {
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
-    object-position: 51% 50%;
+  header :global(.mark) {
+    flex: none;
+    width: 5.25rem;
+    height: 5.25rem;
   }
-  h1 {
-    margin-top: 2.5rem;
+  header h1 :global(.write) {
+    margin-left: -0.1em;
   }
-  .name {
-    margin-top: 1rem;
-    font-size: 1.0625rem;
-    text-wrap: balance;
+  header p {
+    margin-top: 0.35rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
   }
-  figure {
-    margin-top: 6rem;
+  .three {
+    display: grid;
+    gap: 4.5rem;
+    width: min(100% - 2 * var(--gutter), 64rem);
+    margin: 3rem auto 0;
   }
-  .tall :global(picture) {
+  /* phones: the character beside its picture, like the inscription on a scroll; left, right, left */
+  section {
+    display: grid;
+    grid-template-columns: 1fr 70%;
+    align-items: end;
+    column-gap: 0.75rem;
+  }
+  section :global(.big) {
+    justify-self: center;
+  }
+  section:nth-child(even) {
+    grid-template-columns: 70% 1fr;
+  }
+  section:nth-child(even) .frame {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .frame {
+    overflow: hidden;
+    border-radius: var(--r-inner);
+  }
+  .frame :global(picture) {
     display: block;
-    width: min(75%, 24rem);
-    margin-inline: auto;
   }
-  .tall :global(.photo) {
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    object-position: 50% 80%;
+  /* nearer to the person at the table */
+  .frame :global(.closer) {
+    transform: scale(1.2);
+    transform-origin: 40% 4%;
   }
-  figcaption {
-    max-width: 27rem;
-    margin: 1.4rem auto 0;
-    font-size: 1.1875rem;
+  .under {
+    grid-column: 1 / -1;
+    margin-top: 1.25rem;
+  }
+  h2 {
+    font-size: 1.375rem;
+  }
+  .under p {
+    margin-top: 0.25rem;
     line-height: 1.65;
+  }
+  .one {
+    margin-top: 5.5rem;
+    font-size: 1.375rem;
+    line-height: 1.7;
+    text-align: center;
     text-wrap: balance;
   }
-  @media (min-width: 40rem) {
-    header :global(.photo) {
-      aspect-ratio: auto;
+  /* Chinese: break after the punctuation, not inside a word */
+  html:lang(zh-Hans) .one {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 48rem) {
+    .three {
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+      margin-top: 2.5rem;
     }
-    figure {
-      margin-top: 8.5rem;
+    section:nth-child(2) {
+      margin-top: 4rem;
     }
-    figcaption {
-      margin-top: 1.75rem;
-      font-size: 1.3125rem;
+    section,
+    section:nth-child(even) {
+      display: block;
+    }
+    section :global(.big) {
+      margin: 0 0 0.75rem -0.4rem;
+    }
+    .under {
+      margin-top: 1.5rem;
+    }
+    .one {
+      margin-top: 7rem;
+      font-size: 1.625rem;
     }
   }
 </style>

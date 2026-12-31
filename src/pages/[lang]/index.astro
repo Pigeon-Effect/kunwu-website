@@ -19,9 +19,10 @@ import Steps from '../../components/Steps.astro';
 import A from '../../components/home-options/A.astro'; // review only (#14)
 import B from '../../components/home-options/B.astro';
 import C from '../../components/home-options/C.astro';
+import Facts from '../../components/home-options/Facts.astro';
 import Bar from '../../components/home-options/Bar.astro';
 import { intro } from '../../data/home';
-import { getLangStaticPaths, localePath, useT, type Lang } from '../../i18n/utils';
+import { getLangStaticPaths, useT, type Lang } from '../../i18n/utils';
 import en from '../../i18n/en.json';
 
 export const getStaticPaths = getLangStaticPaths;
@@ -69,9 +70,7 @@ const photo = photos.wuMeditation;
   <A lang={lang} />
   <B lang={lang} />
   <C lang={lang} />
-  <p class="col onward-steps" data-opt="a b c">
-    <a href={localePath(lang, 'steps')}>{lang === 'zh' ? '来坤武的路，共七步' : 'The way here, in seven steps'}</a>
-  </p>
+  <Facts lang={lang} />
   <Bar />
 </Base>
 
@@ -181,11 +180,5 @@ const photo = photos.wuMeditation;
     margin-top: 1.5rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--color-line);
-  }
-  /* review (#14): the one link at the end */
-  .onward-steps {
-    margin-top: 6.5rem;
-    padding-bottom: 2rem;
-    text-align: center;
   }
 </style>

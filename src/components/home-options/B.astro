@@ -1,159 +1,247 @@
 ---
-/** FOR THE REVIEW (#14), version B – the brush: the name as a hanging scroll, an old saying, and four characters. */
+/**
+ * FOR THE REVIEW (#14), version B – 延: the generation poem of the Shaolin Temple. Every generation takes the next
+ * character into its name; the thirty-fourth, 延, stands in the names of all three masters.
+ * The poem: seventy characters, attributed to the abbot Xueting Fuyu (1203–1275); shown are the first seven of its
+ * fourteen lines, up to the generation after the masters'. Later lines differ between the sources.
+ */
 import Calligraphy from '../Calligraphy.astro';
 import Logo from '../Logo.astro';
+import Photo from '../Photo.astro';
+import { photos } from '../../data/photos';
+import { visibleMasters } from '../../data/masters';
 import { useT, type Lang } from '../../i18n/utils';
-import en from '../../i18n/en.json';
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = useT(lang);
-const saying = lang === 'zh' ? null : ['Before the art, learn courtesy.', 'Before the fist, learn virtue.'];
-const four: { han: string; en: [string, string]; zh: string }[] = [
-  {
-    han: '师',
-    en: ['The master', 'Three masters teach here, lay disciples of the Shaolin Temple. Two of them carry on Meihua Quan, the Plum Blossom Fist, in its seventeenth and eighteenth generation.'],
-    zh: '三位师父在此授艺，皆为少林寺俗家弟子。其中两位传承梅花拳，分别为第十七世与第十八世传人。',
+const poem = [...'福慧智子觉了本圆可悟周洪普广宗道庆同玄祖清净真如海湛寂淳贞素德行永延恒'];
+const w = {
+  en: {
+    first: 'At the Shaolin Temple, each generation takes one character of a poem into its name.',
+    yan: 'The thirty-fourth is 延, yán: to carry on.',
+    names: 'All three masters of Kunwu bear it.',
+    mei: 'Two of them also carry on Meihua Quan, the Plum Blossom Fist: Shi Yantao in its seventeenth generation, Shi Yansong in its eighteenth.',
+    now: 'What was handed to them, they hand on: the stances and forms, the weapons, the breath, the stillness. And before all of these, virtue.',
+    note: 'The poem has seventy characters and is attributed to the abbot Xueting Fuyu (1203–1275). These are the first thirty-five, read from the right.',
   },
-  {
-    han: '功',
-    en: ['The practice', 'Skill that grows with time. First the stances, then the forms; later the weapons, Wing Chun, Sanda. The same movement, again and again.'],
-    zh: '功，由时日积成。先站桩步，再学套路，而后兵器、咏春、散打。同一个动作，反复练习。',
+  zh: {
+    first: '少林弟子，一代一字，同出一首诗。',
+    yan: '第三十四字，为“延”。',
+    names: '坤武三位师父，名中皆有此字。',
+    mei: '其中两位亦传承梅花拳：释延涛为第十七世，释延淞为第十八世。',
+    now: '受之于师，传之于徒：桩步与套路，兵器，调息，静定。而武德，在这一切之先。',
+    note: '全诗七十字，相传为少林寺住持雪庭福裕（1203—1275）所作。此为前三十五字，自右向左读。',
   },
-  {
-    han: '静',
-    en: ['Stillness', 'Tai Chi in the early morning, Qigong before noon, sitting in silence. The attention turns inwards, and the mind settles.'],
-    zh: '晨起太极，午前气功，静坐无言。收心向内，心便安定。',
-  },
-  {
-    han: '同',
-    en: ['Together', 'Students come from many countries. They live at the school, eat at one table and keep the same hours.'],
-    zh: '学员来自世界各地，同住校内，同桌而食，同守一份作息。',
-  },
-];
+}[lang];
 ---
 
-<div class="col brush" data-opt="b">
-  <header>
-    <h1>
-      <span class="sr-only" lang="zh-Hans">坤武功夫</span>
-      <Calligraphy text="坤武功夫" size="clamp(5.25rem, 21vw, 8.5rem)" gap="0.02em" eager delay={400} speed={1.6} />
-    </h1>
-    <div class="side">
-      <Logo alt="" class="mark" />
-      <p class="name" lang="en">{en.site.fullName}</p>
+<div data-opt="b" class="line">
+  <header class="wide">
+    <Logo alt="" class="mark" />
+    <div>
+      <h1>{t.site.name}</h1>
       <p class="soft">{t.site.place}</p>
     </div>
   </header>
 
-  <section class="saying">
-    <p class="sr-only" lang="zh-Hans">未曾学艺先学礼，未曾习武先习德。</p>
-    <div class="lines" aria-hidden="true">
-      <Calligraphy text="未曾学艺先学礼" size="clamp(2.75rem, 11vw, 3.75rem)" gap="0.06em" speed={4} />
-      <Calligraphy text="未曾习武先习德" size="clamp(2.75rem, 11vw, 3.75rem)" gap="0.06em" speed={4} delay={900} />
+  <div class="wide top">
+    <div class="say">
+      <p>{w.first}</p>
+      <p>{w.yan}</p>
     </div>
-    {saying && <p class="meaning">{saying.map((s) => <span>{s}</span>)}</p>}
+    <div class="poem" lang="zh-Hans" role="img" aria-label={poem.join('')}>
+      {
+        poem.map((ch, i) =>
+          ch === '延' ? (
+            <span class="yan"><Calligraphy text="延" size="1.75em" eager delay={2700} speed={0.8} /></span>
+          ) : (
+            <span class:list={{ next: i > 33 }} style={`--i:${i}`}>{ch}</span>
+          ),
+        )
+      }
+    </div>
+  </div>
+
+  <section class="wide masters">
+    <h2>{w.names}</h2>
+    <ul>
+      {
+        visibleMasters.map((m) => {
+          const p = photos[m.image!];
+          return (
+            <li>
+              <Photo src={p.src} alt={p.alt[lang]} ratio="3/4" position={m.imagePosition} sizes="(min-width: 48rem) 20rem, 34vw" widths={[240, 360, 480, 640, 960, 1280]} />
+              <div class="han" aria-hidden="true">
+                {[...m.hanzi].map((c) => <span class:list={{ dim: c !== '延' }}><Calligraphy text={c} size="clamp(1.7rem, 7.6vw, 4.25rem)" animate={c === '延'} speed={0.9} /></span>)}
+              </div>
+              <h3>{m.name[lang]}</h3>
+            </li>
+          );
+        })
+      }
+    </ul>
   </section>
 
-  {
-    four.map((f) => (
-      <section class="char">
-        <Calligraphy text={f.han} size="clamp(6.5rem, 28vw, 10rem)" speed={1.2} />
-        <div>
-          <h2>
-            {lang === 'en' ? f.en[0] : <span class="sr-only">{f.han}</span>}
-          </h2>
-          <p>{lang === 'en' ? f.en[1] : f.zh}</p>
-        </div>
-      </section>
-    ))
-  }
+  <div class="col rest">
+    <p>{w.mei}</p>
+    <p>{w.now}</p>
+    <p class="small soft">{w.note}</p>
+  </div>
 </div>
 
 <style>
+  .wide {
+    width: min(100% - 2 * var(--gutter), 60rem);
+    margin-inline: auto;
+  }
   header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 1.5rem;
-    padding-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.25rem;
+  }
+  header :global(.mark) {
+    width: 4rem;
+    height: 4rem;
   }
   h1 {
-    grid-column: 2;
-    grid-row: 1;
+    font-size: 1.5rem;
   }
-  .side {
-    padding-bottom: 1rem;
+  header p {
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
-  .side :global(.mark) {
-    width: 4.5rem;
-    height: 4.5rem;
-    margin-bottom: 1.25rem;
+  .top {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2.25rem;
   }
-  .name {
-    max-width: 16rem;
-    font-size: 1.0625rem;
+  .say {
+    font-size: 1.4375rem;
     line-height: 1.55;
+    text-wrap: balance;
   }
-  .side .soft {
+  .say p + p {
+    margin-top: 0.75rem;
+  }
+  /* Chinese: break after the punctuation, not inside a word */
+  html:lang(zh-Hans) .say {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  /* seven columns of five, from the right */
+  .poem {
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    direction: rtl;
+    justify-items: center;
+    align-items: center;
+    row-gap: 0.55em;
+    font-family: var(--font-serif-zh);
+    font-size: clamp(1.5rem, 7vw, 2.625rem);
+    line-height: 1.25;
+    letter-spacing: 0;
+    color: rgb(28 27 25 / 0.5);
+  }
+  .poem .next {
+    opacity: 0.35;
+  }
+  .yan {
+    position: relative;
+    width: 1em;
+    height: 1.25em;
+  }
+  .yan :global(.write) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    direction: ltr;
+    transform: translate(-50%, -50%);
+  }
+  /* one generation after the other */
+  @media (prefers-reduced-motion: no-preference) {
+    .poem span[style] {
+      animation: come 0.9s calc(300ms + var(--i) * 65ms) backwards ease-out;
+    }
+    @keyframes come {
+      from {
+        opacity: 0.08;
+      }
+    }
+  }
+  .masters {
+    margin-top: 6rem;
+  }
+  h2 {
+    font-size: 1.4375rem;
+    text-align: center;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 2rem;
+    text-align: center;
+  }
+  .han {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.9rem;
+  }
+  .dim {
+    opacity: 0.25;
+  }
+  h3 {
     margin-top: 0.3rem;
     font-size: 0.9375rem;
   }
-  .saying {
-    margin-top: 6.5rem;
-    text-align: center;
-  }
-  /* two columns, read from the right */
-  .lines {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: center;
-    gap: 1.75rem;
-  }
-  .meaning {
-    margin-top: 2rem;
+  .rest {
+    margin-top: 5rem;
     font-size: 1.1875rem;
-    line-height: 1.7;
+    line-height: 1.75;
   }
-  .meaning span {
-    display: block;
+  .rest p + p {
+    margin-top: 1.25em;
   }
-  .char {
-    display: grid;
-    justify-items: center;
-    gap: 1.25rem;
-    margin-top: 6.5rem;
-    text-align: center;
+  .rest p.small {
+    margin-top: 2.5rem;
   }
-  .char h2 {
-    font-size: 1.375rem;
-  }
-  .char p {
-    max-width: 25rem;
-    margin-top: 0.5rem;
-    font-size: 1.125rem;
-    text-wrap: balance;
-  }
-  @media (min-width: 40rem) {
+  @media (min-width: 48rem) {
     header {
-      padding-top: 2.5rem;
+      padding-top: 2rem;
     }
-    .side :global(.mark) {
-      width: 6.5rem;
-      height: 6.5rem;
-      margin-bottom: 1.75rem;
+    .top {
+      grid-template-columns: 19rem 1fr;
+      align-items: center;
+      gap: 4.5rem;
+      margin-top: 3.5rem;
     }
-    .saying,
-    .char {
+    .say {
+      font-size: 1.75rem;
+    }
+    .poem {
+      row-gap: 0.7em;
+    }
+    .masters {
       margin-top: 9rem;
     }
-    .char {
-      grid-template-columns: auto minmax(0, 25rem);
-      justify-content: center;
-      align-items: center;
-      gap: 3rem;
-      text-align: left;
+    h2 {
+      font-size: 1.75rem;
+    }
+    ul {
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    h3 {
+      font-size: 1.125rem;
+    }
+    .rest {
+      margin-top: 7rem;
+      font-size: 1.3125rem;
     }
   }
 </style>
