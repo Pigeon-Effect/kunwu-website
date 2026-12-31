@@ -56,7 +56,7 @@ export const stays: Stay[] = [
  * Cloudflare nothing does that by itself). Taken off the site on 2026-12-28 (the owner): `active: false` – true brings it back. A new offer: new `until`, new `offer` prices, new words in i18n (`offer`).
  */
 export const springOffer = {
-  active: false,
+  active: true,
   until: new Date('2027-03-31T23:59:59+08:00'),
 };
 export const offerRuns = (now: Date = new Date()): boolean => springOffer.active && now < springOffer.until;
