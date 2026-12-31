@@ -147,7 +147,8 @@
     "stayPayTitle": "Paying for your stay",
     "stayPay": "There are two ways: all at once in advance, or a part in advance and the rest when you arrive. How much you pay ahead is up to you – you agree it with the school.",
     "offerTitle": "Spring offer",
-    "offerText": "Register by 31 March 2027, China time, and you pay the spring prices for your stay – lower for every length of stay. They are in the prices below, beside the usual ones.",
+    "offerText": "Register by {date}, China time, and every stay costs less – from one week to three months.",
+    "offerPrices": "Spring prices",
     "policyTitle": "Cancellation",
     "policy": "Your booking is a commitment. Once the school has started processing your application – from the moment your forms and registration fee arrive – the registration fee is not refunded. Payments for your stay are not refunded either, whether you cancel before you arrive, leave early or miss days. Should something truly serious happen, what you have paid is kept for you as credit, to be used within two years. Only if the school itself cancels is everything already paid refunded in full."
   },

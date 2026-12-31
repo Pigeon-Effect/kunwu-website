@@ -1,0 +1,101 @@
+---
+/**
+ * The price table of /apply: one row per length of stay – the length, what a week of it costs, the price. With
+ * `offer` the spring offer's prices, the usual ones struck through beside them (phones: below). Needs a
+ * CurrencySwitch on the page. Prices: src/config/booking.ts.
+ */
+import Money from './Money.astro';
+import { perWeek, stays } from '../config/booking';
+import { lengthLabel, useT, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  offer?: boolean;
+}
+
+const { lang, offer = false } = Astro.props;
+const t = useT(lang);
+---
+
+<table class="rows stays">
+  <thead class="sr-only">
+    <tr>
+      <th scope="col">{t.prices.duration}</th>
+      <th scope="col">{t.prices.weekly}</th>
+      <th scope="col">{t.prices.price}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      stays.map((s) => {
+        const special = offer ? s.offer : undefined;
+        const week = perWeek(s, special ?? s.price);
+        return (
+          <tr id={s.id}>
+            <th scope="row">{lengthLabel(lang, s.length)}</th>
+            <td class="soft week">{week && <Money value={week} lang={lang} text={t.prices.perWeek} />}</td>
+            <td class="num">
+              <span class="amounts">
+                <span>{special ? <Money value={special} lang={lang} /> : s.price ? <Money value={s.price} lang={lang} /> : t.prices.pricePh}</span>
+                {special && s.price && (
+                  <span class="usual soft">
+                    <span class="sr-only">{t.prices.usual} </span>
+                    <s>
+                      <Money value={s.price} lang={lang} />
+                    </s>
+                  </span>
+                )}
+              </span>
+            </td>
+          </tr>
+        );
+      })
+    }
+  </tbody>
+</table>
+<p class="soft small note">{t.prices.currency}</p>
+
+<style>
+  .stays {
+    margin-top: 1rem;
+  }
+  /* three columns: the length, what a week of it costs, the price */
+  .stays th {
+    white-space: nowrap;
+    padding-right: 1rem;
+  }
+  .stays .week {
+    width: 100%;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .stays .num {
+    text-align: right;
+    padding-right: 0;
+  }
+  /* the usual price, struck through, small: phones – under the offer's; wider – to its left */
+  .amounts {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .usual {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  @media (min-width: 40rem) {
+    .amounts {
+      flex-direction: row-reverse;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+    /* the offer's prices keep their own column */
+    .usual {
+      font-size: 0.875rem;
+    }
+  }
+  .note {
+    margin-top: 0.5rem;
+  }
+</style>
