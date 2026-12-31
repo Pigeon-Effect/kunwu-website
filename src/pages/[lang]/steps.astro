@@ -1,0 +1,19 @@
+---
+/** /steps – the seven steps from choosing a master to the first day of training (Steps.astro). Not in the menu. */
+import Base from '../../layouts/Base.astro';
+import Steps from '../../components/Steps.astro';
+import { getLangStaticPaths, useT, type Lang } from '../../i18n/utils';
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+---
+
+<Base lang={lang} title={t.meta.steps.title} description={t.meta.steps.description}>
+  <header class="col card page-head">
+    <h1>{t.home.stepsLabel}</h1>
+    <p>{t.home.stepsLede}</p>
+  </header>
+  <Steps lang={lang} />
+</Base>

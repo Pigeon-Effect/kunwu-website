@@ -1,0 +1,145 @@
+---
+/** FOR THE REVIEW (#14), version B – the life: one day at the school, in photographs. */
+import Photo from '../Photo.astro';
+import End from './End.astro';
+import { photos, type PhotoId } from '../../data/photos';
+import { localePath, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const w = {
+  en: {
+    title: 'For a week or for months, kung fu is your whole day.',
+    text: 'You wake, train, eat and rest at the school, together with students from many countries and the masters who teach you. Seven hours of classes a day, five days a week. This is what a day is like.',
+    day: 'A day at Kunwu',
+    moments: [
+      ['06:00', 'Tai Chi at first light', 'The day begins slowly. An hour for balance, breath and a clear head.'],
+      ['09:00', 'Kung fu', 'Stances, kicks, forms. The master corrects your stance until it holds. Then half an hour of Qigong.'],
+      ['12:00', 'One table', 'Everyone eats together, three times a day. After lunch the school goes quiet and you rest.'],
+      ['15:00', 'Kung fu again', 'The longest class of the day. Over time you meet Wing Chun, Sanda, weapons and Meihua Quan.'],
+      ['19:00', 'Evening class', 'One more hour together. At ten the lights go out.'],
+      ['Sat, Sun', 'Rest', 'The weekend is free. Your body has earned it.'],
+    ],
+    whyTitle: 'Why at Kunwu',
+    why: [
+      'Three masters teach, all of them lay disciples of the Shaolin Temple; two are national champions and carry on Meihua Quan, the Plum Blossom Fist.',
+      'Places are few, so that the master can give every student his full attention.',
+      'The training is also fitted to your own body, not only to the group.',
+    ],
+    masters: 'The masters',
+    training: 'The training in detail',
+  },
+  zh: {
+    title: '短则一周，长则数月，日日与功夫同行。',
+    text: '起居、练功、用餐、休息，都在校园之中；身边是来自世界各地的同学，还有教你的师父。每天七小时课程，每周五天。一天，是这样度过的。',
+    day: '坤武的一天',
+    moments: [
+      ['06:00', '晨起太极', '一天从容开始。一个小时，调身、调息、静心。'],
+      ['09:00', '功夫训练', '步型、腿法、套路。师父一遍遍纠正，直到架子站稳。随后半小时气功。'],
+      ['12:00', '同桌而食', '一日三餐，大家一起吃。午后校园安静下来，正好午休。'],
+      ['15:00', '再练功夫', '一天中最长的一堂课。日子久了，咏春、散打、兵器、梅花拳，都会一一接触。'],
+      ['19:00', '晚间课程', '再聚一堂，学习一小时。十点熄灯。'],
+      ['周六、周日', '休息', '周末自由安排，让身体好好恢复。'],
+    ],
+    whyTitle: '为什么选择坤武',
+    why: [
+      '三位师父授课，皆为少林寺俗家弟子；其中两位是全国冠军，并传承梅花拳。',
+      '名额有限，方能使师父用心指导每一位学员。',
+      '统一大课之外，也会依你的身体状况调整训练。',
+    ],
+    masters: '师资介绍',
+    training: '课程详情',
+  },
+}[lang];
+const pics: { id: PhotoId; at?: string }[] = [
+  { id: 'grpMistCourtyard' },
+  { id: 'grpKneelingCorrection', at: '50% 40%' },
+  { id: 'diningHall' },
+  { id: 'grpPunchingBags', at: '50% 35%' },
+  { id: 'wuTempleTalk', at: '50% 74%' },
+  { id: 'schoolLake', at: '80% 50%' },
+];
+const hero = photos.ypHillSun1;
+---
+
+<section class="col card vision" data-opt="b">
+  <h2>{w.title}</h2>
+  <p>{w.text}</p>
+</section>
+<div class="col hero" data-opt="b">
+  <Photo src={hero.src} alt={hero.alt[lang]} sizes="(min-width: 40rem) 42rem, 100vw" widths={[480, 640, 960, 1280]} />
+</div>
+
+<section class="col card" data-opt="b" aria-label={w.day}>
+  <ol>
+    {
+      w.moments.map(([time, title, text], i) => (
+        <li>
+          <Photo src={photos[pics[i]!.id].src} alt={photos[pics[i]!.id].alt[lang]} position={pics[i]!.at} ratio="3/2" sizes="(min-width: 40rem) 19rem, calc(100vw - 4.5rem)" widths={[320, 480, 640, 960]} />
+          <p class="time soft">{time}</p>
+          <h3>{title}</h3>
+          <p class="soft words">{text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<section class="col card" data-opt="b">
+  <h2>{w.whyTitle}</h2>
+  <ul class="list">{w.why.map((x) => <li>{x}</li>)}</ul>
+  <p class="links"><a href={localePath(lang, 'master')}>{w.masters} →</a><a href={localePath(lang, 'training')}>{w.training} →</a></p>
+</section>
+<End lang={lang} opt="b" />
+
+<style>
+  .col {
+    margin-top: var(--gap) !important;
+  }
+  .hero :global(.photo) {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 62%;
+    border-radius: var(--r-card);
+  }
+  .vision h2 {
+    font-size: clamp(1.625rem, 6.2vw, 2.25rem);
+    line-height: 1.25;
+  }
+  ol {
+    display: grid;
+    gap: 1.75rem 1.25rem;
+    list-style: none;
+  }
+  .time {
+    margin-top: 0.8rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .words {
+    margin-top: 0.2rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 2rem;
+    margin-top: 1.1rem;
+  }
+  @media (min-width: 40rem) {
+    .hero :global(.photo) {
+      aspect-ratio: 16 / 9;
+      object-position: 50% 68%;
+    }
+    ol {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

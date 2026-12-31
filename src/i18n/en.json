@@ -55,6 +55,10 @@
       "title": "Contact and address – Kunwu Kung Fu, Heze, China",
       "description": "Address, map and phone number of the Kunwu kung fu school in Heze, Shandong, China."
     },
+    "steps": {
+      "title": "How to come to the school in seven steps – Kunwu Kung Fu, China",
+      "description": "Choose a master, visa, registration, the journey to Heze, phone, packing and arrival at the Kunwu kung fu school in Shandong, China."
+    },
     "notFound": {
       "title": "Page not found – Kunwu Kung Fu",
       "description": "This page does not exist."
@@ -130,6 +134,7 @@
   "home": {
     "aboutLabel": "About the school",
     "stepsLabel": "Seven steps to Kunwu",
+    "stepsLede": "From choosing a master to the first morning of training.",
     "tip": "A word of advice"
   },
   "apply": {

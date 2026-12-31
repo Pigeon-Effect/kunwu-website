@@ -1,0 +1,183 @@
+---
+/** FOR THE REVIEW (#14), version A – the masters: who you learn from. */
+import Calligraphy from '../Calligraphy.astro';
+import Photo from '../Photo.astro';
+import End from './End.astro';
+import { visibleMasters, masterPhoto } from '../../data/masters';
+import { localePath, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const w = {
+  en: {
+    title: 'Learn from the masters themselves.',
+    text: 'Kung fu is handed on from one person to the next. At Kunwu you learn it from three masters who stand in that line: all of them lay disciples of the Shaolin Temple, two of them heirs of the Plum Blossom Fist and national champions. You choose which one you want to follow.',
+    masters: {
+      'shi-yanpeng': ['34th-generation lay disciple of the Shaolin Temple', 'Holds the 6th Duan and first-class coaching certificates in Wing Chun and Wushu. He has performed in kung fu films and choreographed them.'],
+      'shi-yansong': ['18th-generation successor of Meihua Quan', 'National champion in traditional Wushu, from a family of martial artists and physicians. His field: the old forms and weapons, and the health practices that belong to them.'],
+      'shi-yantao': ['17th-generation successor of Meihua Quan', 'National champion in Sanda, Chinese kickboxing, and in traditional Wushu. He knows the ring as well as the old forms.'],
+    },
+    more: 'Read their full stories',
+    whyTitle: 'What this means for you',
+    why: [
+      ['Two traditions under one roof', 'Shaolin kung fu is the root of the training. Beside it you meet Meihua Quan, the Plum Blossom Fist: a national intangible cultural heritage, still handed on from master to student.'],
+      ['A master who sees you', 'Places are few, so that the master can give every student his full attention. Besides the classes for everyone, your training is fitted to your own body.'],
+      ['Character before technique', 'Technique is taught with precision. Martial virtue comes first.'],
+    ],
+  },
+  zh: {
+    title: '良师亲授，方得真传。',
+    text: '功夫，靠的是一代一代、人传人。坤武的三位师父，正是这传承中的人：三位皆为少林寺俗家弟子，其中两位更是梅花拳传人、全国冠军。跟随哪一位师父，由你自己选择。',
+    masters: {
+      'shi-yanpeng': ['少林寺第三十四代俗家弟子', '少林武术六段，持有咏春拳与武术一级教练证书，曾参演并指导多部功夫影片。'],
+      'shi-yansong': ['梅花拳第十八世传人', '全国传统武术冠军，出身武医世家。长于传统拳械套路，亦传授少林八段锦与养生功法。'],
+      'shi-yantao': ['梅花拳第十七世传人', '全国散打冠军、全国传统武术冠军。擂台实战与传统套路，两者兼通。'],
+    },
+    more: '细读三位师父的经历',
+    whyTitle: '这对你意味着什么',
+    why: [
+      ['一所学校，两脉传承', '课程以少林功夫为根本。在这里，你还会接触到梅花拳——国家级非物质文化遗产，至今仍由师父口传身授。'],
+      ['师父看得见你', '名额有限，方能使师父用心指导每一位学员。统一大课之外，也会依你的身体状况调整训练。'],
+      ['先立德，后习武', '招式求精，武德为先。'],
+    ],
+  },
+}[lang] as unknown as { title: string; text: string; masters: Record<string, [string, string]>; more: string; whyTitle: string; why: [string, string][] };
+---
+
+<section class="col card vision" data-opt="a">
+  <h2>{w.title}</h2>
+  <p>{w.text}</p>
+</section>
+
+<div class="col masters card" data-opt="a">
+  <ul>
+    {
+      visibleMasters.map((m) => {
+        const portrait = masterPhoto(m.image)!;
+        return (
+          <li>
+            <Photo src={portrait.src} alt={portrait.alt[lang]} ratio="4/5" position={m.imagePosition} sizes="(min-width: 40rem) 12.5rem, 7.5rem" widths={[240, 360, 480, 640]} />
+            <div>
+              <h3>
+                <span class="sr-only" lang="zh-Hans">{m.hanzi}</span>
+                <Calligraphy text={m.hanzi} vertical={false} size="var(--brush)" speed={2.2} />
+                {lang === 'en' && <span class="latin">{m.name.en}</span>}
+              </h3>
+              <p class="line">{w.masters[m.slug]![0]}</p>
+              <p class="soft about">{w.masters[m.slug]![1]}</p>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+  <p class="more"><a href={localePath(lang, 'master')}>{w.more} →</a></p>
+</div>
+
+<section class="col card why" data-opt="a">
+  <h2>{w.whyTitle}</h2>
+  <dl>
+    {w.why.map(([a, b]) => (<div><dt>{a}</dt><dd class="soft">{b}</dd></div>))}
+  </dl>
+</section>
+<End lang={lang} opt="a" />
+
+<style>
+  .col.card {
+    margin-top: var(--gap);
+  }
+  .vision h2 {
+    font-size: clamp(1.625rem, 6.2vw, 2.25rem);
+    line-height: 1.25;
+  }
+  .masters {
+    --brush: 2.1rem;
+  }
+  .masters ul {
+    list-style: none;
+  }
+  .masters li {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+  .masters li + li {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .masters :global(.photo) {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .masters h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.1rem 0.9rem;
+  }
+  .masters h3 :global(.write) {
+    margin-left: -0.15rem;
+  }
+  .latin {
+    font-size: 1.1875rem;
+  }
+  .line {
+    margin-top: 0.4rem;
+    line-height: 1.45;
+  }
+  .about {
+    margin-top: 0.4rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .more {
+    margin-top: 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--color-line);
+  }
+  dl {
+    display: grid;
+    gap: 1.1rem;
+  }
+  dt {
+    font-size: 1.125rem;
+  }
+  dd {
+    margin: 0.15rem 0 0;
+  }
+  @media (min-width: 40rem) {
+    .masters {
+      --brush: 3rem;
+    }
+    .masters li {
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: center;
+    }
+    .about {
+      font-size: 1rem;
+    }
+  }
+  /* phones: the text runs on below the portrait's width when it is long */
+  @media (max-width: 39.99rem) {
+    .masters li > div {
+      display: contents;
+    }
+    .masters h3 {
+      grid-area: 1 / 2;
+      align-self: center;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .masters li :global(picture) {
+      grid-area: 1 / 1;
+    }
+    .line,
+    .about {
+      grid-column: 1 / -1;
+      margin-top: -0.5rem;
+    }
+  }
+</style>

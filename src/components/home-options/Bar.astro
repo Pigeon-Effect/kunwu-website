@@ -1,0 +1,91 @@
+---
+/**
+ * FOR THE REVIEW ONLY (issue #14) – remove before the merge. Shows the parts of the page whose `data-opt` names the
+ * chosen option. The choice is kept in localStorage; `?home=b` in the address picks one as well.
+ */
+const options = [
+  { id: 'now', key: 'Now', name: 'Live' },
+  { id: 'a', key: 'A', name: 'Masters' },
+  { id: 'b', key: 'B', name: 'The life' },
+  { id: 'c', key: 'C', name: 'Questions' },
+];
+---
+
+<div class="review" role="group" aria-label="Home page versions" lang="en">
+  {options.map((o) => <button type="button" data-pick={o.id}><b>{o.key}</b> <span>{o.name}</span></button>)}
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const buttons = [...document.querySelectorAll('[data-pick]')];
+    const ids = buttons.map((b) => b.dataset.pick);
+    const show = (id) => {
+      root.dataset.home = id;
+      localStorage.setItem('review-home', id);
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === id)));
+    };
+    const asked = new URLSearchParams(location.search).get('home');
+    const kept = localStorage.getItem('review-home');
+    show(ids.includes(asked) ? asked : ids.includes(kept) ? kept : 'a');
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        show(b.dataset.pick);
+        // whole versions of the page: start each at its beginning
+        scrollTo({ top: 0, behavior: 'instant' });
+        const url = new URL(location.href);
+        url.searchParams.delete('home');
+        history.replaceState(null, '', url);
+      }),
+    );
+  })();
+</script>
+
+<style is:global>
+  [data-home='now'] [data-opt]:not([data-opt~='now']),
+  [data-home='a'] [data-opt]:not([data-opt~='a']),
+  [data-home='b'] [data-opt]:not([data-opt~='b']),
+  [data-home='c'] [data-opt]:not([data-opt~='c']) {
+    display: none !important;
+  }
+  body {
+    padding-bottom: 5rem;
+  }
+  /* Chinese headlines break after their punctuation, not inside a word */
+  html:lang(zh-Hans) .vision h2 {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .review {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    gap: 0.15rem;
+    padding: 0.25rem;
+    transform: translateX(-50%);
+    border: 1px dashed rgb(28 27 25 / 0.45);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 6px 24px rgb(28 27 25 / 0.18);
+    letter-spacing: 0;
+  }
+  .review button {
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font: 0.8125rem/1.3 var(--font-serif);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .review button[aria-pressed='true'] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  @media (max-width: 30rem) {
+    .review button span {
+      display: block;
+      font-size: 0.6875rem;
+    }
+  }
+</style>

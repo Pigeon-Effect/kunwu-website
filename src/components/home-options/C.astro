@@ -1,0 +1,175 @@
+---
+/** FOR THE REVIEW (#14), version C – the questions to ask any kung fu school, with this school's answers. */
+import Calligraphy from '../Calligraphy.astro';
+import Photo from '../Photo.astro';
+import End from './End.astro';
+import { visibleMasters, masterPhoto } from '../../data/masters';
+import { classHours } from '../../data/schedule';
+import { photos } from '../../data/photos';
+import { localePath, type Lang } from '../../i18n/utils';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const w = {
+  en: {
+    title: 'Before you choose a kung fu school, ask five questions.',
+    text: 'Ask them of every school you are considering. A good school will answer them gladly. Here are our answers.',
+    q: [
+      ['Who will teach me?', 'Three masters, by name. All are lay disciples of the Shaolin Temple; two are national champions and successors of Meihua Quan. Read about them before you come, and choose the one you want to follow.', 'The masters', 'master'],
+      ['What will I really learn?', 'Kung fu from the ground up: first the basic skills, then the Shaolin forms, and only then does the practice widen, to Tai Chi, Wing Chun, Sanda, weapons and Meihua Quan. You train the inside as well, with breath, stillness and Qigong. And you spar, with protective equipment.', 'The training', 'training'],
+      ['How much will I train?', 'Tai Chi at six, kung fu in the morning and in the afternoon, a class in the evening. Monday to Friday; the weekend is for rest.', 'The whole day', 'training'],
+      ['Will anyone look after me?', 'Places are few, so that the master can give every student his full attention. Besides the classes for everyone, your training is fitted to your own body.'],
+      ['What is included, and what costs extra?', 'Every stay includes the training, three meals a day and a bed in a room for two, with its own bathroom. What costs extra, we tell you now: the registration fee and, only if you want them, a room of your own and private lessons.', 'All prices', 'apply'],
+    ],
+    hours: 'hours of classes a day',
+  },
+  zh: {
+    title: '选择功夫学校之前，先问五个问题。',
+    text: '这五个问题，值得向你考虑的每一所学校提出。好的学校，乐于回答。以下是我们的答案。',
+    q: [
+      ['谁来教我？', '三位有名有姓的师父。三位皆为少林寺俗家弟子，其中两位是全国冠军、梅花拳传人。来之前，不妨先细读他们的经历，再决定跟随哪一位。', '师资介绍', 'master'],
+      ['我究竟能学到什么？', '从根基学起：先练基本功，再学少林套路，而后逐步拓展至太极、咏春、散打、兵器与梅花拳。内在同样要练：调息、静坐、气功。也有实战对练，并佩戴护具。', '课程介绍', 'training'],
+      ['每天练多久？', '清晨六点太极，上午、下午功夫训练，晚间再上一课。周一至周五上课，周末休息。', '一天的作息', 'training'],
+      ['有人顾得上我吗？', '名额有限，方能使师父用心指导每一位学员。统一大课之外，也会依你的身体状况调整训练。'],
+      ['费用包含什么，什么另收？', '每次学习均包含训练、一日三餐，以及带独立卫浴的双人间住宿。另收的项目，事先说明：报名费；以及自愿选择的单人间与私教课。', '全部价格', 'apply'],
+    ],
+    hours: '小时课程，每个训练日',
+  },
+}[lang] as { title: string; text: string; q: [string, string, string?, string?][]; hours: string };
+const NUM = [...'一二三四五'];
+const hero = photos.grpKneelingCorrection;
+---
+
+<section class="col card vision" data-opt="c">
+  <h2>{w.title}</h2>
+  <p>{w.text}</p>
+</section>
+<div class="col hero" data-opt="c">
+  <Photo src={hero.src} alt={hero.alt[lang]} sizes="(min-width: 40rem) 42rem, 100vw" widths={[480, 640, 960, 1280, 1440]} />
+</div>
+
+{
+  w.q.map(([question, answer, link, route], i) => (
+    <section class="col card q" data-opt="c">
+      <span class="num">
+        <Calligraphy text={NUM[i]!} vertical={false} size="var(--num)" speed={1.3} />
+      </span>
+      <h2>{question}</h2>
+      <div class="body">
+        {i === 0 && (
+          <ul class="faces">
+            {visibleMasters.map((m) => {
+              const p = masterPhoto(m.image)!;
+              return (
+                <li>
+                  <Photo src={p.src} alt={p.alt[lang]} ratio="4/5" position={m.imagePosition} sizes="(min-width: 40rem) 12rem, 30vw" widths={[160, 240, 360, 480]} />
+                  <span>{m.name[lang]}</span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {i === 2 && (
+          <p class="big">
+            <b>{classHours}</b> {w.hours}
+          </p>
+        )}
+        <p>{answer}</p>
+        {i === 4 && (
+          <div class="pair">
+            <Photo src={photos.guestRoom.src} alt={photos.guestRoom.alt[lang]} ratio="4/3" sizes="(min-width: 40rem) 19rem, 45vw" widths={[240, 360, 480, 640]} />
+            <Photo src={photos.schoolForecourt.src} alt={photos.schoolForecourt.alt[lang]} ratio="4/3" sizes="(min-width: 40rem) 19rem, 45vw" widths={[240, 360, 480, 640]} />
+          </div>
+        )}
+        {link && (
+          <p class="more">
+            <a href={localePath(lang, route!)}>{link} →</a>
+          </p>
+        )}
+      </div>
+    </section>
+  ))
+}
+<End lang={lang} opt="c" />
+
+<style>
+  .col {
+    margin-top: var(--gap) !important;
+  }
+  .vision h2 {
+    font-size: clamp(1.625rem, 6.2vw, 2.25rem);
+    line-height: 1.25;
+  }
+  .hero :global(.photo) {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-card);
+  }
+  .q {
+    --tile: 3.5rem;
+    --num: 2.4rem;
+    display: grid;
+    grid-template-columns: var(--tile) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    border-radius: var(--r-inner);
+    background: var(--color-track);
+  }
+  .body {
+    grid-column: 1 / -1;
+    margin-top: 1rem;
+  }
+  .faces,
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    list-style: none;
+  }
+  .faces {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .faces span {
+    display: block;
+    margin-top: 0.4rem;
+  }
+  .pair {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 1.1rem;
+  }
+  .big {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+    font-size: 1.25rem;
+  }
+  .big b {
+    font-size: 4.5rem;
+    line-height: 1;
+  }
+  .more {
+    margin-top: 0.85rem;
+  }
+  @media (min-width: 40rem) {
+    .hero :global(.photo) {
+      aspect-ratio: 16 / 9;
+      object-position: 50% 45%;
+    }
+    .q {
+      --tile: 4rem;
+      --num: 2.75rem;
+      column-gap: 1.25rem;
+    }
+  }
+</style>
