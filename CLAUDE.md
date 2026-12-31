@@ -14,10 +14,13 @@ Location: Heze, Shandong, China.
 ## Workflow (since 2026-12-31)
 The site is live and every push to `main` is published at once. So nothing reaches `main` that the owner has not seen on localhost and approved.
 1. **Issue** – every change starts with a GitHub issue: why, what, done when. Small corrections may share one.
-2. **Branch** – `git fetch`, then a branch from the current `origin/main`, named `<issue number>-<short-name>` (e.g. `12-gallery-order`). Never work on `main`.
+2. **Branch** – `git fetch`, then a branch from the current `origin/next` (from `origin/main` when there is no `next`), named `<issue number>-<short-name>` (e.g. `12-gallery-order`). Never work on `main` or `next` directly.
 3. **Solution** – only on the branch. Before the review: `npm run build` passes, and the changed pages have been looked at in both languages, at phone and desktop width.
 4. **Review on localhost** – start `npm run dev` and give the owner the links to the changed pages and what to look at. Corrections go into the same branch.
-5. **Merge** – only after the owner's explicit approval of this change: push, pull request with `Closes #<issue>`, merge. Then check that https://kunwukungfu.com shows the change. GitHub deletes the merged branch.
+5. **Merge into `next`** – only after the owner's explicit approval of this change: push, pull request into `next` with `Refs #<issue>`, merge. GitHub deletes the merged branch. Nothing is live yet; the issue stays open.
+6. **Go live** – when the owner wants the set online: a last full build and a last look at `next` on localhost, then, after the owner's explicit approval, one pull request from `next` into `main` with `Closes #<issue>` for every issue in it. Then check that https://kunwukungfu.com shows the changes. GitHub deletes `next` too: the next change starts a new one from `main`.
+
+**`next`** holds every approved change that is not live yet. Keep the set small: a handful of related changes. An urgent fix (a wrong phone number) branches from `main` and, once approved, goes straight into `main`; then merge `main` into `next`.
 
 **Options to compare** – where a question of design or wording has more than one good answer, build two or three real options instead of describing them, and let the owner switch between them on localhost:
 - A small bar at the bottom edge of the page (A | B | C, each with a short name) changes the option in place, with one click: same page, same scroll position. The choice survives a reload and the language switch.
