@@ -51,12 +51,13 @@ export const stays: Stay[] = [
 
 /**
  * The spring offer (the school, 2026-12-20): whoever registers before the end of 31 March 2027, China time, pays the
- * `offer` prices of the stays. /apply shows it at the top and in the table (the usual price struck through) as long
- * as the site is built before `until`; rebuild the site on 1 April for it to go away (since the move to
- * Cloudflare nothing does that by itself). Taken off the site on 2026-12-28 (the owner): `active: false` – true brings it back. A new offer: new `until`, new `offer` prices, new words in i18n (`offer`).
+ * `offer` prices of the stays. /apply shows it at the top, with the price table (SpringOffer.astro). It ends by itself
+ * after `until`: a small script on the page puts the usual prices back, and every later build leaves the offer out.
+ * Off the site 2026-12-28, back on 2026-12-31 (the owner); `active: false` takes it off. A new offer: new `until`, new
+ * `offer` prices (the date in the text follows `until`).
  */
 export const springOffer = {
-  active: false,
+  active: true,
   until: new Date('2027-03-31T23:59:59+08:00'),
 };
 export const offerRuns = (now: Date = new Date()): boolean => springOffer.active && now < springOffer.until;
