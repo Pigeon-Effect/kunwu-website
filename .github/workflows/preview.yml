@@ -1,0 +1,50 @@
+# FOR THE REVIEW ONLY (#14) – remove before the merge. Shows the home page options to the master:
+# https://pigeon-effect.github.io/kunwu-website/preview/ – a static copy of this branch, kept out of search engines.
+# The live site (Cloudflare, main) is not touched. A repository has one Pages site, so the signposts of the old
+# address (old-address.yml) are published along with it.
+name: Preview for the master
+
+on:
+  push:
+    branches: [14-home-vision]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}preview/
+    env:
+      SITE_URL: https://pigeon-effect.github.io
+      SITE_BASE: /kunwu-website/preview/
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Keep the preview out of search engines
+        run: |
+          find dist -name '*.html' -exec sed -i -E 's#<link rel="canonical"[^>]*>##; s#<head>#<head><meta name="robots" content="noindex, nofollow">#' {} +
+          rm -f dist/sitemap*.xml
+          if grep -rL --include='*.html' 'content="noindex, nofollow"' dist | grep .; then echo '::error::pages without noindex'; exit 1; fi
+      - name: Together with the signposts of the old address
+        run: |
+          node scripts/old-address.mjs
+          mv dist old-address/preview
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: old-address
+      - id: deployment
+        uses: actions/deploy-pages@v5
