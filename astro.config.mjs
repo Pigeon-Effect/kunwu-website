@@ -36,5 +36,8 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    // not the default (Lightning CSS): it folds `animation-timeline` into the `animation` shorthand, which browsers
+    // reject – every scroll-driven animation would be dropped from the built site
+    build: { cssMinify: 'esbuild' },
   },
 });
