@@ -2,11 +2,9 @@
 /**
  * FOR THE REVIEW ONLY (issue #8) – remove this folder before the merge.
  * All footers in the page, one shown; the bar at the bottom edge switches between them. The choice is kept in
- * localStorage (reload, other pages, the other language); `?footer=b` in the address picks one as well.
+ * localStorage (reload, other pages, the other language); `?footer=c1` in the address picks one as well.
  */
 import Footer from '../Footer.astro';
-import A from './A.astro';
-import B from './B.astro';
 import C from './C.astro';
 import type { Lang } from '../../i18n/utils';
 
@@ -17,25 +15,25 @@ interface Props {
 const { lang, home } = Astro.props;
 const options = [
   { id: 'now', key: 'Now', name: 'Live' },
-  { id: 'a', key: 'A', name: 'Quiet' },
-  { id: 'b', key: 'B', name: 'Directory' },
-  { id: 'c', key: 'C', name: 'Dark' },
+  { id: 'c1', key: 'C1', name: 'Card' },
+  { id: 'c2', key: 'C2', name: 'Open' },
+  { id: 'c3', key: 'C3', name: 'Stone' },
 ];
 ---
 
 <script is:inline>
   (() => {
-    const ids = ['now', 'a', 'b', 'c'];
+    const ids = ['now', 'c1', 'c2', 'c3'];
     const asked = new URLSearchParams(location.search).get('footer');
     if (ids.includes(asked)) localStorage.setItem('review-footer', asked);
     const kept = localStorage.getItem('review-footer');
-    document.documentElement.dataset.footer = ids.includes(kept) ? kept : 'a';
+    document.documentElement.dataset.footer = ids.includes(kept) ? kept : 'c1';
   })();
 </script>
 <div data-opt="now"><Footer lang={lang} home={home} /></div>
-<div data-opt="a"><A lang={lang} home={home} /></div>
-<div data-opt="b"><B lang={lang} home={home} /></div>
-<div data-opt="c"><C lang={lang} home={home} /></div>
+<div data-opt="c1"><C lang={lang} home={home} look="card" /></div>
+<div data-opt="c2"><C lang={lang} home={home} look="open" /></div>
+<div data-opt="c3"><C lang={lang} home={home} look="stone" /></div>
 
 <div class="review" role="group" aria-label="Footer options" lang="en">
   {options.map((o) => <button type="button" data-pick={o.id}><b>{o.key}</b> <span>{o.name}</span></button>)}
@@ -67,9 +65,9 @@ const options = [
     display: none;
   }
   [data-footer='now'] [data-opt='now'],
-  [data-footer='a'] [data-opt='a'],
-  [data-footer='b'] [data-opt='b'],
-  [data-footer='c'] [data-opt='c'] {
+  [data-footer='c1'] [data-opt='c1'],
+  [data-footer='c2'] [data-opt='c2'],
+  [data-footer='c3'] [data-opt='c3'] {
     display: contents;
   }
   /* room for the bar, so that it never covers the footer */
