@@ -18,7 +18,7 @@ const root = new URL('../../', import.meta.url);
 const DATA = new URL('node_modules/hanzi-writer-data/', root);
 
 /** What the site writes in calligraphy: the school's name, the masters' names, the numbers of the steps on the home page
- * and the kinds of training on /training. */
+ * and the kinds of training on /training. 春 of 咏春拳 also stands alone, on the spring offer (/apply). */
 const SITE = ['坤武功夫', '释延朋', '释延淞', '释延涛', '一二三四五六七', '少林功夫', '太极拳', '综合格斗', '咏春拳', '内功'];
 
 // The brush's ink carries from one character to the next, so every character depends on all before it.
