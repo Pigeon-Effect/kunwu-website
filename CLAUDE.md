@@ -11,6 +11,21 @@ Location: Heze, Shandong, China.
 - Strong insight into life at the school: photos, the daily schedule (on /training), short video clips.
 - Must load fast in mainland China AND abroad.
 
+## Workflow (since 2026-12-31)
+The site is live and every push to `main` is published at once. So nothing reaches `main` that the owner has not seen on localhost and approved.
+1. **Issue** – every change starts with a GitHub issue: why, what, done when. Small corrections may share one.
+2. **Branch** – `git fetch`, then a branch from the current `origin/main`, named `<issue number>-<short-name>` (e.g. `12-gallery-order`). Never work on `main`.
+3. **Solution** – only on the branch. Before the review: `npm run build` passes, and the changed pages have been looked at in both languages, at phone and desktop width.
+4. **Review on localhost** – start `npm run dev` and give the owner the links to the changed pages and what to look at. Corrections go into the same branch.
+5. **Merge** – only after the owner's explicit approval of this change: push, pull request with `Closes #<issue>`, merge. Then check that https://kunwukungfu.com shows the change. GitHub deletes the merged branch.
+
+**Options to compare** – where a question of design or wording has more than one good answer, build two or three real options instead of describing them, and let the owner switch between them on localhost:
+- A small bar at the bottom edge of the page (A | B | C, each with a short name) changes the option in place, with one click: same page, same scroll position. The choice survives a reload and the language switch.
+- The options differ clearly, and in one question only; two questions get two switches. Say which one you recommend and why.
+- The bar and the options are for the review only. Once the owner has chosen, the chosen option stays, and the others and the bar are removed before the merge – none of it may reach `main`.
+
+**Language** – everything on GitHub (issues, branches, commits, pull requests, comments) and all docs are in English: easier to translate for the master in China. Plain words, short sentences. The repository is public: no personal data of students, no bank details, nothing internal to the school.
+
 ## Stack
 - Astro (static output), Tailwind CSS, TypeScript
 - Astro i18n routing: `defaultLocale: 'en'`, `locales: ['en', 'zh']`, `prefixDefaultLocale: true`
